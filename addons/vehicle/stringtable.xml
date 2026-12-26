@@ -5,13 +5,129 @@
             <English>M1150 ABV</English>
             <Polish>M1150 ABV</Polish>
         </Key>
+        <Key ID="STR_KOLMIABV_Vehicle_Ammo">
+            <English>.50 cal</English>
+            <Polish>Naboje .50</Polish>
+        </Key>
+        <Key ID="STR_KOLMIABV_Vehicle_Armed">
+            <English>ARMED</English>
+            <Polish>UZBROJONA</Polish>
+        </Key>
+        <Key ID="STR_KOLMIABV_Vehicle_Broken">
+            <English>BROKEN</English>
+            <Polish>AWARIA</Polish>
+        </Key>
         <Key ID="STR_KOLMIABV_Vehicle_Commander">
             <English>Commander</English>
             <Polish>Dowódca</Polish>
         </Key>
+        <Key ID="STR_KOLMIABV_Vehicle_Damaged">
+            <English>DAMAGED</English>
+            <Polish>USZKODZENIE</Polish>
+        </Key>
         <Key ID="STR_KOLMIABV_Vehicle_DisplayName">
             <English>Vehicle</English>
             <Polish>Pojazd</Polish>
+        </Key>
+        <Key ID="STR_KOLMIABV_Vehicle_Empty">
+            <English>EMPTY</English>
+            <Polish>PUSTA</Polish>
+        </Key>
+        <Key ID="STR_KOLMIABV_Vehicle_Engine">
+            <English>Engine</English>
+            <Polish>Silnik</Polish>
+        </Key>
+        <Key ID="STR_KOLMIABV_Vehicle_Era">
+            <English>ERA</English>
+            <Polish>ERA</Polish>
+        </Key>
+        <Key ID="STR_KOLMIABV_Vehicle_Fuel">
+            <English>Fuel</English>
+            <Polish>Paliwo</Polish>
+        </Key>
+        <Key ID="STR_KOLMIABV_Vehicle_Heading">
+            <English>hdg</English>
+            <Polish>kurs</Polish>
+        </Key>
+        <Key ID="STR_KOLMIABV_Vehicle_InFlight">
+            <English>IN FLIGHT</English>
+            <Polish>W LOCIE</Polish>
+        </Key>
+        <Key ID="STR_KOLMIABV_Vehicle_Laid">
+            <English>LAID</English>
+            <Polish>WYSTRZELONY</Polish>
+        </Key>
+        <Key ID="STR_KOLMIABV_Vehicle_LaidCharge">
+            <English>Laid charge</English>
+            <Polish>Ładunek w polu</Polish>
+        </Key>
+        <Key ID="STR_KOLMIABV_Vehicle_LauncherLeft">
+            <English>Launcher left</English>
+            <Polish>Wyrzutnia lewa</Polish>
+        </Key>
+        <Key ID="STR_KOLMIABV_Vehicle_LauncherRight">
+            <English>Launcher right</English>
+            <Polish>Wyrzutnia prawa</Polish>
+        </Key>
+        <Key ID="STR_KOLMIABV_Vehicle_Loaded">
+            <English>LOADED</English>
+            <Polish>GOTOWA</Polish>
+        </Key>
+        <Key ID="STR_KOLMIABV_Vehicle_Lowered">
+            <English>DOWN</English>
+            <Polish>W DOLE</Polish>
+        </Key>
+        <Key ID="STR_KOLMIABV_Vehicle_Marking">
+            <English>Lane marking</English>
+            <Polish>Flagi</Polish>
+        </Key>
+        <Key ID="STR_KOLMIABV_Vehicle_Moving">
+            <English>MOVING</English>
+            <Polish>W RUCHU</Polish>
+        </Key>
+        <Key ID="STR_KOLMIABV_Vehicle_None">
+            <English>NONE</English>
+            <Polish>BRAK</Polish>
+        </Key>
+        <Key ID="STR_KOLMIABV_Vehicle_Off">
+            <English>OFF</English>
+            <Polish>WYŁ.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIABV_Vehicle_Ok">
+            <English>OK</English>
+            <Polish>OK</Polish>
+        </Key>
+        <Key ID="STR_KOLMIABV_Vehicle_On">
+            <English>ON</English>
+            <Polish>WŁ.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIABV_Vehicle_Plow">
+            <English>Plow</English>
+            <Polish>Pług</Polish>
+        </Key>
+        <Key ID="STR_KOLMIABV_Vehicle_Raised">
+            <English>UP</English>
+            <Polish>W GÓRZE</Polish>
+        </Key>
+        <Key ID="STR_KOLMIABV_Vehicle_Rpm">
+            <English>rpm</English>
+            <Polish>obr.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIABV_Vehicle_Smoke">
+            <English>Smoke</English>
+            <Polish>Dymy</Polish>
+        </Key>
+        <Key ID="STR_KOLMIABV_Vehicle_TrackLeft">
+            <English>Left track</English>
+            <Polish>Gąsienica lewa</Polish>
+        </Key>
+        <Key ID="STR_KOLMIABV_Vehicle_TrackRight">
+            <English>Right track</English>
+            <Polish>Gąsienica prawa</Polish>
+        </Key>
+        <Key ID="STR_KOLMIABV_Vehicle_Turret">
+            <English>Turret</English>
+            <Polish>Wieża</Polish>
         </Key>
     </Package>
 </Project>

@@ -26,6 +26,14 @@ class CfgVehicles {
         vehicleClass = "Armored";
         editorSubcategory = "EdSubcat_Tanks";
         model = QPATHTOF(data\kolmiabv_abv.p3d);
+        editorPreview = QPATHTOF(data\preview_abv.jpg);
+        // Screens, drawn from RscScreens.hpp
+        hiddenSelections[] = {"screen_dash", "screen_status"};
+        hiddenSelectionsTextures[] = {
+            "#(rgb,1024,1024,1)ui('kolmiabv_vehicle_driverScreen','kolmiabv_vehicle_driverScreen','ca')",
+            "#(rgb,1024,1024,1)ui('kolmiabv_vehicle_commanderScreen','kolmiabv_vehicle_commanderScreen','ca')"
+        };
+        GVAR(hasScreens) = 1;
         reversed = 0; // The model is built facing +Z; the engine default turns it around
 
         // Crew. Turned in, both seats look at the interior in the crew view LODs; turned out, at the outer LODs
@@ -365,10 +373,27 @@ class CfgVehicles {
                 explosionShielding = 1.4;
                 minimalHit = 0.08;
             };
+            // Reactive armour in groups of three or four tiles. Each is a body of its own in the Fire Geometry LOD.
+            // A shot goes through it and loses speed depending on the warhead, see CfgArmorSimulations. The names have to
+            // start with HitERA, or ACE offers to repair every group by itself
+            ERA_HITPOINT(front_1);
+            ERA_HITPOINT(front_2);
+            ERA_HITPOINT(front_3);
+            ERA_HITPOINT(cheek_l_1);
+            ERA_HITPOINT(cheek_l_2);
+            ERA_HITPOINT(cheek_l_3);
+            ERA_HITPOINT(cheek_r_1);
+            ERA_HITPOINT(cheek_r_2);
+            ERA_HITPOINT(cheek_r_3);
+            ERA_HITPOINT(side_l_1);
+            ERA_HITPOINT(side_l_2);
+            ERA_HITPOINT(side_r_1);
+            ERA_HITPOINT(side_r_2);
         };
 
         class Turrets {
-            // Cupola with an M2. It turns 95 degrees each way: further back the barrel would hit the superstructure
+            // The superstructure turns 90 degrees each way with the launchers. The cupola with the M2 goes on from there,
+            // to the point where the barrel would hit the superstructure
             class CommanderTurret: NewTurret {
                 gunnerName = CSTRING(Commander);
                 body = "commander_turret";
@@ -381,10 +406,12 @@ class CfgVehicles {
                 primaryGunner = 0;
                 primaryObserver = 1;
                 commanding = 2;
-                weapons[] = {"HMG_M2_Mounted"};
+                weapons[] = {"HMG_M2_Mounted", "SmokeLauncher"};
                 magazines[] = {
                     "100Rnd_127x99_mag_Tracer_Red", "100Rnd_127x99_mag_Tracer_Red", "100Rnd_127x99_mag_Tracer_Red", "100Rnd_127x99_mag_Tracer_Red",
-                    "100Rnd_127x99_mag_Tracer_Red", "100Rnd_127x99_mag_Tracer_Red", "100Rnd_127x99_mag_Tracer_Red", "100Rnd_127x99_mag_Tracer_Red"
+                    "100Rnd_127x99_mag_Tracer_Red", "100Rnd_127x99_mag_Tracer_Red", "100Rnd_127x99_mag_Tracer_Red", "100Rnd_127x99_mag_Tracer_Red",
+                    "SmokeLauncherMag", "SmokeLauncherMag",
+                    QEGVAR(line_charge,chargeLeft), QEGVAR(line_charge,chargeRight)
                 };
                 memoryPointGun = "usti hlavne";
                 gunBeg = "usti hlavne"; // Muzzle
@@ -395,8 +422,10 @@ class CfgVehicles {
                 minElev = -8;
                 maxElev = 45;
                 initElev = 0;
-                minTurn = -95;
-                maxTurn = 95;
+                maxHorizontalRotSpeed = 0.8; // The whole superstructure turns
+                maxVerticalRotSpeed = 1.2;
+                minTurn = -175;
+                maxTurn = 175;
                 initTurn = 0;
                 stabilizedInAxes = 3;
                 memoryPointsGetInGunner = "pos commander";
@@ -423,6 +452,32 @@ class CfgVehicles {
                 LODTurnedOut = 0;
                 LODOpticsIn = 0;
                 turretInfoType = "RscOptics_MBT_01_commander";
+                // Complete, without a base class: naming NewTurret's own one here would replace NewTurret for all tanks
+                class HitPoints {
+                    // Heavy like the hull, and the vehicle does not blow up from it
+                    class HitTurret {
+                        name = "hit_turret";
+                        material = -1;
+                        visual = "-";
+                        armor = 1.5;
+                        radius = 0.4;
+                        passThrough = 0;
+                        explosionShielding = 0.2;
+                        minimalHit = 0.14;
+                        isTurret = 1;
+                    };
+                    class HitGun {
+                        name = "hit_gun";
+                        material = -1;
+                        visual = "-";
+                        armor = 0.3;
+                        radius = 0.2;
+                        passThrough = 0;
+                        explosionShielding = 1;
+                        minimalHit = 0.1;
+                        isGun = 1;
+                    };
+                };
                 class ViewOptics {
                     initAngleX = 0;
                     minAngleX = -30;
@@ -466,13 +521,20 @@ class CfgVehicles {
             };
         };
 
+        // Smoke grenade dischargers on the turret
+        smokeLauncherGrenadeCount = 12;
+        smokeLauncherVelocity = 14;
+        smokeLauncherOnTurret = 1;
+        smokeLauncherAngle = 120;
+
         // Mine plow, read by the plow addon
         EGVAR(plow,animation) = "plow_raise";
         EGVAR(plow,point) = "plow_blade"; // Memory point on the ground under the blade
-        EGVAR(plow,size)[] = {2.3, 3.5}; // Half width and half length of the cleared area, metres. Mines go off about 3 m ahead of the blade
+        EGVAR(plow,size)[] = {2.3, 3.5}; // Half width of the plow and reach of the blade from the point, metres
 
         // Line charges, read by the line_charge addon. Memory points, fired in this order
         EGVAR(line_charge,launchers)[] = {"launcher_l", "launcher_r"};
+        EGVAR(line_charge,magazines)[] = {QEGVAR(line_charge,chargeLeft), QEGVAR(line_charge,chargeRight)};
 
         // Lane markers, read by the lane_marking addon. Memory points where the markers land
         EGVAR(lane_marking,points)[] = {"marker_l", "marker_r"};
@@ -483,6 +545,19 @@ class CfgVehicles {
                 animPeriod = 4;
                 initPhase = 1; // Starts raised so it does not touch the ground
             };
+            ERA_SOURCE(front_1);
+            ERA_SOURCE(front_2);
+            ERA_SOURCE(front_3);
+            ERA_SOURCE(cheek_l_1);
+            ERA_SOURCE(cheek_l_2);
+            ERA_SOURCE(cheek_l_3);
+            ERA_SOURCE(cheek_r_1);
+            ERA_SOURCE(cheek_r_2);
+            ERA_SOURCE(cheek_r_3);
+            ERA_SOURCE(side_l_1);
+            ERA_SOURCE(side_l_2);
+            ERA_SOURCE(side_r_1);
+            ERA_SOURCE(side_r_2);
         };
     };
 };

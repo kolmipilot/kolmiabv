@@ -8,9 +8,12 @@ class CfgPatches {
         name = COMPONENT_NAME;
         requiredVersion = REQUIRED_VERSION;
         requiredAddons[] = {
-            "kolmiabv_main",
+            "kolmiabv_lane_marking",
+            "kolmiabv_line_charge",
+            "kolmiabv_plow",
             "A3_Armor_F",
             "A3_Sounds_F",
+            "A3_Ui_F",
             "A3_Weapons_F"
         };
         units[] = {"kolmiabv_abv"};
@@ -19,4 +22,7 @@ class CfgPatches {
     };
 };
 
+#include "CfgArmorSimulations.hpp"
+#include "CfgEventHandlers.hpp"
 #include "CfgVehicles.hpp"
+#include "RscScreens.hpp"

@@ -21,7 +21,7 @@ params [["_vehicle", objNull, [objNull]], ["_unit", objNull, [objNull]]];
 alive _vehicle
 && {alive _unit}
 && {_vehicle turretUnit [0] isEqualTo _unit}
-&& {(_vehicle getVariable [QGVAR(fired), 0]) < count getArray (configOf _vehicle >> QGVAR(launchers))}
+&& {([_vehicle] call FUNC(getLoaded)) isNotEqualTo []}
 && {isNull (_vehicle getVariable [QGVAR(charge), objNull])}
 && {!(_vehicle getVariable [QGVAR(inFlight), false])}
 && {abs speed _vehicle < MAX_FIRE_SPEED}

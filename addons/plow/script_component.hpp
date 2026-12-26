@@ -11,5 +11,7 @@
 #define PLOW_RAISED 1
 #define PLOW_LOWERED 0
 #define CHECK_INTERVAL 0.1 // Seconds between checks for mines
+#define HOLD_DISTANCE 6 // Metres ahead of the blade point. Mines in reach cannot go off by themselves
+#define BLADE_DISTANCE 0.5 // Metres ahead of the blade point where a mine is removed or goes off
 #define MIN_FORWARD_SPEED 0.3 // m/s. The plow only works while moving forward
 #define REPAIR_TIME 30 // Seconds

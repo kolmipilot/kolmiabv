@@ -51,7 +51,7 @@ private _fire = [
     "",
     {
         params ["_target", "_player"];
-        [QGVAR(fire), [_target, _player]] call CBA_fnc_serverEvent;
+        [_target, _player] call FUNC(launch);
     },
     {
         params ["_target", "_player"];
@@ -77,18 +77,3 @@ private _detonate = [
 {
     [_vehicle, 1, ["ACE_SelfActions"], _x] call ace_interact_menu_fnc_addActionToObject;
 } forEach [_arm, _disarm, _fire, _detonate];
-
-private _reload = [
-    QGVAR(reload),
-    LLSTRING(Reload),
-    "",
-    {
-        params ["_target", "_player"];
-        [_target, _player] call FUNC(reload);
-    },
-    {
-        params ["_target", "_player"];
-        [_target, _player] call FUNC(canReload)
-    }
-] call ace_interact_menu_fnc_createAction;
-[_vehicle, 0, ["ACE_MainActions"], _reload] call ace_interact_menu_fnc_addActionToObject;

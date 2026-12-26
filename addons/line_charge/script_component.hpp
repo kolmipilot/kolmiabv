@@ -20,5 +20,3 @@
 #define PROTECT_LEAD 0.5 // Seconds for clients to protect the mines they own before the first explosion
 #define PROTECT_TAIL 1 // Seconds the mines stay protected after the last explosion
 #define FUZE_TIME 30 // Seconds, when set off by hand
-#define RELOAD_TIME 120 // Seconds per launcher
-#define RELOAD_DISTANCE 15 // Metres to an ammunition vehicle

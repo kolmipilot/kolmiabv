@@ -3,6 +3,8 @@ PREP(canToggle);
 PREP(clearMines);
 PREP(initSettings);
 PREP(limitSpeed);
+PREP(releaseMines);
+PREP(removeMine);
 PREP(repair);
 PREP(setLowered);
 PREP(toggle);

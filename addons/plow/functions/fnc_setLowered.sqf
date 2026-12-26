@@ -32,13 +32,15 @@ if (_lower && {!(_vehicle getVariable [QGVAR(isClearing), false])}) then {
     _vehicle setVariable [QGVAR(isClearing), true];
 
     [{
-        params ["_vehicle", "_handle"];
+        params ["_args", "_handle"];
+        _args params ["_vehicle", "_held"];
 
         if (!alive _vehicle || {!(_vehicle getVariable [QGVAR(lowered), false])}) exitWith {
             [_handle] call CBA_fnc_removePerFrameHandler;
             _vehicle setVariable [QGVAR(isClearing), false];
+            [_held] call FUNC(releaseMines);
         };
 
-        [_vehicle] call FUNC(clearMines);
-    }, CHECK_INTERVAL, _vehicle] call CBA_fnc_addPerFrameHandler;
+        _args set [1, [_vehicle, _held] call FUNC(clearMines)];
+    }, CHECK_INTERVAL, [_vehicle, []]] call CBA_fnc_addPerFrameHandler;
 };

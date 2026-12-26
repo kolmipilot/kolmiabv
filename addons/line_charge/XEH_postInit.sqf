@@ -23,13 +23,6 @@ if (isServer) then {
         _charge setVariable [QGVAR(fuzeLit), true, true];
         [LINKFUNC(detonate), [_charge], FUZE_TIME] call CBA_fnc_waitAndExecute;
     }] call CBA_fnc_addEventHandler;
-
-    [QGVAR(reloaded), {
-        params ["_vehicle", "_unit"];
-        if ([_vehicle, _unit] call FUNC(canReload)) then {
-            _vehicle setVariable [QGVAR(fired), (_vehicle getVariable [QGVAR(fired), 0]) - 1, true];
-        };
-    }] call CBA_fnc_addEventHandler;
 };
 
 if (hasInterface) then {

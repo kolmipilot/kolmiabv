@@ -9,6 +9,14 @@
             <English>Line charge</English>
             <Polish>Ładunek wydłużony</Polish>
         </Key>
+        <Key ID="STR_KOLMIABV_Line_Charge_ChargeLeft">
+            <English>Line charge (left)</English>
+            <Polish>Ładunek wydłużony (lewy)</Polish>
+        </Key>
+        <Key ID="STR_KOLMIABV_Line_Charge_ChargeRight">
+            <English>Line charge (right)</English>
+            <Polish>Ładunek wydłużony (prawy)</Polish>
+        </Key>
         <Key ID="STR_KOLMIABV_Line_Charge_ClearChance">
             <English>Clearing chance</English>
             <Polish>Skuteczność rozminowania</Polish>
@@ -56,14 +64,6 @@
         <Key ID="STR_KOLMIABV_Line_Charge_Misfired">
             <English>Misfire. Set the charge off by hand.</English>
             <Polish>Niewypał. Zdetonuj ładunek ręcznie.</Polish>
-        </Key>
-        <Key ID="STR_KOLMIABV_Line_Charge_Reload">
-            <English>Reload line charge</English>
-            <Polish>Przeładuj ładunek wydłużony</Polish>
-        </Key>
-        <Key ID="STR_KOLMIABV_Line_Charge_Reloading">
-            <English>Reloading line charge...</English>
-            <Polish>Przeładowywanie ładunku wydłużonego...</Polish>
         </Key>
     </Package>
 </Project>

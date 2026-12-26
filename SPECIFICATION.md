@@ -124,12 +124,15 @@ The project's own files disagree [Fact]:
 
 Checked in game on 2026-12-26. Open faults are in [[TODO]].
 
-- **Interior.** The driver and the commander each have a compartment with a screen that shows a live camera picture.
+- **Turret.** The superstructure turns 90 degrees to each side and carries the launchers, the commander's cupola, the M2, the sight and the smoke launchers. From there only the cupola with the M2 turns on, up to 175 degrees to each side.
+- **Interior.** The driver and the commander each have a compartment with a screen that shows a live camera picture and a status screen with values from the vehicle. The driver's shows speed, engine speed, heading, fuel, damage to the engine and tracks, plow and lane marking. The commander's shows both launchers, the laid charge, plow, lane marking, M2 rounds, smoke, reactive armour and turret direction. The driver sees the real terrain through three periscopes.
 - **Driver hatch.** It is a new hatch in the front deck, with a raised ring and three periscopes in front. The source model has one, but it lies under the superstructure, with no room for a head.
-- **Gun.** An M2 stands on the commander's hatch. It fires turned in and turned out, turns 95 degrees to each side and elevates from -8 to 45 degrees. A muzzle flash shows only while it fires.
+- **Gun.** An M2 stands on the commander's hatch. It fires turned in and turned out and elevates from -8 to 45 degrees. A muzzle flash shows only while it fires.
 - **Sight.** Turned in, the commander looks through an observation device that turns with the gun, and its view follows the gun's elevation. Turned out, he aims over the gun's own sights. In both cases shots land within 0.06 degrees of the crosshair.
 - **Getting in.** ACE shows the get-in actions at the two hatches, in reach from the ground on both sides.
-- **Protection.** In single tests, .50 cal fire did no damage to the hull, one PG-32V or 120 mm hit took about 16 to 22 %, and rifle and .50 cal fire did not reach crew who were turned in. Crew who are turned out can be hit.
+- **Smoke.** Two magazines of two salvos on the turret. The second magazine loads for 60 s, as in vanilla tanks.
+- **Reactive armour.** 13 groups of tiles on the turret: three in front, three on each cheek and two on each side. Each is a hit point with an armour simulation from `CfgArmorSimulations`, the engine's own mechanism. The first shaped charge uses a group up and goes on with 5 % of its speed; the next one at the same place does damage. .50 cal fire does not use a group up. Repairing the vehicle restores the groups.
+- **Protection.** 200 rounds of .50 cal on the turret or the gun do no damage. Away from the reactive armour the vehicle is destroyed by 11 PG-7 or by 5 to 7 hits of 120 mm APFSDS. For comparison, a vanilla Slammer hit in the side took 13 PG-7 or 3 APFSDS. Rifle and .50 cal fire did not reach crew who were turned in. Crew who are turned out can be hit.
 
 ## 5. Mine plow
 
@@ -141,19 +144,21 @@ Checked in game on 2026-12-26. Open faults are in [[TODO]].
 - **P6.** A detonation on the blade damages the plow, and only lightly the hull. After 3 such detonations the plow stops working until repaired. [Guess]
 - **P7.** The plow handles anti-tank and anti-personnel mines that sit in the ground. Placed charges and IEDs are not reliably cleared and may detonate. [Guess]
 
+- **P8.** Buried mines from 6 m ahead of the blade point cannot go off by themselves while the plow is down. A mine is removed when it is 0.5 m ahead of that point. Mines still held when the plow is raised, or when they are no longer in front of it, work again. [Fact: tested in game, 2026-12-26.]
+
 Real plows push mines aside rather than destroy them. Moving live mines to the lane edge would be more realistic but harder to keep in step in multiplayer, so the draft removes them. This is open question Q4.
 
 ## 6. Line charges
 
 - **L1.** Two charges, one per launcher, fired one at a time.
 - **L2.** Firing requires the vehicle to be almost stationary, the launcher undamaged, and an arming step before the fire command.
-- **L3.** A rocket pulls the charge forward. The charge ends up lying in a straight line 100 m long. [Fact for the lane length; the game rounds the 107 m charge down.]
+- **L3.** A rocket pulls the charge forward, in the direction the turret points. The charge ends up lying in a straight line 100 m long. [Fact for the lane length; the game rounds the 107 m charge down.]
 - **L4.** The laid charge starts 40 m in front of the vehicle. [Guess: chosen to keep the crew clear of the blast.]
 - **L5.** The commander detonates the laid charge with a separate command, no sooner than 3 seconds after it lands. [Guess]
 - **L6.** Detonation sets off mines within the 8 m by 100 m lane. By default 90 % are cleared, so the plow still matters. [Guess]
 - **L7.** The blast harms people, light vehicles and suitable obstacles near the line. It is drawn as a series of explosions, at most 20, to protect frame rate. [Guess]
 - **L8.** Misfire chance is 0 % by default and can be changed in settings. After a misfire, a soldier on foot can set the charge off by hand.
-- **L9.** Reloading happens only near an ammunition vehicle and takes 120 seconds per launcher. [Guess]
+- **L9.** The two charges are magazines of the commander's turret, so vanilla and ACE rearming at an ammunition vehicle reload them. There is no separate reload action. **[Decided] 2026-12-26**, in place of a 120 second action.
 - **L10.** If the vehicle is destroyed while a charge is laid, the charge stays and can be set off by hand.
 
 ## 7. Lane marking
@@ -165,28 +170,28 @@ Real plows push mines aside rather than destroy them. Moving live mines to the l
 - **M5.** The markers are simple objects with no per-frame script.
 - **M6.** Showing the lane on the map is off by default and is a setting.
 
-The marker is the vanilla road cone with a light. A marker that is picked up returns to the supply only within 15 m of the vehicle. [Fact: tested in game and on a local dedicated server with one client, 2026-12-26.]
+The marker is a flag of the mod's own with a green light at the tip. Vehicles drive through it. At night the lights show as small points from 40 m and are faint from 80 m. A marker that is picked up returns to the supply only within 15 m of the vehicle. [Fact: tested in game and on a local dedicated server with one client, 2026-12-26.]
 
 ## 8. Architecture
 
 ### Existing base [Fact]
 
-- HEMTT and CBA project, prefix `z\kolmiabv`, with two addons: `main` (macros, versions) and `common` (shared functions).
+- HEMTT and CBA project, prefix `z\kolmiabv`, with the six addons below.
 - Minimum versions in `script_mod.hpp`: Arma 3 2.20, CBA 3.19.0, ACE 3.21.2.
 - ACE3's current source asks for Arma 3 2.22 (S8). If ACE3 becomes required, check which game version the chosen ACE release needs.
 
-### Proposed addons
+### Addons
 
 | Addon | Responsibility |
 |---|---|
 | `main` | Macros, versions, dependency checks. Exists. |
 | `common` | Helpers shared by the systems, such as finding mines in a box. Exists. |
-| `vehicle` | Vehicle, weapon and ammunition config, model, textures, crew. |
+| `vehicle` | Vehicle config, model, textures, crew, screens, reactive armour. |
 | `plow` | Plow state, movement, mine clearing, damage. |
-| `line_charge` | Launcher state, rocket, laid charge, detonation, reload. |
+| `line_charge` | Launcher state, charge magazines, rocket, laid charge, detonation. |
 | `lane_marking` | Marker objects, dropping, pickup. |
 
-`plow`, `line_charge` and `lane_marking` depend on `common`, not on each other or on `vehicle`. A vehicle opts in to each system through its own config entries. This is what lets the rough model be replaced by the detailed one without touching the scripts.
+`plow`, `line_charge` and `lane_marking` depend on `common`, not on each other or on `vehicle`. The screens in `vehicle` read the state of all three. A vehicle opts in to each system through its own config entries. This is what lets the rough model be replaced by the detailed one without touching the scripts.
 
 ### Rules
 

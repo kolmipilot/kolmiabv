@@ -7,7 +7,7 @@ tags: [kolmiabv, todo]
 
 # TODO
 
-Work follows [[SPECIFICATION]]. Codes such as P4 or Q1 point to items there. Work is in milestone 2. A task is ticked only after it has been checked, as `AGENTS.md` requires.
+Work follows [[SPECIFICATION]]. Codes such as P4 or Q1 point to items there. Work is in section 7. A task is ticked only after it has been checked, as `AGENTS.md` requires.
 
 Milestones 2 to 6 assume the draft's recommendations. If Q3 is answered differently or the model may not be released, revise them first.
 
@@ -115,10 +115,54 @@ Can run alongside milestones 3 to 5 once the rough model drives.
 - [ ] Textures and PAA files (kolmipilot, V8).
 - [ ] Replace the rough model and repeat the tests of milestones 3 to 5.
 
-## 7. Release
+## 7. Second round (kolmipilot, 2026-12-26)
+
+Requested after the first drive. Order of work: model changes first, because one new P3D carries most of them, then scripts, then tests.
+
+### Driver
+
+- [ ] Working screens: speed, engine speed, gear, fuel and plow state from the real vehicle. Speed, engine speed, heading, fuel, damage, plow and flags are right in game. The screen shows no gear.
+- [x] Periscopes the driver can see through from the seat, as in a Merkava. The view must be the real terrain, not a camera picture. Checked with the plow up and down (2026-12-26).
+- [ ] Check where the outside periscopes sit. The source model has its own set under the superstructure; keep one set, and make the inside and the outside match.
+- [x] Turned out, only the driver's head shows above the hatch, not the torso. Checked in game (2026-12-26).
+
+### Turret and gun
+
+- [x] Turn the superstructure up to 90 degrees left and right. The launchers, the cupola, the M2, the sight and the commander move with it. Beyond 90 degrees only the cupola with the M2 goes on (2026-12-26).
+- [x] Fire the line charges in the direction the turret points, and check that the turret clears the hull, the driver's hatch and the raised plow. Checked at 0, 45 and 90 degrees (2026-12-26).
+- [x] Working smoke grenades from the launchers on the turret. Two magazines of two salvos. The second magazine loads for 60 s, as in vanilla tanks (2026-12-26).
+- [ ] Better M2 model: more detail in the receiver, barrel, mount and belt, or a base game model if one can be used as a part. RHSUSAF may be looked at for reference only; none of its files are copied and it does not become a dependency.
+
+### Reactive armour
+
+- [ ] Fix the broken textures on the sloped reactive armour tiles.
+- [x] Make the tiles work as reactive armour: a tile weakens a shaped charge once, is then used up and can be repaired. All 13 groups were hit with PG-7 with the turret at 0 degrees, and 5 of them at 90 degrees: the first shot uses the group up, the second does damage, and `setDamage 0` restores it (2026-12-26).
+
+### Line charges
+
+- [x] The commander's status screen shows the real state: charges left, armed, laid, plow, markers and M2 rounds. Texts fit in English and Polish (2026-12-26).
+- [x] Reload the charges with ACE rearm and with the vanilla rearm at an ammunition vehicle. This replaces the separate 120 second action (L9). Checked with the vanilla truck, `setVehicleAmmo` and the ACE rearm function (2026-12-26).
+
+### Lane marking
+
+- [x] Model a lane flag and drop flags instead of road cones (M2). Visible by day and night. Checked by day and night, with pickup and driving over them (2026-12-26).
+
+### Mine plow
+
+- [x] Find out why anti-personnel mines explode at the plow while anti-tank mines vanish. The script treats both the same: every buried mine is removed, with a 10 % chance to detonate on the blade (P5). So the difference is not intended and has to go. With a detonation chance of 0, all 108 mines of three types were removed at 5 and 12 km/h and none exploded. Mines held by the plow work again after it is raised (2026-12-26).
+
+### Eden
+
+- [ ] Preview picture and icon for the vehicle in Eden (V7). `preview_abv.jpg` is set as `editorPreview` and the game loads it in Eden. Still to do: see it by pointing at the vehicle in the asset list, and make an icon.
+
+### After the work
+
+- [ ] Test all of the above in game and on a local dedicated server, then hand it over for a commit.
+
+## 8. Release
 
 - [x] Remove the template's example function from `common`.
-- [ ] Add the vehicle to Eden and Zeus, with a preview picture (V7).
+- [ ] Add the vehicle to Eden and Zeus (V7). The preview picture is in section 7.
 - [ ] Complete the English and Polish texts (A7).
 - [ ] Run every check in section 9 of the specification on a dedicated server.
 - [ ] Balance the guessed values with real players.
@@ -128,3 +172,4 @@ Can run alongside milestones 3 to 5 once the rough model drives.
 
 - The vehicle overshoots a 90 degree turn at full speed by about 65 degrees. The vanilla Slammer overshoots by about 50.
 - The vehicle sometimes drifts to the right: 1.1 m over 60 m at 12 km/h with the plow lowered, and 0 to 1.2 m with it raised. The Slammer does not drift.
+- The game log warns that the hit points of all 13 reactive armour groups share vertices with the bone `turret`, and that the shadow LOD has too many vertices, so shadows are disabled for it.

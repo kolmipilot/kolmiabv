@@ -25,6 +25,8 @@ private _dropped = _vehicle getVariable [QGVAR(dropped), 0];
     _position set [2, 0];
 
     private _marker = createVehicle [QGVAR(marker), _position, [], 0, "CAN_COLLIDE"];
+    // Flags wave away from the lane
+    _marker setDir (getDir _vehicle + ([180, 0] select (_vehicle worldToModel _position select 0 > 0)));
     _marker setVectorUp surfaceNormal _position;
     _dropped = _dropped + 1;
 
