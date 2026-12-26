@@ -28,7 +28,7 @@
 **kolmipilot's Assault Breacher Vehicle** (KOLMIABV) is an Arma 3 mod in early development. Its goal is to add an Assault Breacher Vehicle, an armoured engineering vehicle that clears lanes through minefields and obstacles.
 
 > [!IMPORTANT]
-> The vehicle is not in the mod yet. The repository currently contains only the addon framework, so there is nothing to play with at this stage.
+> The mod contains a drivable M1150 ABV with a turning turret, a .50 cal M2, reactive armour, a mine plow, line charges and lane marking flags. These have been tested in game in single player and only partly in multiplayer, and there is no public release yet.
 
 ## Current State
 
