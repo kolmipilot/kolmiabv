@@ -1,42 +1,84 @@
 <!-- markdownlint-disable MD033 -->
 
-<h1 align="center">TMP_MOD_NAME</h1>
+<h1 align="center">kolmipilot's Assault Breacher Vehicle</h1>
 <p align="center">
-    <a href="https://github.com/TMP_REPO_OWNER/TMP_REPO_NAME/releases/latest">
-        <img src="https://img.shields.io/badge/Version-TMP_VERSION-blue?style=flat-square" alt="TMP_MOD_NAME Version">
+    <a href="https://github.com/kolmipilot/kolmiabv/releases/latest">
+        <img src="https://img.shields.io/badge/Version-TMP_VERSION-blue?style=flat-square" alt="kolmipilot's Assault Breacher Vehicle Version">
     </a>
-    <a href="https://github.com/TMP_REPO_OWNER/TMP_REPO_NAME/issues">
-        <img src="https://img.shields.io/github/issues-raw/TMP_REPO_OWNER/TMP_REPO_NAME.svg?style=flat-square&label=Issues" alt="TMP_MOD_NAME Issues">
+    <a href="https://github.com/kolmipilot/kolmiabv/issues">
+        <img src="https://img.shields.io/github/issues-raw/kolmipilot/kolmiabv.svg?style=flat-square&label=Issues" alt="kolmipilot's Assault Breacher Vehicle Issues">
     </a>
+    <!-- Enable after the first Steam Workshop upload and replace TMP_MOD_ID:
     <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=TMP_MOD_ID">
-        <img src="https://img.shields.io/steam/downloads/TMP_MOD_ID.svg?style=flat-square&label=Downloads" alt="TMP_MOD_NAME Downloads">
+        <img src="https://img.shields.io/steam/downloads/TMP_MOD_ID.svg?style=flat-square&label=Downloads" alt="kolmipilot's Assault Breacher Vehicle Downloads">
     </a>
-    <a href="https://github.com/TMP_REPO_OWNER/TMP_REPO_NAME/blob/master/LICENSE.md">
-        <img src="https://img.shields.io/badge/License-TMP_MOD_LICENSE-red?style=flat-square" alt="TMP_MOD_NAME License">
+    -->
+    <a href="https://github.com/kolmipilot/kolmiabv/blob/master/LICENSE.md">
+        <img src="https://files.bistudio.com/public/05cc43a8-c3a7-4355-b138-1a6b5a557da8-1" alt="kolmipilot's Assault Breacher Vehicle License">
     </a>
     <br>
-    <img src="https://img.shields.io/github/actions/workflow/status/TMP_REPO_OWNER/TMP_REPO_NAME/hemtt.yml?style=flat-square&label=HEMTT" alt="HEMTT check">
-    <img src="https://img.shields.io/github/actions/workflow/status/TMP_REPO_OWNER/TMP_REPO_NAME/style-check.yml?style=flat-square&label=Validate" alt="Validate tools">
+    <img src="https://img.shields.io/github/actions/workflow/status/kolmipilot/kolmiabv/hemtt.yml?style=flat-square&label=HEMTT" alt="HEMTT check">
+    <img src="https://img.shields.io/github/actions/workflow/status/kolmipilot/kolmiabv/style-check.yml?style=flat-square&label=Validate" alt="Validate tools">
 </p>
 
 <p align="center">
     <b>Requires the latest version of <a href="https://github.com/CBATeam/CBA_A3/releases/latest">CBA A3</a></b>
 </p>
 
-**TMP_MOD_NAME** (TMP_MOD_ACRONYM) is ...
+**kolmipilot's Assault Breacher Vehicle** (KOLMIABV) is an Arma 3 mod in early development. Its goal is to add an Assault Breacher Vehicle, an armoured engineering vehicle that clears lanes through minefields and obstacles.
 
-## Key Features
+> [!IMPORTANT]
+> The vehicle is not in the mod yet. The repository currently contains only the addon framework, so there is nothing to play with at this stage.
 
-* **Feature:** Description
+## Current State
+
+* **Framework:** Main and common addons, with CBA versioning and function registration.
+* **Vehicle:** Not started.
+* **Public release:** None.
+
+## Planned Features
+
+None of these features exist yet. The first release is planned to include:
+
+* **Breacher vehicle:** A drivable tracked vehicle modelled on the US M1150, with its own 3D model.
+* **Mine plow:** A front plow that clears mines from the vehicle's path.
+* **Line charges:** Rocket-launched explosive line charges that clear a lane ahead of the vehicle.
+* **Lane marking:** Markers that show the cleared lane to following vehicles.
+
+**Still open:** Whether ACE3 will be required, optional or not used.
+
+## Requirements
+
+* **Arma 3:** 2.20 or later
+* **CBA A3:** 3.19.0 or later
 
 ## Documentation
 
-* [Example](./docs/README.md) - Summary
+* [HEMTT Guidelines](./docs/skills/hemtt/skill.md) - Checking, building and releasing the mod
+* [Arma 3 Guidelines](./docs/skills/arma3/skill.md) - SQF, configuration and engine integration
+* [CBA Guidelines](./docs/skills/cba/skill.md) - Events, settings and keybindings
+* [ACE3 Guidelines](./docs/skills/ace/skill.md) - Coding standards and ACE3 integration
+* [Template Guide](./docs/TEMPLATE-GUIDE.md) - Project template, tools and versioning
+
+## Building
+
+Install [HEMTT](https://hemtt.dev/installation/index.html), then run these commands in the project folder:
+
+```powershell
+hemtt check
+hemtt build
+```
+
+`hemtt check` validates the project. `hemtt build` creates a local test build in `.hemttout/build`.
 
 ## Contributing
 
 For new contributors, see the [Contributing Setup & Guidelines](./.github/CONTRIBUTING.md).
 
+## Credits
+
+Based on A3_Mod_Template by WOJTEK885. Includes header files from [CBA_A3](https://github.com/CBATeam/CBA_A3) and development tools derived from [ACE3](https://github.com/acemod/ACE3).
+
 ## License
 
-TMP_MOD_NAME is licensed under [TMP_MOD_LICENSE](./LICENSE.md).
+kolmipilot's Assault Breacher Vehicle is licensed under [APL-ND](./LICENSE.md). Some files come from other projects and keep their own licenses, see [Third-party notices](./THIRD-PARTY-NOTICES.md).

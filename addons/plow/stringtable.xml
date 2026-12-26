@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="KOLMIABV">
+    <Package name="Plow">
+        <Key ID="STR_KOLMIABV_Plow_DetonationChance">
+            <English>Detonation chance</English>
+            <Polish>Szansa detonacji</Polish>
+        </Key>
+        <Key ID="STR_KOLMIABV_Plow_DetonationChance_Tooltip">
+            <English>Chance that a mine goes off on the blade instead of being removed.</English>
+            <Polish>Szansa, że mina wybuchnie na lemieszu zamiast zostać usunięta.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIABV_Plow_DisplayName">
+            <English>Mine plow</English>
+            <Polish>Pług przeciwminowy</Polish>
+        </Key>
+        <Key ID="STR_KOLMIABV_Plow_MaxHits">
+            <English>Detonations to break the plow</English>
+            <Polish>Liczba detonacji niszcząca pług</Polish>
+        </Key>
+        <Key ID="STR_KOLMIABV_Plow_MaxHits_Tooltip">
+            <English>After this many detonations on the blade the plow stops working until repaired.</English>
+            <Polish>Po tylu detonacjach na lemieszu pług przestaje działać do czasu naprawy.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIABV_Plow_MaxSpeed">
+            <English>Speed limit (km/h)</English>
+            <Polish>Limit prędkości (km/h)</Polish>
+        </Key>
+        <Key ID="STR_KOLMIABV_Plow_MaxSpeed_Tooltip">
+            <English>Top speed of a player-driven vehicle while its plow is lowered.</English>
+            <Polish>Prędkość maksymalna pojazdu prowadzonego przez gracza z opuszczonym pługiem.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIABV_Plow_Repair">
+            <English>Repair plow</English>
+            <Polish>Napraw pług</Polish>
+        </Key>
+        <Key ID="STR_KOLMIABV_Plow_Repairing">
+            <English>Repairing plow...</English>
+            <Polish>Naprawianie pługa...</Polish>
+        </Key>
+        <Key ID="STR_KOLMIABV_Plow_Toggle">
+            <English>Raise/lower plow</English>
+            <Polish>Podnieś/opuść pług</Polish>
+        </Key>
+        <Key ID="STR_KOLMIABV_Plow_Toggle_Tooltip">
+            <English>Raises or lowers the mine plow. Driver only.</English>
+            <Polish>Podnosi lub opuszcza pług przeciwminowy. Tylko kierowca.</Polish>
+        </Key>
+    </Package>
+</Project>

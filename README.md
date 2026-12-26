@@ -1,77 +1,84 @@
-# A3_Mod_Template by WOJTEK885
+<!-- markdownlint-disable MD033 -->
 
-Arma 3 mod project template using [HEMTT](https://hemtt.dev/) and [CBA_A3](https://github.com/CBATeam/CBA_A3). Includes basic configuration, automation scripts, additional utilities and other QoL features. Made with the [ACE3 Coding Guidelines](https://ace3.acemod.org/wiki/development/) in mind to make your modding life easier.
+<h1 align="center">kolmipilot's Assault Breacher Vehicle</h1>
+<p align="center">
+    <a href="https://github.com/kolmipilot/kolmiabv/releases/latest">
+        <img src="https://img.shields.io/badge/Version-TMP_VERSION-blue?style=flat-square" alt="kolmipilot's Assault Breacher Vehicle Version">
+    </a>
+    <a href="https://github.com/kolmipilot/kolmiabv/issues">
+        <img src="https://img.shields.io/github/issues-raw/kolmipilot/kolmiabv.svg?style=flat-square&label=Issues" alt="kolmipilot's Assault Breacher Vehicle Issues">
+    </a>
+    <!-- Enable after the first Steam Workshop upload and replace TMP_MOD_ID:
+    <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=TMP_MOD_ID">
+        <img src="https://img.shields.io/steam/downloads/TMP_MOD_ID.svg?style=flat-square&label=Downloads" alt="kolmipilot's Assault Breacher Vehicle Downloads">
+    </a>
+    -->
+    <a href="https://github.com/kolmipilot/kolmiabv/blob/master/LICENSE.md">
+        <img src="https://files.bistudio.com/public/05cc43a8-c3a7-4355-b138-1a6b5a557da8-1" alt="kolmipilot's Assault Breacher Vehicle License">
+    </a>
+    <br>
+    <img src="https://img.shields.io/github/actions/workflow/status/kolmipilot/kolmiabv/hemtt.yml?style=flat-square&label=HEMTT" alt="HEMTT check">
+    <img src="https://img.shields.io/github/actions/workflow/status/kolmipilot/kolmiabv/style-check.yml?style=flat-square&label=Validate" alt="Validate tools">
+</p>
 
-For HEMTT installation and configuration please refer to [The HEMTT Book](https://hemtt.dev/index.html).
+<p align="center">
+    <b>Requires the latest version of <a href="https://github.com/CBATeam/CBA_A3/releases/latest">CBA A3</a></b>
+</p>
 
-> [!NOTE]
-> This guide just tells about the template, it's not intended to be a mod readme, nor be a part of the released mod.
->
-> - Mod README template can be found in [`docs/README.md`](./docs/README.md).
-
-## Initial Project Setup
-
-1. Find and replace every occurrence of the following: (Ctrl+Shift+F in VSCode)
-
-| Placeholder       | Replace with      | Comments                   | Example                     |
-| ----------------- | ----------------- | -------------------------- | --------------------------- |
-| `TMP_MOD_NAME`    | Mod's full name   |                            | Advanced Banana Environment |
-| `TMP_MOD_ACRONYM` | Mod's acronym     | all uppercase              | ABE                         |
-| `TMP_MOD_PREFIX`  | Mod's prefix      | acronym, but lowercase     | abe                         |
-| `TMP_MOD_AUTHOR`  | Mod's author      | that's you or your team    | ABE Team                    |
-| `TMP_REPO_OWNER`  | GitHub repo owner |                            | ABE-Organization            |
-| `TMP_REPO_NAME`   | GitHub repo name  | no spaces, use _ or - or . | ABE3                        |
-| `TMP_MOD_LICENSE` | Chosen license    |                            | APL-ND                      |
-| `TMP_MOD_ID`      | Steam Workshop ID | after the initial upload   | 1234567890                  |
-
-> You may also find `TMP_VERSION` - it's used by hook scripts and should not be replaced manually.
-
-2. Add a logo file named `logo_TMP_MOD_PREFIX_ca.paa` (referenced in `./mod.cpp`).
-3. Add a `LICENSE.md` for your project, replacing the template's license.
-
-### After the initial setup:
-
-* Root [`README.md`](./README.md) file should be replaced with [`docs/README.md`](./docs/README.md).
-* Content of the guide you're reading now can be later found in [`docs/TEMPLATE-GUIDE.md`](docs/TEMPLATE-GUIDE.md) or deleted if not needed.
+**kolmipilot's Assault Breacher Vehicle** (KOLMIABV) is an Arma 3 mod in early development. Its goal is to add an Assault Breacher Vehicle, an armoured engineering vehicle that clears lanes through minefields and obstacles.
 
 > [!IMPORTANT]
-> Remember that `docs/README.md` is treated as the source-of-truth and overwrites the root `README.md` after every release.
+> The vehicle is not in the mod yet. The repository currently contains only the addon framework, so there is nothing to play with at this stage.
 
-## Tools & Automation
+## Current State
 
-`tools/` contains Python helpers used by the project and CI:
+* **Framework:** Main and common addons, with CBA versioning and function registration.
+* **Vehicle:** Not started.
+* **Public release:** None.
 
-- `config_style_checker.py` - validates `.cpp/.hpp/.rvmat/.cfg` style (tabs, brackets, class formatting).
-- `stringtable_validator.py` - validates `stringtable.xml` structure and style.
-- `release.py` - orchestrates a release (version bump, validation, release).
-- `fs_naming.py` - keeps the release archive's `@` folder name Windows-safe (auto-fixes `[hemtt.release] folder`).
-- `logger.py` - shared logging and project-prefix helpers used by the other tools.
+## Planned Features
 
-### Versioning
+None of these features exist yet. The first release is planned to include:
 
-Current version is stored in `addons/main/script_version.hpp`. You can use `release.py` to bump it automatically (see `Releases` section).
+* **Breacher vehicle:** A drivable tracked vehicle modelled on the US M1150, with its own 3D model.
+* **Mine plow:** A front plow that clears mines from the vehicle's path.
+* **Line charges:** Rocket-launched explosive line charges that clear a lane ahead of the vehicle.
+* **Lane marking:** Markers that show the cleared lane to following vehicles.
 
-The version is stamped into the root `README.md` and `mod.cpp` on every build, and the README itself is copied from `docs/` on every release. This means the root `README.md` reflects the latest released version while `docs/README.md` remains the maintained copy.
+**Still open:** Whether ACE3 will be required, optional or not used.
 
-### Releases
+## Requirements
 
-When working using this template, don't manuall y run `hemtt release`, instead use:
-```bash
-python tools/release.py
+* **Arma 3:** 2.20 or later
+* **CBA A3:** 3.19.0 or later
+
+## Documentation
+
+* [HEMTT Guidelines](./docs/skills/hemtt/skill.md) - Checking, building and releasing the mod
+* [Arma 3 Guidelines](./docs/skills/arma3/skill.md) - SQF, configuration and engine integration
+* [CBA Guidelines](./docs/skills/cba/skill.md) - Events, settings and keybindings
+* [ACE3 Guidelines](./docs/skills/ace/skill.md) - Coding standards and ACE3 integration
+* [Template Guide](./docs/TEMPLATE-GUIDE.md) - Project template, tools and versioning
+
+## Building
+
+Install [HEMTT](https://hemtt.dev/installation/index.html), then run these commands in the project folder:
+
+```powershell
+hemtt check
+hemtt build
 ```
 
-| Flag             | Description                                         |
-| ---------------- | --------------------------------------------------- |
-| `--major`        | Bumps the major version, resets minor and patch.    |
-| *(default)*      | Bumps the minor version, resets patch.              |
-| `--patch`        | Bumps just the patch number.                        |
-| `--skip-bump`    | Makes a release with no version bump.               |
+`hemtt check` validates the project. `hemtt build` creates a local test build in `.hemttout/build`.
 
-A post-release hook renames the output archive to `<name>_v<version>.zip` (e.g. `TMP_MOD_NAME_v0.0.0.zip`) to be used in GitHub release assets.
+## Contributing
+
+For new contributors, see the [Contributing Setup & Guidelines](./.github/CONTRIBUTING.md).
+
+## Credits
+
+Based on A3_Mod_Template by WOJTEK885. Includes header files from [CBA_A3](https://github.com/CBATeam/CBA_A3) and development tools derived from [ACE3](https://github.com/acemod/ACE3).
 
 ## License
 
-- The template's original files are licensed under the **MIT** license - see the repo root [`LICENSE.md`](./LICENSE.md).
-- `tools/config_style_checker.py` and `tools/stringtable_validator.py` are derived from the ACE project and remain under the **GPLv2** license; they are not covered by the MIT license - see [`THIRD-PARTY-NOTICES.md`](./THIRD-PARTY-NOTICES.md).
-
-When building a mod from this template, replace the `TMP_MOD_LICENSE` placeholder and the license file with your own mod's license. MIT means you can do whatever you want and your addon content is licensed however you choose.
+kolmipilot's Assault Breacher Vehicle is licensed under [APL-ND](./LICENSE.md). Some files come from other projects and keep their own licenses, see [Third-party notices](./THIRD-PARTY-NOTICES.md).

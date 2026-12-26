@@ -25,3 +25,4 @@ tools/output
 *.7z
 *.tar
 *.tar.gz
+graphify-out/

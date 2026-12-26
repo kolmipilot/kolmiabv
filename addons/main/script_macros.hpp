@@ -32,8 +32,8 @@
 #ifdef DISABLE_COMPILE_CACHE
     #define LINKFUNC(x) {call FUNC(x)}
     #define PREP(fncName) FUNC(fncName) = compile preprocessFileLineNumbers QPATHTOF(functions\DOUBLES(fnc,fncName).sqf)
-    #define PREP_RECOMPILE_START    if (isNil "TMP_MOD_PREFIX_fnc_recompile") then {TMP_MOD_PREFIX_recompiles = []; TMP_MOD_PREFIX_fnc_recompile = {{call _x} forEach TMP_MOD_PREFIX_recompiles;}}; private _recomp = {
-    #define PREP_RECOMPILE_END      }; call _recomp; TMP_MOD_PREFIX_recompiles pushBack _recomp;
+    #define PREP_RECOMPILE_START    if (isNil "kolmiabv_fnc_recompile") then {kolmiabv_recompiles = []; kolmiabv_fnc_recompile = {{call _x} forEach kolmiabv_recompiles;}}; private _recomp = {
+    #define PREP_RECOMPILE_END      }; call _recomp; kolmiabv_recompiles pushBack _recomp;
 #else
     #define LINKFUNC(x) FUNC(x)
     #define PREP(fncName) [QPATHTOF(functions\DOUBLES(fnc,fncName).sqf), QFUNC(fncName)] call CBA_fnc_compileFunction

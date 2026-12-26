@@ -1,0 +1,21 @@
+#include "script_component.hpp"
+
+class CfgPatches {
+    class ADDON {
+        author = AUTHOR;
+        authors[] = {"kolmipilot"};
+        url = ECSTRING(Main,Url);
+        name = COMPONENT_NAME;
+        requiredVersion = REQUIRED_VERSION;
+        requiredAddons[] = {
+            "kolmiabv_main",
+            "A3_Armor_F",
+            "A3_Sounds_F"
+        };
+        units[] = {"kolmiabv_abv"};
+        weapons[] = {};
+        VERSION_CONFIG;
+    };
+};
+
+#include "CfgVehicles.hpp"

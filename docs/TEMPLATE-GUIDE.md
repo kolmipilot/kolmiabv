@@ -72,7 +72,8 @@ A post-release hook renames the output archive to `<name>_v<version>.zip` (e.g. 
 
 ## License
 
-- The template's original files are licensed under the **MIT** license - see the repo root [`LICENSE.md`](./LICENSE.md).
+- This mod is licensed under **APL-ND** - see [`LICENSE.md`](./LICENSE.md).
+- The template's original files are licensed under the **MIT** license - see [`THIRD-PARTY-NOTICES.md`](./THIRD-PARTY-NOTICES.md).
 - `tools/config_style_checker.py` and `tools/stringtable_validator.py` are derived from the ACE project and remain under the **GPLv2** license; they are not covered by the MIT license - see [`THIRD-PARTY-NOTICES.md`](./THIRD-PARTY-NOTICES.md).
 
-When building a mod from this template, replace the `TMP_MOD_LICENSE` placeholder and the license file with your own mod's license. MIT means you can do whatever you want and your addon content is licensed however you choose.
+When building a mod from this template, replace the `TMP_MOD_LICENSE` placeholder and the license file with your own mod's license, and keep the template's MIT copyright and permission notice in `THIRD-PARTY-NOTICES.md`.
