@@ -32,7 +32,7 @@ Milestones 2 to 6 assume the draft's recommendations. If Q3 is answered differen
 - [ ] Fix `AGENTS.md`: a second section numbered 2 follows section 10.
 - [ ] Make the dependencies agree in `script_mod.hpp`, `CfgSettings.hpp`, `config.cpp` and `docs/README.md` (needs Q3).
 - [ ] Check the minimum Arma 3 version against the chosen ACE3 release. The project says 2.20 and ACE3's current source says 2.22.
-- [ ] Write the description and feature list in `docs/README.md`, which still holds template text.
+- [x] Write the description and feature list in `docs/README.md` (2026-12-26).
 - [x] Run `hemtt check` on the unchanged project as a baseline. Result on 2026-12-26: no errors or warnings.
 
 ## 2. Rough model that drives
@@ -111,6 +111,7 @@ Can run alongside milestones 3 to 5 once the rough model drives.
 - [x] Rebuild the driver's hatch with a clean edge, ring and periscopes. The lid clears the periscopes (2026-12-26).
 - [x] Lower the front deck in the shadow LOD (10000). The deck is lit, the closed hatch has a clear outline, and the open lid matches the deck. Shadows on the ground are unchanged at 07:00, 12:00 and 17:00 (2026-12-26).
 - [x] Raise the driver's lid 0.18 m instead of 0.13 m (`driver_hatch_lift` in `model.cfg`). It clears the lifting eye by about 34 mm and does not touch the periscopes (2026-12-26).
+- [x] Keep the plow blade and the side skirts complete at a distance. Detail level 40 uses the plow of level 20. Checked from the front, both sides and rear at 45, 60, 150 and 300 m (2026-12-26).
 - [ ] Refine armour and damage zones (V4, V5).
 - [ ] Textures and PAA files (kolmipilot, V8).
 - [ ] Replace the rough model and repeat the tests of milestones 3 to 5.
@@ -172,4 +173,5 @@ Requested after the first drive. Order of work: model changes first, because one
 
 - The vehicle overshoots a 90 degree turn at full speed by about 65 degrees. The vanilla Slammer overshoots by about 50.
 - The vehicle sometimes drifts to the right: 1.1 m over 60 m at 12 km/h with the plow lowered, and 0 to 1.2 m with it raised. The Slammer does not drift.
-- The game log warns that the hit points of all 13 reactive armour groups share vertices with the bone `turret`, and that the shadow LOD has too many vertices, so shadows are disabled for it.
+- On `hemtt dev` builds the game log warns that the hit points of all 13 reactive armour groups share vertices with the bone `turret`.
+- On `hemtt dev` builds the game log still says "Too detailed shadow lod ... shadows disabled", for detail level 40. `hemtt build` does not give the warning, and there the shadow is complete at 10 and 50 m.

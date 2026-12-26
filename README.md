@@ -33,17 +33,17 @@
 ## Current State
 
 * **Framework:** Main and common addons, with CBA versioning and function registration.
-* **Vehicle:** Not started.
+* **Vehicle:** Drivable and working in game. The model, textures and balance are still being refined.
 * **Public release:** None.
 
-## Planned Features
+## Features
 
-None of these features exist yet. The first release is planned to include:
+These features are in the mod and planned for the first release:
 
-* **Breacher vehicle:** A drivable tracked vehicle modelled on the US M1150, with its own 3D model.
+* **Breacher vehicle:** A drivable tracked vehicle modelled on the US M1150, with its own 3D model, a turning turret, a .50 cal M2 and reactive armour.
 * **Mine plow:** A front plow that clears mines from the vehicle's path.
 * **Line charges:** Rocket-launched explosive line charges that clear a lane ahead of the vehicle.
-* **Lane marking:** Markers that show the cleared lane to following vehicles.
+* **Lane marking:** Flags that show the cleared lane to following vehicles.
 
 **Still open:** Whether ACE3 will be required, optional or not used.
 
