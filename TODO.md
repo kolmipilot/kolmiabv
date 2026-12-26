@@ -105,11 +105,12 @@ Can run alongside milestones 3 to 5 once the rough model drives.
 - [x] Turn the crew positions round in the P3D. Both face forward, turned in and turned out (2026-12-26).
 - [x] Lower the commander's outer position in the P3D. He stands in the hatch with his hands on the grips, clear of the lid, and his hands follow the gun (2026-12-26).
 - [x] Add the crew positions to Fire Geometry and View Geometry. Rifle fire hits both when turned out; rifle and .50 cal fire did not reach them turned in (2026-12-26).
-- [ ] Add the crew positions to detail level 10. They are missing there and in level 20 in the current P3D.
+- [x] Add the crew positions to detail level 10. Both show when turned out, seen from about 39 m (2026-12-26).
+- [x] Add the crew positions to detail level 20. Turned-out driver and commander show from 50, 100 and 200 m, and the M2 flash is hidden unless firing, by day and night (2026-12-26).
 - [x] Make the commander's sight follow the gun's elevation. The error is at most 0.06 degrees at -8, 0, 20 and 45 degrees, turned in and turned out (2026-12-26).
 - [x] Rebuild the driver's hatch with a clean edge, ring and periscopes. The lid clears the periscopes (2026-12-26).
-- [ ] Lower the front deck in the shadow LOD (10000). It lies 4 to 15 cm above the visible deck, so the deck is always in shadow: the closed hatch has no outline and the open lid looks too pale. Tried in a scratch copy, which fixed both.
-- [ ] Raise the driver's lid 0.18 m instead of 0.13 m (`driver_hatch_lift` in `model.cfg`). It now passes through the lifting eye on the left of the front deck.
+- [x] Lower the front deck in the shadow LOD (10000). The deck is lit, the closed hatch has a clear outline, and the open lid matches the deck. Shadows on the ground are unchanged at 07:00, 12:00 and 17:00 (2026-12-26).
+- [x] Raise the driver's lid 0.18 m instead of 0.13 m (`driver_hatch_lift` in `model.cfg`). It clears the lifting eye by about 34 mm and does not touch the periscopes (2026-12-26).
 - [ ] Refine armour and damage zones (V4, V5).
 - [ ] Textures and PAA files (kolmipilot, V8).
 - [ ] Replace the rough model and repeat the tests of milestones 3 to 5.
