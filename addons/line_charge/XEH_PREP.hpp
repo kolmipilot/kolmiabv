@@ -1,0 +1,12 @@
+PREP(addActions);
+PREP(canFire);
+PREP(canReload);
+PREP(clearLane);
+PREP(createCharge);
+PREP(detonate);
+PREP(detonateCommand);
+PREP(fire);
+PREP(flightEffect);
+PREP(initSettings);
+PREP(lightFuze);
+PREP(reload);

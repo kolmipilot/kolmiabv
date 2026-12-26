@@ -42,7 +42,10 @@ Milestones 2 to 6 assume the draft's recommendations. If Q3 is answered differen
 - [x] Create the `vehicle` addon with a driver and a commander seat.
 - [x] Build it with Arma 3 Tools and check the model in game.
 - [x] Automatic driving test on flat ground: an AI driver reached 65 km/h, turned, stopped and stayed upright (2026-12-26).
-- [ ] Retest the model after adding the driving geometry parts `Track_L`, `Track_R` and `Slide`.
+- [x] Retest the model after adding the driving geometry parts `Track_L`, `Track_R` and `Slide`. A low wall was crossed in 9 of 9 runs at 10, 20 and 30 km/h (2026-12-26).
+- [x] Match the track texture to the ground speed: `tracksSpeed` 2.04, accurate to about 3 % (2026-12-26).
+- [ ] Move the centre of mass about 0.3 m forward in the P3D. The hull rests 0.9 degrees nose up, so the rear of the track sinks about 4 cm (estimate from trials at 0.2 and 0.4 m).
+- [ ] Rework the drive sprocket in the P3D: it is a flat disc with jagged bits at its lower edge.
 - [ ] Drive it by hand from Eden: steering, reversing, slopes, sound, getting in on foot (kolmipilot).
 - [ ] Test water, damage and multiplayer.
 - [x] Credit the model's author in `THIRD-PARTY-NOTICES.md`.
@@ -65,14 +68,18 @@ Written with the draft's answers: ACE3 is required (Q3) and cleared mines are re
 
 ## 4. Line charges
 
-- [ ] Build a rough test of a 100 m row of explosions, and measure frame rate and server load (L7).
-- [ ] Choose how the laid charge is drawn: rope, segments or one object.
-- [ ] Create the `line_charge` addon with arm, fire and detonate steps (L1, L2, L5).
-- [ ] Add the rocket flight and the laid charge (L3, L4).
-- [ ] Set off mines in the lane, decided by the server (L6).
-- [ ] Add misfires and detonation by hand (L8, L10).
-- [ ] Add reloading (L9).
-- [ ] Test on a slope, over walls and wire, and with a late joiner (A3).
+Tested in game on 2026-12-26, also on a local dedicated server with one client.
+
+- [x] Build a rough test of a 100 m row of explosions, and measure frame rate and server load (L7). Worst frame during the blast 12 to 19 ms on the VR map. Server load was not measured.
+- [x] Choose how the laid charge is drawn: 20 segments.
+- [x] Create the `line_charge` addon with arm, fire and detonate steps (L1, L2, L5).
+- [x] Add the rocket flight and the laid charge (L3, L4). The sound has not been listened to.
+- [x] Set off mines in the lane, decided by the server (L6). 162 of 180 mines cleared at 90 %; mines outside the lane stay live.
+- [x] Add misfires and detonation by hand (L8, L10).
+- [x] Add reloading (L9).
+- [x] Test on a 30 degree slope.
+- [ ] Test over walls and wire, and with a late joiner (A3).
+- [ ] Decide whether the blast should kill people on foot 25 m from the line, as it does now. At 40 m they are unharmed (L7).
 
 ## 5. Lane marking
 
@@ -104,3 +111,4 @@ Can run alongside milestones 3 to 5 once the rough model drives.
 
 - `hemtt check` warns that `armour.rvmat` is missing. The file is in the game's `data_f.pbo`, so this is a false alarm.
 - The vehicle overshoots a 90 degree turn at full speed by about 65 degrees. The vanilla Slammer overshoots by about 50.
+- With the plow lowered, the vehicle drifts about 1.3 m to the right over 60 m at 12 km/h. With it raised the drift is about 0.4 m.

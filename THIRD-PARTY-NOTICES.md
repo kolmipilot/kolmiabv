@@ -71,10 +71,16 @@ https://github.com/CBATeam/CBA_A3/blob/master/LICENSE.md
 
 ## M1150 ABV Breacher model
 
-The following file is derived from "M1150 ABV Breacher – US Army (WARNO mod)"
+The following files are derived from "M1150 ABV Breacher – US Army (WARNO mod)"
 by [rran81](https://sketchfab.com/rran81):
 
 - `addons/vehicle/data/kolmiabv_abv.p3d`
+- `addons/vehicle/data/abv_hull_co.paa`
+- `addons/vehicle/data/abv_hull_nohq.paa`
+- `addons/vehicle/data/abv_hull_smdi.paa`
+- `addons/vehicle/data/abv_super_co.paa`
+- `addons/vehicle/data/abv_super_nohq.paa`
+- `addons/vehicle/data/abv_super_smdi.paa`
 
 The original model is available at:
 
@@ -83,4 +89,8 @@ https://sketchfab.com/3d-models/m1150-abv-breacher-us-army-warno-mod-5e24a82f057
 It is listed on Sketchfab under the Free Standard license and is used here with
 the author's permission, on condition of credit. It is not covered by the
 license in `LICENSE.md`. The model was converted to P3D, simplified and rotated,
-and collision, damage and driving geometry was added.
+and collision, damage and driving geometry was added. The textures were converted
+to PAA and the shine maps (`_smdi`) were adjusted.
+
+The wheels and tracks in the P3D, and the `abv_track_*.paa` and `abv_gear_*.paa`
+textures in the same folder, are kolmipilot's own work for this mod.

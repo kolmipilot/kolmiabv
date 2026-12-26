@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="KOLMIABV">
+    <Package name="Line_Charge">
+        <Key ID="STR_KOLMIABV_Line_Charge_Arm">
+            <English>Arm line charge</English>
+            <Polish>Uzbrój ładunek wydłużony</Polish>
+        </Key>
+        <Key ID="STR_KOLMIABV_Line_Charge_Charge">
+            <English>Line charge</English>
+            <Polish>Ładunek wydłużony</Polish>
+        </Key>
+        <Key ID="STR_KOLMIABV_Line_Charge_ClearChance">
+            <English>Clearing chance</English>
+            <Polish>Skuteczność rozminowania</Polish>
+        </Key>
+        <Key ID="STR_KOLMIABV_Line_Charge_ClearChance_Tooltip">
+            <English>Chance that the line charge sets off each mine in its lane.</English>
+            <Polish>Szansa, że ładunek wydłużony zdetonuje każdą minę w swoim pasie.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIABV_Line_Charge_Detonate">
+            <English>Detonate line charge</English>
+            <Polish>Zdetonuj ładunek wydłużony</Polish>
+        </Key>
+        <Key ID="STR_KOLMIABV_Line_Charge_Disarm">
+            <English>Disarm line charge</English>
+            <Polish>Rozbrój ładunek wydłużony</Polish>
+        </Key>
+        <Key ID="STR_KOLMIABV_Line_Charge_DisplayName">
+            <English>Line charges</English>
+            <Polish>Ładunki wydłużone</Polish>
+        </Key>
+        <Key ID="STR_KOLMIABV_Line_Charge_Fire">
+            <English>Fire line charge</English>
+            <Polish>Odpal ładunek wydłużony</Polish>
+        </Key>
+        <Key ID="STR_KOLMIABV_Line_Charge_FuzeLit">
+            <English>Fuze lit. Detonation in %1 seconds.</English>
+            <Polish>Lont zapalony. Detonacja za %1 sekund.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIABV_Line_Charge_LightFuze">
+            <English>Light time fuze</English>
+            <Polish>Zapal lont</Polish>
+        </Key>
+        <Key ID="STR_KOLMIABV_Line_Charge_LightingFuze">
+            <English>Lighting fuze...</English>
+            <Polish>Zapalanie lontu...</Polish>
+        </Key>
+        <Key ID="STR_KOLMIABV_Line_Charge_MisfireChance">
+            <English>Misfire chance</English>
+            <Polish>Szansa niewypału</Polish>
+        </Key>
+        <Key ID="STR_KOLMIABV_Line_Charge_MisfireChance_Tooltip">
+            <English>Chance that the detonation command fails. A soldier on foot can then set the charge off by hand.</English>
+            <Polish>Szansa, że komenda detonacji zawiedzie. Żołnierz pieszy może wtedy zdetonować ładunek ręcznie.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIABV_Line_Charge_Misfired">
+            <English>Misfire. Set the charge off by hand.</English>
+            <Polish>Niewypał. Zdetonuj ładunek ręcznie.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIABV_Line_Charge_Reload">
+            <English>Reload line charge</English>
+            <Polish>Przeładuj ładunek wydłużony</Polish>
+        </Key>
+        <Key ID="STR_KOLMIABV_Line_Charge_Reloading">
+            <English>Reloading line charge...</English>
+            <Polish>Przeładowywanie ładunku wydłużonego...</Polish>
+        </Key>
+    </Package>
+</Project>
