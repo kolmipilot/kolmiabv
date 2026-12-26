@@ -116,7 +116,7 @@ Can run alongside milestones 3 to 5 once the rough model drives.
 
 ## 7. Release
 
-- [ ] Remove the template's example function from `common`.
+- [x] Remove the template's example function from `common`.
 - [ ] Add the vehicle to Eden and Zeus, with a preview picture (V7).
 - [ ] Complete the English and Polish texts (A7).
 - [ ] Run every check in section 9 of the specification on a dedicated server.

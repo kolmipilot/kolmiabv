@@ -171,7 +171,7 @@ The marker is the vanilla road cone with a light. A marker that is picked up ret
 
 ### Existing base [Fact]
 
-- HEMTT and CBA project, prefix `z\kolmiabv`, with two addons: `main` (macros, versions) and `common` (still the template's example function).
+- HEMTT and CBA project, prefix `z\kolmiabv`, with two addons: `main` (macros, versions) and `common` (shared functions).
 - Minimum versions in `script_mod.hpp`: Arma 3 2.20, CBA 3.19.0, ACE 3.21.2.
 - ACE3's current source asks for Arma 3 2.22 (S8). If ACE3 becomes required, check which game version the chosen ACE release needs.
 

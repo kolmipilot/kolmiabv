@@ -137,7 +137,7 @@ Both need `.hemtt/project.toml` to find the project name and prefix.
 
 ```powershell
 hemtt format --check
-hemtt format addons/common/functions/fnc_empty.sqf
+hemtt format addons/common/functions/fnc_getMinesInBox.sqf
 ```
 
 - Use `--check` to list unformatted files without changing them.
