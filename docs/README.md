@@ -77,6 +77,8 @@ For new contributors, see the [Contributing Setup & Guidelines](./.github/CONTRI
 
 ## Credits
 
+The vehicle model is derived from ["M1150 ABV Breacher – US Army (WARNO mod)"](https://sketchfab.com/3d-models/m1150-abv-breacher-us-army-warno-mod-5e24a82f057c428882719ef7379de3e8) by [rran81](https://sketchfab.com/rran81), used with the author's permission. It is not covered by this repository's license.
+
 Based on A3_Mod_Template by WOJTEK885. Includes header files from [CBA_A3](https://github.com/CBATeam/CBA_A3) and development tools derived from [ACE3](https://github.com/acemod/ACE3).
 
 ## License

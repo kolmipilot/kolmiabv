@@ -14,7 +14,6 @@ class CfgVehicles {
         };
     };
 
-    // Stage 1 test vehicle: placeholder colours, no gun, no working breaching systems.
     class kolmiabv_abv: Tank_F {
         author = AUTHOR;
         displayName = CSTRING(ABV);
@@ -29,19 +28,36 @@ class CfgVehicles {
         model = QPATHTOF(data\kolmiabv_abv.p3d);
         reversed = 0; // The model is built facing +Z; the engine default turns it around
 
-        // Crew: the model has no interior, so both seats use outside cameras
+        // Crew. Turned in, both seats look at the interior in the crew view LODs; turned out, at the outer LODs
         hasDriver = 1;
-        forceHideDriver = 1;
-        driverAction = "Driver_MBT_03_cannon_F_out"; // Without a valid action nobody can enter the seat
-        driverInAction = "Driver_MBT_01_cannon_F_in";
-        driverForceOptics = 1;
+        hideProxyInCombat = 1;
+        forceHideDriver = 0;
+        canHideDriver = -1;
+        driverAction = "Driver_APC_Wheeled_03_cannon_F_out"; // Keeps the hands inside the hatch ring
+        driverInAction = "Driver_MBT_02_F_in";
+        driverLeftHandAnimName = "";
+        driverRightHandAnimName = "";
+        driverForceOptics = 0;
         viewDriverInExternal = 0;
+        LODDriverTurnedIn = 1100;
+        LODDriverTurnedOut = 0;
+        LODDriverOpticsIn = 0;
+        animationSourceHatch = "hatchDriver";
+        driverCompartments = "Compartment1";
+        getInAction = "GetInLow";
+        getOutAction = "GetOutLow";
         memoryPointDriverOptics = "driverview";
         driverOpticsModel = "\A3\weapons_f\reticle\Optics_Driver_01_F";
         memoryPointsGetInDriver = "pos driver";
         memoryPointsGetInDriverDir = "pos driver dir";
         transportSoldier = 0;
         getInRadius = 4;
+        // ACE get-in points at the hatches instead of at the seats. Must repeat the model path exactly
+        ace_quickmount_seatPositions[] = {QPATHTOF(data\kolmiabv_abv.p3d), {
+            {{}, "_target selectionPosition ['hatch_driver', 'Memory']"},
+            {{-1}, "_target selectionPosition ['hatch_driver', 'Memory']"},
+            {{0}, "_target selectionPosition ['hatch_commander', 'Memory']"}
+        }};
 
         // Protection
         armor = 600;
@@ -219,9 +235,9 @@ class CfgVehicles {
 
         // Effects
         // The track textures move with the vehicle. One texture repeat is 6 shoes, 1.164 m
-        tracksSpeed = 2.04; // Measured in game: 1 moves the texture at 0.49 of the ground speed
         selectionLeftOffset = "PasOffsetL";
         selectionRightOffset = "PasOffsetP";
+        tracksSpeed = 2.04; // Measured in game: 1 moves the texture at 0.49 of the ground speed
 
         memoryPointTrack1L = "track_ll";
         memoryPointTrack1R = "track_lr";
@@ -352,35 +368,61 @@ class CfgVehicles {
         };
 
         class Turrets {
-            // Lookout seat only. The source model has no separate gun mount.
+            // Cupola with an M2. It turns 95 degrees each way: further back the barrel would hit the superstructure
             class CommanderTurret: NewTurret {
                 gunnerName = CSTRING(Commander);
                 body = "commander_turret";
                 gun = "commander_gun";
                 animationSourceBody = "commander_turret";
                 animationSourceGun = "commander_gun";
-                animationSourceHatch = "";
+                animationSourceHatch = "hatchCommander";
                 proxyType = "CPCommander";
                 proxyIndex = 1;
                 primaryGunner = 0;
                 primaryObserver = 1;
                 commanding = 2;
-                weapons[] = {};
-                magazines[] = {};
-                minElev = -10;
-                maxElev = 40;
+                weapons[] = {"HMG_M2_Mounted"};
+                magazines[] = {
+                    "100Rnd_127x99_mag_Tracer_Red", "100Rnd_127x99_mag_Tracer_Red", "100Rnd_127x99_mag_Tracer_Red", "100Rnd_127x99_mag_Tracer_Red",
+                    "100Rnd_127x99_mag_Tracer_Red", "100Rnd_127x99_mag_Tracer_Red", "100Rnd_127x99_mag_Tracer_Red", "100Rnd_127x99_mag_Tracer_Red"
+                };
+                memoryPointGun = "usti hlavne";
+                gunBeg = "usti hlavne"; // Muzzle
+                gunEnd = "konec hlavne"; // Receiver
+                selectionFireAnim = "zasleh"; // Muzzle flash proxy, hidden unless firing
+                soundServo[] = {"A3\Sounds_F\vehicles\armor\noises\servo_armor_comm.wss", 0.56234133, 1, 30};
+                soundServoVertical[] = {"A3\Sounds_F\vehicles\armor\noises\servo_armor_comm.wss", 0.56234133, 1, 30};
+                minElev = -8;
+                maxElev = 45;
                 initElev = 0;
-                minTurn = -360;
-                maxTurn = 360;
+                minTurn = -95;
+                maxTurn = 95;
                 initTurn = 0;
                 stabilizedInAxes = 3;
                 memoryPointsGetInGunner = "pos commander";
                 memoryPointsGetInGunnerDir = "pos commander dir";
                 memoryPointGunnerOptics = "commanderview";
                 gunnerOpticsModel = "\A3\weapons_f\reticle\Optics_Commander_02_F";
-                gunnerForceOptics = 1;
-                forceHideGunner = 1;
+                memoryPointGunnerOutOptics = "gunnerview"; // Over the sights of the M2
+                gunnerOutOpticsModel = "\A3\weapons_f\reticle\optics_empty"; // Must not be empty, or there is no sight view
+                gunnerOutForceOptics = 0;
+                gunnerForceOptics = 0;
+                forceHideGunner = 0;
+                canHideGunner = -1;
                 viewGunnerInExternal = 0;
+                inGunnerMayFire = 1;
+                outGunnerMayFire = 1;
+                gunnerAction = "gunner_offroad01"; // Stands with the hands at the grips of the M2
+                gunnerLeftHandAnimName = "commander_gun"; // Hands follow the elevation of the gun
+                gunnerRightHandAnimName = "commander_gun";
+                gunnerInAction = "Commander_MBT_01_cannon_F_in";
+                gunnerGetInAction = "GetInLow";
+                gunnerGetOutAction = "GetOutLow";
+                gunnerCompartments = "Compartment1";
+                LODTurnedIn = 1000;
+                LODTurnedOut = 0;
+                LODOpticsIn = 0;
+                turretInfoType = "RscOptics_MBT_01_commander";
                 class ViewOptics {
                     initAngleX = 0;
                     minAngleX = -30;
@@ -396,6 +438,34 @@ class CfgVehicles {
             };
         };
 
+        // Screens inside: the driver's shows the view ahead, the commander's the view of the observation device
+        class RenderTargets {
+            class driver_display {
+                renderTarget = "kolmiabv_driver_pip"; // Same name as in the model texture
+                BBoxes[] = {"pip_drv_tl", "pip_drv_tr", "pip_drv_bl", "pip_drv_br"};
+                class CameraView1 {
+                    pointPosition = "driverview";
+                    pointDirection = "driverview_dir";
+                    renderVisionMode = 0;
+                    renderQuality = 2;
+                    fov = 0.8;
+                    turret[] = {-1};
+                };
+            };
+            class commander_display {
+                renderTarget = "kolmiabv_commander_pip";
+                BBoxes[] = {"pip_com_tl", "pip_com_tr", "pip_com_bl", "pip_com_br"};
+                class CameraView1 {
+                    pointPosition = "commanderview";
+                    pointDirection = "commanderview_dir";
+                    renderVisionMode = 0;
+                    renderQuality = 2;
+                    fov = 0.3;
+                    turret[] = {0};
+                };
+            };
+        };
+
         // Mine plow, read by the plow addon
         EGVAR(plow,animation) = "plow_raise";
         EGVAR(plow,point) = "plow_blade"; // Memory point on the ground under the blade
@@ -403,6 +473,9 @@ class CfgVehicles {
 
         // Line charges, read by the line_charge addon. Memory points, fired in this order
         EGVAR(line_charge,launchers)[] = {"launcher_l", "launcher_r"};
+
+        // Lane markers, read by the lane_marking addon. Memory points where the markers land
+        EGVAR(lane_marking,points)[] = {"marker_l", "marker_r"};
 
         class AnimationSources {
             class plow_raise {

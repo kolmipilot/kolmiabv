@@ -74,7 +74,7 @@ Scripts read animation names, launcher positions and plow width from the vehicle
 | Triangles | 26,000 | 495,000, of which 376,000 are tracks |
 | Parts | Hull, superstructure, plow, 2 tracks and 18 wheels are separate | 4 meshes: hull, superstructure, tracks and one for all running gear |
 | Scale | Metres, close to the real size | Centimetres |
-| Missing | Interior, crew, separate gun mount, separate launchers | The same, and separate wheels |
+| Missing | Interior, crew, a usable driver hatch, separate gun mount, separate launchers | The same, and separate wheels |
 
 The GLB is used because its wheels and plow can be animated and its size suits a game model.
 
@@ -120,6 +120,17 @@ The project's own files disagree [Fact]:
 - **V7.** Available in Eden and Zeus on the BLUFOR side.
 - **V8.** One woodland and one desert texture. Textures are prepared by kolmipilot, as `AGENTS.md` requires.
 
+### What is built [Fact]
+
+Checked in game on 2026-12-26. Open faults are in [[TODO]].
+
+- **Interior.** The driver and the commander each have a compartment with a screen that shows a live camera picture.
+- **Driver hatch.** It is a new hatch in the front deck, with a raised ring and three periscopes in front. The source model has one, but it lies under the superstructure, with no room for a head.
+- **Gun.** An M2 stands on the commander's hatch. It fires turned in and turned out, turns 95 degrees to each side and elevates from -8 to 45 degrees. A muzzle flash shows only while it fires.
+- **Sight.** Turned in, the commander looks through an observation device that turns with the gun, and its view follows the gun's elevation. Turned out, he aims over the gun's own sights. In both cases shots land within 0.06 degrees of the crosshair.
+- **Getting in.** ACE shows the get-in actions at the two hatches, in reach from the ground on both sides.
+- **Protection.** In single tests, .50 cal fire did no damage to the hull, one PG-32V or 120 mm hit took about 16 to 22 %, and rifle and .50 cal fire did not reach crew who were turned in. Crew who are turned out can be hit.
+
 ## 5. Mine plow
 
 - **P1.** The driver raises and lowers the plow from the interaction menu or a CBA keybind.
@@ -153,6 +164,8 @@ Real plows push mines aside rather than destroy them. Moving live mines to the l
 - **M4.** Soldiers can pick markers up.
 - **M5.** The markers are simple objects with no per-frame script.
 - **M6.** Showing the lane on the map is off by default and is a setting.
+
+The marker is the vanilla road cone with a light. A marker that is picked up returns to the supply only within 15 m of the vehicle. [Fact: tested in game and on a local dedicated server with one client, 2026-12-26.]
 
 ## 8. Architecture
 

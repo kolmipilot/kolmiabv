@@ -44,26 +44,30 @@ Milestones 2 to 6 assume the draft's recommendations. If Q3 is answered differen
 - [x] Automatic driving test on flat ground: an AI driver reached 65 km/h, turned, stopped and stayed upright (2026-12-26).
 - [x] Retest the model after adding the driving geometry parts `Track_L`, `Track_R` and `Slide`. A low wall was crossed in 9 of 9 runs at 10, 20 and 30 km/h (2026-12-26).
 - [x] Match the track texture to the ground speed: `tracksSpeed` 2.04, accurate to about 3 % (2026-12-26).
-- [ ] Move the centre of mass about 0.3 m forward in the P3D. The hull rests 0.9 degrees nose up, so the rear of the track sinks about 4 cm (estimate from trials at 0.2 and 0.4 m).
-- [ ] Rework the drive sprocket in the P3D: it is a flat disc with jagged bits at its lower edge.
+- [x] Move the centre of mass about 0.3 m forward in the P3D. The hull now rests level: pitch 0.1 degrees nose down, wheels within 4 mm of the ground (2026-12-26).
+- [x] Rework the drive sprocket in the P3D. It stays inside the track in every detail level, with 20 to 36 mm to spare (2026-12-26).
 - [ ] Drive it by hand from Eden: steering, reversing, slopes, sound, getting in on foot (kolmipilot).
 - [ ] Test water, damage and multiplayer.
 - [x] Credit the model's author in `THIRD-PARTY-NOTICES.md`.
-- [ ] Credit the model's author in the README.
-- [ ] Add a .50 cal (V2). The source model has no separate gun mount, so one has to be made.
+- [x] Credit the model's author in the README.
+- [x] Add a .50 cal (V2): an M2 on the commander's hatch. It fires turned in and turned out, 95 degrees to each side, elevation -8 to 45 degrees, reload about 8 s (2026-12-26).
+- [x] Get in through the real hatches with ACE, and in and out with the vanilla actions (2026-12-26).
+- [x] Add a muzzle flash to the M2. It points forward, shows only while firing and is hidden otherwise, by day and night (2026-12-26).
+- [ ] Listen to the M2 and the engine (kolmipilot). With sound on, the game log shows no sound errors, but nobody has listened.
 - [ ] Define the config entries a vehicle uses to opt in to each system (section 8).
 
 ## 3. Mine plow
 
-Written with the draft's answers: ACE3 is required (Q3) and cleared mines are removed (Q4). `hemtt check` passes. Nothing here has been tested in game yet.
+Written with the draft's answers: ACE3 is required (Q3) and cleared mines are removed (Q4). Tested in game on 2026-12-26, also on a local dedicated server with one client.
 
-- [ ] Create the `plow` addon with raise and lower, keybind and interaction (P1, P2). Written.
-- [ ] Limit a player's speed with `setCruiseControl` (P3). Written.
-- [ ] Shared function `kolmiabv_common_fnc_getMinesInBox`. Written.
-- [ ] Clear mines ahead of the blade, decided by the server (P4, P5, P7, A1, A2). Written.
-- [ ] Plow damage and repair with a toolkit (P6). Written.
-- [ ] CBA settings: speed limit, detonation chance, detonations to break the plow (A6). Written.
-- [ ] Test in game: mines in and beside the lane, blade detonations, repair.
+- [x] Create the `plow` addon with raise and lower, keybind and interaction (P1, P2). The keybind itself has not been pressed in a test.
+- [x] Limit a player's speed with `setCruiseControl` (P3).
+- [x] Shared function `kolmiabv_common_fnc_getMinesInBox`.
+- [x] Clear mines ahead of the blade, decided by the server (P4, P5, A1). Tested with anti-tank mines.
+- [ ] Test anti-personnel mines and placed charges (P7).
+- [x] Plow damage and repair with a toolkit (P6). The plow stopped clearing after 3 detonations.
+- [x] CBA settings: speed limit, detonation chance, detonations to break the plow (A6).
+- [x] Test in game: mines in and beside the lane, blade detonations, repair.
 - [ ] Test on a dedicated server: driver change, driver disconnect and late join (A3, A4).
 
 ## 4. Line charges
@@ -83,17 +87,29 @@ Tested in game on 2026-12-26, also on a local dedicated server with one client.
 
 ## 5. Lane marking
 
-- [ ] Choose a vanilla marker object that is visible by day and night, or list what has to be modelled (M2).
-- [ ] Create the `lane_marking` addon with on and off, spacing and supply (M1, M3).
-- [ ] Add pickup and the optional map display (M4, M6).
-- [ ] Test marker positions in sharp turns and when reversing.
+Tested in game on 2026-12-26, also on a local dedicated server with one client.
+
+- [x] Choose a vanilla marker object that is visible by day and night (M2): the road cone with a light. At night the lights are small and faint from 30 m.
+- [x] Create the `lane_marking` addon with on and off, spacing and supply (M1, M3). At 20 to 30 km/h the pairs are 10 to 12 m apart.
+- [x] Add pickup and the optional map display (M4, M6). A picked-up marker returns to the supply only within 15 m of the vehicle.
+- [x] Test marker positions in sharp turns and when reversing. None drop in reverse; in a tight turn the inner markers bunch up.
+- [ ] Test with a late joiner (A3).
 
 ## 6. Detailed model
 
 Can run alongside milestones 3 to 5 once the rough model drives.
 
 - [ ] Refine the supplied model and add launchers and marker dispensers that open or fire.
-- [ ] Add the lower-detail versions and the crew positions.
+- [x] Add the lower-detail versions.
+- [x] Add an interior for the driver and the commander, with working camera screens. Both screens are upright; mirroring was checked on the commander's.
+- [x] Turn the crew positions round in the P3D. Both face forward, turned in and turned out (2026-12-26).
+- [x] Lower the commander's outer position in the P3D. He stands in the hatch with his hands on the grips, clear of the lid, and his hands follow the gun (2026-12-26).
+- [x] Add the crew positions to Fire Geometry and View Geometry. Rifle fire hits both when turned out; rifle and .50 cal fire did not reach them turned in (2026-12-26).
+- [ ] Add the crew positions to detail level 10. They are missing there and in level 20 in the current P3D.
+- [x] Make the commander's sight follow the gun's elevation. The error is at most 0.06 degrees at -8, 0, 20 and 45 degrees, turned in and turned out (2026-12-26).
+- [x] Rebuild the driver's hatch with a clean edge, ring and periscopes. The lid clears the periscopes (2026-12-26).
+- [ ] Lower the front deck in the shadow LOD (10000). It lies 4 to 15 cm above the visible deck, so the deck is always in shadow: the closed hatch has no outline and the open lid looks too pale. Tried in a scratch copy, which fixed both.
+- [ ] Raise the driver's lid 0.18 m instead of 0.13 m (`driver_hatch_lift` in `model.cfg`). It now passes through the lifting eye on the left of the front deck.
 - [ ] Refine armour and damage zones (V4, V5).
 - [ ] Textures and PAA files (kolmipilot, V8).
 - [ ] Replace the rough model and repeat the tests of milestones 3 to 5.
@@ -109,6 +125,5 @@ Can run alongside milestones 3 to 5 once the rough model drives.
 
 ## Known issues
 
-- `hemtt check` warns that `armour.rvmat` is missing. The file is in the game's `data_f.pbo`, so this is a false alarm.
 - The vehicle overshoots a 90 degree turn at full speed by about 65 degrees. The vanilla Slammer overshoots by about 50.
-- With the plow lowered, the vehicle drifts about 1.3 m to the right over 60 m at 12 km/h. With it raised the drift is about 0.4 m.
+- The vehicle sometimes drifts to the right: 1.1 m over 60 m at 12 km/h with the plow lowered, and 0 to 1.2 m with it raised. The Slammer does not drift.

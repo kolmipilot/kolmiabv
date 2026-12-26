@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="KOLMIABV">
+    <Package name="Lane_Marking">
+        <Key ID="STR_KOLMIABV_Lane_Marking_DisplayName">
+            <English>Lane marking</English>
+            <Polish>Oznaczanie przejścia</Polish>
+        </Key>
+        <Key ID="STR_KOLMIABV_Lane_Marking_Marker">
+            <English>Lane marker</English>
+            <Polish>Znacznik przejścia</Polish>
+        </Key>
+        <Key ID="STR_KOLMIABV_Lane_Marking_PickUp">
+            <English>Pick up marker</English>
+            <Polish>Podnieś znacznik</Polish>
+        </Key>
+        <Key ID="STR_KOLMIABV_Lane_Marking_ShowOnMap">
+            <English>Show on map</English>
+            <Polish>Pokaż na mapie</Polish>
+        </Key>
+        <Key ID="STR_KOLMIABV_Lane_Marking_ShowOnMap_Tooltip">
+            <English>Adds a map marker for every lane marker dropped.</English>
+            <Polish>Dodaje na mapie punkt dla każdego zrzuconego znacznika.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIABV_Lane_Marking_Spacing">
+            <English>Spacing (m)</English>
+            <Polish>Odstęp (m)</Polish>
+        </Key>
+        <Key ID="STR_KOLMIABV_Lane_Marking_Spacing_Tooltip">
+            <English>Distance between two pairs of markers.</English>
+            <Polish>Odległość między kolejnymi parami znaczników.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIABV_Lane_Marking_Supply">
+            <English>Marker supply</English>
+            <Polish>Zapas znaczników</Polish>
+        </Key>
+        <Key ID="STR_KOLMIABV_Lane_Marking_Supply_Tooltip">
+            <English>Number of markers a vehicle carries.</English>
+            <Polish>Liczba znaczników, które wiezie pojazd.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIABV_Lane_Marking_Toggle">
+            <English>Switch lane marking on/off</English>
+            <Polish>Włącz/wyłącz oznaczanie przejścia</Polish>
+        </Key>
+    </Package>
+</Project>

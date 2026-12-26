@@ -10,7 +10,8 @@ class CfgPatches {
         requiredAddons[] = {
             "kolmiabv_main",
             "A3_Armor_F",
-            "A3_Sounds_F"
+            "A3_Sounds_F",
+            "A3_Weapons_F"
         };
         units[] = {"kolmiabv_abv"};
         weapons[] = {};
