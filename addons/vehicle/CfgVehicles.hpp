@@ -34,6 +34,7 @@ class CfgVehicles {
             "#(rgb,1024,1024,1)ui('kolmiabv_vehicle_commanderScreen','kolmiabv_vehicle_commanderScreen','ca')"
         };
         GVAR(hasScreens) = 1;
+        GVAR(lockTurret) = 1; // The turret stays forward while the driver's head is out of the hatch, which is right under its front
         reversed = 0; // The model is built facing +Z; the engine default turns it around
 
         // Crew. Turned in, both seats look at the interior in the crew view LODs; turned out, at the outer LODs
@@ -72,6 +73,15 @@ class CfgVehicles {
         armorStructural = 4;
         damageResistance = 0.02;
         crewVulnerable = 0;
+
+        // With ACE vehicle damage switched on, ACE decides what each hit does. It leaves hit points alone that are not listed here
+        ace_vehicle_damage_eraHitpoints[] = {
+            "HitERA_front_1", "HitERA_front_2", "HitERA_front_3",
+            "HitERA_cheek_l_1", "HitERA_cheek_l_2", "HitERA_cheek_l_3",
+            "HitERA_cheek_r_1", "HitERA_cheek_r_2", "HitERA_cheek_r_3",
+            "HitERA_side_l_1", "HitERA_side_l_2", "HitERA_side_r_1",
+            "HitERA_side_r_2"
+        };
 
         // Driving
         simulation = "tankX";
@@ -535,6 +545,8 @@ class CfgVehicles {
         // Line charges, read by the line_charge addon. Memory points, fired in this order
         EGVAR(line_charge,launchers)[] = {"launcher_l", "launcher_r"};
         EGVAR(line_charge,magazines)[] = {QEGVAR(line_charge,chargeLeft), QEGVAR(line_charge,chargeRight)};
+        EGVAR(line_charge,hatches)[] = {"launcher_l_open", "launcher_r_open"}; // Animation sources: lid and rail, 0 closed
+        EGVAR(line_charge,rockets)[] = {"launcher_l_fired", "launcher_r_fired"}; // Animation sources: 1 hides the rocket and its charge
 
         // Lane markers, read by the lane_marking addon. Memory points where the markers land
         EGVAR(lane_marking,points)[] = {"marker_l", "marker_r"};
@@ -545,6 +557,18 @@ class CfgVehicles {
                 animPeriod = 4;
                 initPhase = 1; // Starts raised so it does not touch the ground
             };
+            class launcher_l_open {
+                source = "user";
+                animPeriod = 5;
+                initPhase = 0;
+            };
+            class launcher_r_open: launcher_l_open {};
+            class launcher_l_fired {
+                source = "user";
+                animPeriod = 0.001;
+                initPhase = 0;
+            };
+            class launcher_r_fired: launcher_l_fired {};
             ERA_SOURCE(front_1);
             ERA_SOURCE(front_2);
             ERA_SOURCE(front_3);

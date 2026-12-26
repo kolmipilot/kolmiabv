@@ -7,13 +7,7 @@
 }] call CBA_fnc_addEventHandler;
 
 if (isServer) then {
-    [QGVAR(arm), {
-        params ["_vehicle", "_unit", "_armed"];
-        if ([_vehicle, _unit] call FUNC(canFire)) then {
-            _vehicle setVariable [QGVAR(armed), _armed, true];
-        };
-    }] call CBA_fnc_addEventHandler;
-
+    [QGVAR(arm), LINKFUNC(setArmed)] call CBA_fnc_addEventHandler;
     [QGVAR(fire), LINKFUNC(fire)] call CBA_fnc_addEventHandler;
     [QGVAR(detonateCommand), LINKFUNC(detonateCommand)] call CBA_fnc_addEventHandler;
 

@@ -55,7 +55,7 @@ private _fire = [
     },
     {
         params ["_target", "_player"];
-        _target getVariable [QGVAR(armed), false] && {[_target, _player] call FUNC(canFire)}
+        [_target] call FUNC(isReady) && {[_target, _player] call FUNC(canFire)}
     }
 ] call ace_interact_menu_fnc_createAction;
 private _detonate = [

@@ -25,6 +25,10 @@
             <English>Spacing (m)</English>
             <Polish>Odstęp (m)</Polish>
         </Key>
+        <Key ID="STR_KOLMIABV_Lane_Marking_SpacingNow">
+            <English>Marker spacing: %1 m</English>
+            <Polish>Odstęp chorągiewek: %1 m</Polish>
+        </Key>
         <Key ID="STR_KOLMIABV_Lane_Marking_Spacing_Tooltip">
             <English>Distance between two pairs of markers.</English>
             <Polish>Odległość między kolejnymi parami znaczników.</Polish>

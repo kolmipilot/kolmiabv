@@ -20,6 +20,6 @@ params ["_vehicle"];
 private _last = _vehicle getVariable [QGVAR(lastPosition), getPosASL _vehicle];
 
 // Reversing over the marked lane drops nothing
-if (velocityModelSpace _vehicle select 1 > 0 && {_vehicle distance2D _last >= GVAR(spacing)}) then {
+if (velocityModelSpace _vehicle select 1 > 0 && {_vehicle distance2D _last >= (_vehicle getVariable [QGVAR(spacing), GVAR(spacing)])}) then {
     [_vehicle] call FUNC(dropMarkers);
 };

@@ -7,7 +7,7 @@ tags: [kolmiabv, todo]
 
 # TODO
 
-Work follows [[SPECIFICATION]]. Codes such as P4 or Q1 point to items there. Work is in section 7. A task is ticked only after it has been checked, as `AGENTS.md` requires.
+Work follows [[SPECIFICATION]]. Codes such as P4 or Q1 point to items there. Work is in sections 7 and 8. A task is ticked only after it has been checked, as `AGENTS.md` requires.
 
 Milestones 2 to 6 assume the draft's recommendations. If Q3 is answered differently or the model may not be released, revise them first.
 
@@ -160,7 +160,20 @@ Requested after the first drive. Order of work: model changes first, because one
 
 - [ ] Test all of the above in game and on a local dedicated server, then hand it over for a commit.
 
-## 8. Release
+## 8. Third round (kolmipilot, 2026-12-26)
+
+- [x] Reactive armour tiles are destroyed when hit. Damage to other parts already works. Shaped charges use up the group they hit and its tiles disappear; high explosive, 30 mm and .50 cal fire leave it alone. Checked on front, cheek and side groups (2026-12-26).
+- [x] Lane flag spacing of 10, 20, 50, 100 or 200 m in the ACE menu. Measured in game: 11, 22, 53, 102 and 202 m on average (2026-12-26).
+- [x] Working periscopes for the commander. The front and side ones show the real terrain; the rear ones are plain glass. The roof is closed in all eight directions (2026-12-26).
+- [x] Move the driver hatch back, close to the turret. The open hatch no longer floats: an arm holds it on its hinge post. Checked open and closed (2026-12-26).
+- [x] While the driver is turned out, the turret is locked facing forward. Checked with and without a commander, after changing seats, and on a local dedicated server with one client (2026-12-26).
+- [x] Better M2 model, above all the ammunition can and the belt. Checked at -8, 0 and 45 degrees and while firing (2026-12-26).
+- [x] Line charge launch animation, and preparing the launcher by raising and lowering its hatches. The hatch opens in about 5 s and firing is blocked until then; the rocket lands after about 4.5 s. Checked on both launchers, and on a local dedicated server with one client (2026-12-26).
+- [x] Sharper vehicle textures that still load fast. Hull and superstructure are 4096 px. They were loaded within 0.5 s of the vehicle first appearing (2026-12-26).
+- [x] The line charge destroys obstacles around it, as in the Bangalore Torpedo mod. Fences, walls and wire within the range go; sandbags and HBarriers stay (2026-12-26).
+- [x] Road wheels are no longer partly transparent. Checked on both sides from 3 to 80 m, and from low angles (2026-12-26).
+
+## 9. Release
 
 - [x] Remove the template's example function from `common`.
 - [ ] Add the vehicle to Eden and Zeus (V7). The preview picture is in section 7.
@@ -175,3 +188,7 @@ Requested after the first drive. Order of work: model changes first, because one
 - The vehicle sometimes drifts to the right: 1.1 m over 60 m at 12 km/h with the plow lowered, and 0 to 1.2 m with it raised. The Slammer does not drift.
 - On `hemtt dev` builds the game log warns that the hit points of all 13 reactive armour groups share vertices with the bone `turret`.
 - On `hemtt dev` builds the game log still says "Too detailed shadow lod ... shadows disabled", for detail level 40. `hemtt build` does not give the warning, and there the shadow is complete at 10 and 50 m.
+- Houses 9 and 14 m from the lane are destroyed by the line charge explosion itself, not by the obstacle script. Kept on purpose (kolmipilot's decision).
+- The turret snaps to the front instead of turning smoothly when the driver turns out.
+- The third round has not been tested with two human players at once or with joining in progress.
+- The game log can show the ACE warning "no valid selection for cookoff found" for `kolmiabv_abv`.

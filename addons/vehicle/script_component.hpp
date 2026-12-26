@@ -52,6 +52,8 @@
     }
 
 #define SCREEN_INTERVAL 0.2 // Seconds between two updates of the screens
+#define HATCH_TIMEOUT 3 // Seconds to wait for the driver to get out of or into the hatch
+#define SEAT_TIME 1 // Seconds the hidden agent stays in the empty seat of the commander
 
 #define IDC_SPEED 101
 #define IDC_RPM 102

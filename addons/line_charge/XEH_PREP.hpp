@@ -1,12 +1,17 @@
 PREP(addActions);
 PREP(canFire);
 PREP(clearLane);
+PREP(clearObjects);
 PREP(createCharge);
 PREP(detonate);
 PREP(detonateCommand);
 PREP(fire);
 PREP(flightEffect);
+PREP(getFlightPoint);
 PREP(getLoaded);
 PREP(initSettings);
+PREP(isReady);
 PREP(launch);
 PREP(lightFuze);
+PREP(moveHatch);
+PREP(setArmed);

@@ -1,7 +1,7 @@
 #include "..\script_component.hpp"
 /*
  * Author: kolmipilot
- * Adds the lane marking action to a vehicle whose config has marker points.
+ * Adds the lane marking actions to a vehicle whose config has marker points.
  *
  * Arguments:
  * 0: Vehicle <OBJECT>
@@ -33,3 +33,43 @@ private _toggle = [
     }
 ] call ace_interact_menu_fnc_createAction;
 [_vehicle, 1, ["ACE_SelfActions"], _toggle] call ace_interact_menu_fnc_addActionToObject;
+
+private _spacing = [
+    QGVAR(spacing),
+    LLSTRING(Spacing),
+    "",
+    {},
+    {
+        params ["_target", "_player"];
+        [_target, _player] call FUNC(canToggle)
+    },
+    {},
+    [],
+    {[0, 0, 0]},
+    2,
+    [false, false, false, false, false],
+    {
+        params ["_target", "", "", "_actionData"];
+        _actionData set [1, format [LLSTRING(SpacingNow), _target getVariable [QGVAR(spacing), GVAR(spacing)]]];
+    }
+] call ace_interact_menu_fnc_createAction;
+[_vehicle, 1, ["ACE_SelfActions"], _spacing] call ace_interact_menu_fnc_addActionToObject;
+
+{
+    private _choice = [
+        format ["%1_%2", QGVAR(spacing), _x],
+        format ["%1 m", _x],
+        "",
+        {
+            params ["_target", "_player", "_distance"];
+            [QGVAR(setSpacing), [_target, _player, _distance]] call CBA_fnc_serverEvent;
+        },
+        {
+            params ["_target", "", "_distance"];
+            (_target getVariable [QGVAR(spacing), GVAR(spacing)]) isNotEqualTo _distance
+        },
+        {},
+        _x
+    ] call ace_interact_menu_fnc_createAction;
+    [_vehicle, 1, ["ACE_SelfActions", QGVAR(spacing)], _choice] call ace_interact_menu_fnc_addActionToObject;
+} forEach SPACINGS;

@@ -2,8 +2,8 @@
 <Project name="KOLMIABV">
     <Package name="Line_Charge">
         <Key ID="STR_KOLMIABV_Line_Charge_Arm">
-            <English>Arm line charge</English>
-            <Polish>Uzbrój ładunek wydłużony</Polish>
+            <English>Prepare launcher</English>
+            <Polish>Przygotuj wyrzutnię</Polish>
         </Key>
         <Key ID="STR_KOLMIABV_Line_Charge_Charge">
             <English>Line charge</English>
@@ -25,13 +25,21 @@
             <English>Chance that the line charge sets off each mine in its lane.</English>
             <Polish>Szansa, że ładunek wydłużony zdetonuje każdą minę w swoim pasie.</Polish>
         </Key>
+        <Key ID="STR_KOLMIABV_Line_Charge_ClearObstacles">
+            <English>Destroy obstacles</English>
+            <Polish>Niszczenie przeszkód</Polish>
+        </Key>
+        <Key ID="STR_KOLMIABV_Line_Charge_ClearObstacles_Tooltip">
+            <English>The line charge destroys fences, walls and wire along its lane.</English>
+            <Polish>Ładunek wydłużony niszczy płoty, mury i zasieki wzdłuż swojego pasa.</Polish>
+        </Key>
         <Key ID="STR_KOLMIABV_Line_Charge_Detonate">
             <English>Detonate line charge</English>
             <Polish>Zdetonuj ładunek wydłużony</Polish>
         </Key>
         <Key ID="STR_KOLMIABV_Line_Charge_Disarm">
-            <English>Disarm line charge</English>
-            <Polish>Rozbrój ładunek wydłużony</Polish>
+            <English>Close launcher</English>
+            <Polish>Zamknij wyrzutnię</Polish>
         </Key>
         <Key ID="STR_KOLMIABV_Line_Charge_DisplayName">
             <English>Line charges</English>
@@ -64,6 +72,22 @@
         <Key ID="STR_KOLMIABV_Line_Charge_Misfired">
             <English>Misfire. Set the charge off by hand.</English>
             <Polish>Niewypał. Zdetonuj ładunek ręcznie.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIABV_Line_Charge_ObstacleList">
+            <English>Additional obstacles</English>
+            <Polish>Dodatkowe przeszkody</Polish>
+        </Key>
+        <Key ID="STR_KOLMIABV_Line_Charge_ObstacleList_Tooltip">
+            <English>Class names of other objects to destroy, separated by commas. Objects based on these classes are included.</English>
+            <Polish>Nazwy klas innych niszczonych obiektów, oddzielone przecinkami. Obejmuje też obiekty pochodne.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIABV_Line_Charge_ObstacleRange">
+            <English>Obstacle range (m)</English>
+            <Polish>Zasięg niszczenia przeszkód (m)</Polish>
+        </Key>
+        <Key ID="STR_KOLMIABV_Line_Charge_ObstacleRange_Tooltip">
+            <English>Distance from the line at which obstacles are destroyed.</English>
+            <Polish>Odległość od linii ładunku, w której niszczone są przeszkody.</Polish>
         </Key>
     </Package>
 </Project>

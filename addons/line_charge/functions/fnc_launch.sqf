@@ -19,7 +19,7 @@
 
 params ["_vehicle", "_unit"];
 
-if (!(_vehicle getVariable [QGVAR(armed), false]) || {!([_vehicle, _unit] call FUNC(canFire))}) exitWith {};
+if (!([_vehicle] call FUNC(isReady)) || {!([_vehicle, _unit] call FUNC(canFire))}) exitWith {};
 
 // Not public: only keeps a second click from launching again before the server has answered
 _vehicle setVariable [QGVAR(armed), false];
@@ -33,4 +33,4 @@ private _ahead = _vehicle modelToWorldWorld (_vehicle selectionPosition [_launch
 // Emptied, not removed: an ammunition truck only refills magazines that are still there
 _vehicle setMagazineTurretAmmo [getArray (_config >> QGVAR(magazines)) select _index, 0, [0]];
 
-[QGVAR(fire), [_vehicle, _from, _from getDir _ahead]] call CBA_fnc_serverEvent;
+[QGVAR(fire), [_vehicle, _from, _from getDir _ahead, _index]] call CBA_fnc_serverEvent;

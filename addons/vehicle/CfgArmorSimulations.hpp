@@ -11,12 +11,12 @@ class CfgArmorSimulations {
             hit[] = {0.1, 1};
             speed[] = {1};
         };
-        class HEAT {
-            hit[] = {1};
+        class HEAT { // A strong jet loses little speed in the tiles, so without the 4 a Titan does not use a group up
+            hit[] = {4, 1};
             speed[] = {0.05, 1};
         };
         class TandemHEAT {
-            hit[] = {1};
+            hit[] = {4, 1};
             speed[] = {0.85, 1};
         };
     };
