@@ -31,6 +31,7 @@ All specialized development guidelines are maintained in `docs/skills/`.
 | `docs/skills/ace/skill.md` | ACE3 APIs, interactions, actions and integrations. |
 | `docs/skills/cba/skill.md` | CBA framework, macros, XEH, events, settings and keybindings. |
 | `docs/skills/hemtt/skill.md` | HEMTT validation, checks and troubleshooting. |
+| `docs/skills/modeling/skill.md` | Creating and editing 3D models (P3D) with the external modeling pipeline, adapted to Arma 3. |
 
 Do not duplicate the detailed contents of these skills in this file.
 
@@ -93,6 +94,7 @@ Additionally:
 - ACE3 functionality requires `docs/skills/ace/skill.md`.
 - CBA functionality requires `docs/skills/cba/skill.md`.
 - HEMTT operations require `docs/skills/hemtt/skill.md`.
+- Creating or editing 3D models requires `docs/skills/modeling/skill.md`.
 
 A task involving multiple systems requires all relevant skills.
 
@@ -246,6 +248,12 @@ PAA textures and images are prepared manually by the user.
 Do not automatically generate, edit or convert PAA assets unless explicitly requested.
 
 Do not invent paths to assets that do not exist.
+
+### 3D models
+
+Use the external modeling pipeline to create and edit 3D models, following `docs/skills/modeling/skill.md`.
+
+The pipeline was made for glTF and Godot, not Arma 3. Do not follow its instructions blindly: it does not produce P3D files, Arma LODs, selections or RVMAT materials, and its `PASS` does not mean that a model works in the game. P3D files are imported and exported with the Arma 3 Object Builder add-on in background Blender, run from Python scripts. Never convert an existing P3D to GLB or FBX and back. Do not modify the pipeline itself.
 
 ---
 
