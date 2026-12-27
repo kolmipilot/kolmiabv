@@ -2,7 +2,8 @@
 /*
  * Author: kolmipilot
  * Keeps the turret pointing forward while the driver is turned out, and frees it again otherwise. The hatch of the
- * driver is under the front of the turret. Runs on every machine, because the limits count where the turret is local.
+ * driver is under the front of the turret. The cupola with the M2 still turns. Runs on every machine, because the
+ * limits count where the turret is local.
  *
  * Arguments:
  * 0: Vehicle <OBJECT>
@@ -25,22 +26,18 @@ private _lock = alive _driver && {_vehicle getVariable [QGVAR(isTurningOut), fal
 private _config = [_vehicle, [0]] call CBA_fnc_getTurret;
 private _limits = ["minTurn", "maxTurn", "minElev", "maxElev"] apply {getNumber (_config >> _x)};
 if (_lock) then {
-    _limits set [0, 0];
-    _limits set [1, 0];
+    _limits set [0, -CUPOLA_TURN];
+    _limits set [1, CUPOLA_TURN];
 };
 
 _vehicle setTurretLimits ([[0]] + _limits);
 
-// The game only moves a turret that has somebody in it, so a hidden agent takes an empty seat until the turret
-// is forward and the other machines have been told
-if (
-    !_lock
-    || {!isNull (_vehicle turretUnit [0])}
-    || {!(_vehicle turretLocal [0])}
-    || {abs (_vehicle animationSourcePhase getText (_config >> "animationSourceBody")) < 0.01}
-) exitWith {};
+// The model does the rest, and its animations go to all machines
+if (!local _vehicle || {_lock isEqualTo (_vehicle animationSourcePhase "turret_lock" > 0.5)}) exitWith {};
 
-private _agent = createAgent [getText (configOf _vehicle >> "crew"), [0, 0, 0], [], 0, "NONE"];
-_agent hideObjectGlobal true;
-_agent moveInTurret [_vehicle, [0]];
-[{deleteVehicle _this}, _agent, SEAT_TIME] call CBA_fnc_waitAndExecute;
+// The turret changes its angle at once with the lock. The offset hides that, and then runs out. It adds to what is
+// left of the last one, in case the driver changes his mind while the turret still moves
+private _turn = -0.5 max ((_vehicle animationSourcePhase "commander_turret") / pi) min 0.5;
+_vehicle animateSource ["turret_lock", parseNumber _lock, true];
+_vehicle animateSource ["turret_swing", (_vehicle animationSourcePhase "turret_swing") + ([-_turn, _turn] select _lock), true];
+[{_this animateSource ["turret_swing", 0.5]}, _vehicle] call CBA_fnc_execNextFrame;

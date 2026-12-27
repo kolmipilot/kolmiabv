@@ -52,8 +52,9 @@
     }
 
 #define SCREEN_INTERVAL 0.2 // Seconds between two updates of the screens
+#define CAPS_INTERVAL 2 // Seconds between two looks at the smoke launchers while tubes are empty
 #define HATCH_TIMEOUT 3 // Seconds to wait for the driver to get out of or into the hatch
-#define SEAT_TIME 1 // Seconds the hidden agent stays in the empty seat of the commander
+#define CUPOLA_TURN 85 // Degrees the cupola with the M2 can turn each way before the barrel meets the superstructure
 
 #define IDC_SPEED 101
 #define IDC_RPM 102

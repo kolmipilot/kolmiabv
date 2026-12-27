@@ -11,12 +11,13 @@ class CfgPatches {
             "kolmiabv_lane_marking",
             "kolmiabv_line_charge",
             "kolmiabv_plow",
+            "A3_Anims_F_Config_Sdr",
             "A3_Armor_F",
             "A3_Sounds_F",
             "A3_Ui_F",
             "A3_Weapons_F"
         };
-        units[] = {"kolmiabv_abv"};
+        units[] = {"kolmiabv_abv", "kolmiabv_abv_sand"};
         weapons[] = {};
         VERSION_CONFIG;
     };
@@ -24,5 +25,6 @@ class CfgPatches {
 
 #include "CfgArmorSimulations.hpp"
 #include "CfgEventHandlers.hpp"
+#include "CfgMoves.hpp"
 #include "CfgVehicles.hpp"
 #include "RscScreens.hpp"

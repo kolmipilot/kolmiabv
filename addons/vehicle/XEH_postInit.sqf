@@ -7,6 +7,33 @@ if (hasInterface) then {
     }, true] call CBA_fnc_addPlayerEventHandler;
 };
 
+["Tank", "fired", {
+    params ["_vehicle", "_weapon"];
+    if (_weapon isNotEqualTo "SmokeLauncher") exitWith {};
+    // The ammunition is counted down one frame later
+    [LINKFUNC(updateSmokeCaps), [_vehicle]] call CBA_fnc_execNextFrame;
+}] call CBA_fnc_addClassEventHandler;
+
+// Smoke goes where the turret points. The machine of the turret tells the others, so all see the same direction
+["Tank", "fired", {
+    params ["_vehicle", "_weapon"];
+    if (_weapon isNotEqualTo "SmokeLauncher" || {!(_vehicle turretLocal [0])}) exitWith {};
+    private _points = getArray (configOf _vehicle >> QGVAR(smokeDirection));
+    if (_points isEqualTo []) exitWith {};
+    (_points apply {_vehicle modelToWorldWorld (_vehicle selectionPosition [_x, "Memory"])}) params ["_from", "_to"];
+    [QGVAR(fireSmoke), [_vehicle, _from getDir _to]] call CBA_fnc_globalEvent;
+}] call CBA_fnc_addClassEventHandler;
+
+[QGVAR(fireSmoke), LINKFUNC(fireSmoke)] call CBA_fnc_addEventHandler;
+
+// The turret can go to another machine while tubes are empty
+{
+    ["Tank", _x, {
+        params ["_vehicle"];
+        [LINKFUNC(updateSmokeCaps), [_vehicle]] call CBA_fnc_execNextFrame;
+    }] call CBA_fnc_addClassEventHandler;
+} forEach ["getIn", "getOut", "seatSwitched", "local"];
+
 // A new driver or commander can take over while the hatch is open or closed
 {
     ["Tank", _x, {

@@ -75,12 +75,8 @@ The following files are derived from "M1150 ABV Breacher – US Army (WARNO mod)
 by [rran81](https://sketchfab.com/rran81):
 
 - `addons/vehicle/data/kolmiabv_abv.p3d`
-- `addons/vehicle/data/abv_hull_co.paa`
-- `addons/vehicle/data/abv_hull_nohq.paa`
-- `addons/vehicle/data/abv_hull_smdi.paa`
-- `addons/vehicle/data/abv_super_co.paa`
-- `addons/vehicle/data/abv_super_nohq.paa`
-- `addons/vehicle/data/abv_super_smdi.paa`
+- `addons/vehicle/data/abv_hull_1` to `abv_hull_4`, files `_co.paa`, `_sand_co.paa`, `_nohq.paa` and `_smdi.paa`
+- `addons/vehicle/data/abv_super_1` to `abv_super_4`, files `_co.paa`, `_sand_co.paa`, `_nohq.paa` and `_smdi.paa`
 
 The original model is available at:
 

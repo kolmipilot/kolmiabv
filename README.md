@@ -41,6 +41,7 @@
 These features are in the mod and planned for the first release:
 
 * **Breacher vehicle:** A drivable tracked vehicle modelled on the US M1150, with its own 3D model, a turning turret, a .50 cal M2 and reactive armour.
+* **Paint schemes:** Woodland and sand. The sand version is a separate vehicle, and the paint can also be changed in Eden.
 * **Mine plow:** A front plow that clears mines from the vehicle's path.
 * **Line charges:** Rocket-launched explosive line charges that clear a lane ahead of the vehicle. The launcher hatch opens before firing, and the charge also clears fences, walls and wire along the lane.
 * **Lane marking:** Flags that show the cleared lane to following vehicles. The spacing can be set to 10, 20, 50, 100 or 200 m in the ACE menu.

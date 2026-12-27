@@ -61,7 +61,7 @@ private _era = [];
 private _whole = {_x < 0.9} count _era;
 _rows pushBack [IDC_ERA, [format ["%1 / %2", _whole, count _era], [[COLOR_OK], [COLOR_WARN]] select (_whole < count _era)]];
 
-private _azimuth = round (-90 max -deg (_vehicle animationSourcePhase "commander_turret") min 90); // The source is positive to the left
+private _azimuth = [round (-90 max -deg (_vehicle animationSourcePhase "commander_turret") min 90), 0] select (_vehicle animationSourcePhase "turret_lock" > 0.5); // The source is positive to the left
 _rows pushBack [IDC_TURRET, [format ["%1°", _azimuth], [COLOR_OK]]];
 
 {

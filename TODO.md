@@ -172,8 +172,25 @@ Requested after the first drive. Order of work: model changes first, because one
 - [x] Sharper vehicle textures that still load fast. Hull and superstructure are 4096 px. They were loaded within 0.5 s of the vehicle first appearing (2026-12-26).
 - [x] The line charge destroys obstacles around it, as in the Bangalore Torpedo mod. Fences, walls and wire within the range go; sandbags and HBarriers stay (2026-12-26).
 - [x] Road wheels are no longer partly transparent. Checked on both sides from 3 to 80 m, and from low angles (2026-12-26).
+- [x] The M2 still turns while the driver is turned out and the turret is locked. It reaches 85 degrees to each side and the shots land within about 0.5 degrees of the aim. Checked in single player and on a local dedicated server with one client (2026-12-27).
+- [x] The commander sees the screens and the periscopes together, and the old lowered roof piece is gone. Checked at 16:9 in all directions (2026-12-27).
+- [x] Outer textures repainted, now split over eight 4096 px sets for the hull and the superstructure. Checked in game from 1.5 to 80 m; the frame rate with 1 and 10 vehicles is about the same as before (2026-12-27).
+- [x] Sand version, as a separate vehicle and as a paint choice in Eden. Both are in the asset list with a preview picture, and the paint can be switched there (2026-12-27).
 
-## 9. Release
+## 9. Fourth round (kolmipilot, 2026-12-27)
+
+- [x] New trigger and sights for the M2. The front post stands in the middle of the rear ring in the sight view, and the gun fires (2026-12-27).
+- [x] Aiming mark on the commander's camera screen. It is centred and fully visible, and the picture behind it is live (2026-12-27).
+- [x] Commander's periscopes: lower, further apart, with housings that show from the inside. The terrain and the screens are in view together, without gaps to the sky (2026-12-27).
+- [x] Better smoke launchers. The caps of the fired tubes disappear and come back once the tubes are loaded. Half of them go with each salvo. Checked in single player and on a local dedicated server with one client (2026-12-27).
+- [x] The smoke grenades leave in the direction of the turret, not of the hull. Checked at 0, 45, 90 and -90 degrees, with the M2 turned further than the turret, with the turret locked, and at 90 and -90 degrees on a local dedicated server with one client (2026-12-27).
+- [x] Driver's hatch in its real place under the front of the turret, without broken faces and stretched textures on it and behind it. Checked open and closed, from outside and from the seat, in both paints (2026-12-27).
+- [x] The driver lies back in the seat, as in the Abrams. His hands are at the T-bar, and all three periscopes show the terrain with the plow up and down (2026-12-27).
+- [x] Shadows on the roof of the turret and on the deck. No black areas or bright triangles between 07:00 and 17:00 in both paints, and the lifting eyes cast small shadows (2026-12-27).
+- [x] Sand version without the green strip on the roof, and woodland without the orange mark on the left skirt (2026-12-27).
+- [x] The turned-out driver no longer bobs up and down while driving. His seat, the commander's seat and parts of the M2 and the turret were tied to the road wheel suspension by mistake. Measured from 10 km/h to top speed on flat and rough ground: his head now moves at most 4 mm up and down against the hull, up to 311 mm before (2026-12-27).
+
+## 10. Release
 
 - [x] Remove the template's example function from `common`.
 - [ ] Add the vehicle to Eden and Zeus (V7). The preview picture is in section 7.
@@ -189,6 +206,7 @@ Requested after the first drive. Order of work: model changes first, because one
 - On `hemtt dev` builds the game log warns that the hit points of all 13 reactive armour groups share vertices with the bone `turret`.
 - On `hemtt dev` builds the game log still says "Too detailed shadow lod ... shadows disabled", for detail level 40. `hemtt build` does not give the warning, and there the shadow is complete at 10 and 50 m.
 - Houses 9 and 14 m from the lane are destroyed by the line charge explosion itself, not by the obstacle script. Kept on purpose (kolmipilot's decision).
-- The turret snaps to the front instead of turning smoothly when the driver turns out.
+- When the driver turns out, the turret turns smoothly to the front only on the machine that owns the vehicle. On other machines it still snaps.
+- The commander's view follows the M2. While the turret is locked and the M2 points to the side, the screens are off to the side too.
 - The third round has not been tested with two human players at once or with joining in progress.
 - The game log can show the ACE warning "no valid selection for cookoff found" for `kolmiabv_abv`.

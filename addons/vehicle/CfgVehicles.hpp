@@ -14,6 +14,19 @@ class CfgVehicles {
         };
     };
 
+    // Stands in for the vehicle for a moment while smoke is fired, see fnc_fireSmoke
+    class Static;
+    class GVAR(smokeSource): Static {
+        author = AUTHOR;
+        scope = 1;
+        scopeCurator = 0;
+        model = "\A3\Structures_F_Enoch\Decals\Horizontal\Decal_damage_long_04_F.p3d"; // The grenades start as far from the middle as it is high, 6.6 m. It has nothing to collide with
+        smokeLauncherGrenadeCount = 8; // Half of the 16 tubes
+        smokeLauncherVelocity = 14;
+        smokeLauncherOnTurret = 0; // Uses the direction of the object
+        smokeLauncherAngle = 120;
+    };
+
     class kolmiabv_abv: Tank_F {
         author = AUTHOR;
         displayName = CSTRING(ABV);
@@ -28,11 +41,64 @@ class CfgVehicles {
         model = QPATHTOF(data\kolmiabv_abv.p3d);
         editorPreview = QPATHTOF(data\preview_abv.jpg);
         // Screens, drawn from RscScreens.hpp
-        hiddenSelections[] = {"screen_dash", "screen_status"};
+        hiddenSelections[] = {
+            "screen_dash", "screen_status",
+            "camo_hull_1", "camo_hull_2", "camo_hull_3", "camo_hull_4", "camo_super_1", "camo_super_2", "camo_super_3", "camo_super_4", "camo_gear"
+        };
         hiddenSelectionsTextures[] = {
             "#(rgb,1024,1024,1)ui('kolmiabv_vehicle_driverScreen','kolmiabv_vehicle_driverScreen','ca')",
-            "#(rgb,1024,1024,1)ui('kolmiabv_vehicle_commanderScreen','kolmiabv_vehicle_commanderScreen','ca')"
+            "#(rgb,1024,1024,1)ui('kolmiabv_vehicle_commanderScreen','kolmiabv_vehicle_commanderScreen','ca')",
+            QPATHTOF(data\abv_hull_1_co.paa), QPATHTOF(data\abv_hull_2_co.paa),
+            QPATHTOF(data\abv_hull_3_co.paa), QPATHTOF(data\abv_hull_4_co.paa),
+            QPATHTOF(data\abv_super_1_co.paa), QPATHTOF(data\abv_super_2_co.paa),
+            QPATHTOF(data\abv_super_3_co.paa), QPATHTOF(data\abv_super_4_co.paa),
+            QPATHTOF(data\abv_gear_co.paa)
         };
+        class TextureSources {
+            class Woodland {
+                displayName = CSTRING(Woodland);
+                author = AUTHOR;
+                textures[] = {
+                    "#(rgb,1024,1024,1)ui('kolmiabv_vehicle_driverScreen','kolmiabv_vehicle_driverScreen','ca')",
+                    "#(rgb,1024,1024,1)ui('kolmiabv_vehicle_commanderScreen','kolmiabv_vehicle_commanderScreen','ca')",
+                    QPATHTOF(data\abv_hull_1_co.paa), QPATHTOF(data\abv_hull_2_co.paa),
+                    QPATHTOF(data\abv_hull_3_co.paa), QPATHTOF(data\abv_hull_4_co.paa),
+                    QPATHTOF(data\abv_super_1_co.paa), QPATHTOF(data\abv_super_2_co.paa),
+                    QPATHTOF(data\abv_super_3_co.paa), QPATHTOF(data\abv_super_4_co.paa),
+                    QPATHTOF(data\abv_gear_co.paa)
+                };
+                materials[] = {
+                    "", "", // The screens keep theirs
+                    QPATHTOF(data\abv_hull_1.rvmat), QPATHTOF(data\abv_hull_2.rvmat),
+                    QPATHTOF(data\abv_hull_3.rvmat), QPATHTOF(data\abv_hull_4.rvmat),
+                    QPATHTOF(data\abv_super_1.rvmat), QPATHTOF(data\abv_super_2.rvmat),
+                    QPATHTOF(data\abv_super_3.rvmat), QPATHTOF(data\abv_super_4.rvmat),
+                    QPATHTOF(data\abv_gear.rvmat)
+                };
+                factions[] = {};
+            };
+            class Sand: Woodland {
+                displayName = CSTRING(Sand);
+                textures[] = {
+                    "#(rgb,1024,1024,1)ui('kolmiabv_vehicle_driverScreen','kolmiabv_vehicle_driverScreen','ca')",
+                    "#(rgb,1024,1024,1)ui('kolmiabv_vehicle_commanderScreen','kolmiabv_vehicle_commanderScreen','ca')",
+                    QPATHTOF(data\abv_hull_1_sand_co.paa), QPATHTOF(data\abv_hull_2_sand_co.paa),
+                    QPATHTOF(data\abv_hull_3_sand_co.paa), QPATHTOF(data\abv_hull_4_sand_co.paa),
+                    QPATHTOF(data\abv_super_1_sand_co.paa), QPATHTOF(data\abv_super_2_sand_co.paa),
+                    QPATHTOF(data\abv_super_3_sand_co.paa), QPATHTOF(data\abv_super_4_sand_co.paa),
+                    QPATHTOF(data\abv_gear_sand_co.paa)
+                };
+                materials[] = {
+                    "", "", // The screens keep theirs
+                    QPATHTOF(data\abv_hull_1_sand.rvmat), QPATHTOF(data\abv_hull_2_sand.rvmat),
+                    QPATHTOF(data\abv_hull_3_sand.rvmat), QPATHTOF(data\abv_hull_4_sand.rvmat),
+                    QPATHTOF(data\abv_super_1_sand.rvmat), QPATHTOF(data\abv_super_2_sand.rvmat),
+                    QPATHTOF(data\abv_super_3_sand.rvmat), QPATHTOF(data\abv_super_4_sand.rvmat),
+                    QPATHTOF(data\abv_gear_sand.rvmat)
+                };
+            };
+        };
+        textureList[] = {"Woodland", 1};
         GVAR(hasScreens) = 1;
         GVAR(lockTurret) = 1; // The turret stays forward while the driver's head is out of the hatch, which is right under its front
         reversed = 0; // The model is built facing +Z; the engine default turns it around
@@ -42,8 +108,8 @@ class CfgVehicles {
         hideProxyInCombat = 1;
         forceHideDriver = 0;
         canHideDriver = -1;
-        driverAction = "Driver_APC_Wheeled_03_cannon_F_out"; // Keeps the hands inside the hatch ring
-        driverInAction = "Driver_MBT_02_F_in";
+        driverAction = QGVAR(driverOut); // Keeps the hands inside the hatch ring
+        driverInAction = QGVAR(driverIn);
         driverLeftHandAnimName = "";
         driverRightHandAnimName = "";
         driverForceOptics = 0;
@@ -488,6 +554,17 @@ class CfgVehicles {
                         isGun = 1;
                     };
                 };
+                class ViewGunner { // Turned in: the periscopes and the screens below them in one view
+                    initAngleX = -14;
+                    minAngleX = -65;
+                    maxAngleX = 85;
+                    initAngleY = 0;
+                    minAngleY = -150;
+                    maxAngleY = 150;
+                    initFov = 0.95; // Wide enough for the whole status screen in 16:9
+                    minFov = 0.25;
+                    maxFov = 1.25;
+                };
                 class ViewOptics {
                     initAngleX = 0;
                     minAngleX = -30;
@@ -531,11 +608,12 @@ class CfgVehicles {
             };
         };
 
-        // Smoke grenade dischargers on the turret
-        smokeLauncherGrenadeCount = 12;
-        smokeLauncherVelocity = 14;
-        smokeLauncherOnTurret = 1;
-        smokeLauncherAngle = 120;
+        // Smoke grenade dischargers on the turret. The game would launch the grenades to the front of the hull, so it gets
+        // none here and fnc_fireSmoke launches them with the values of the class smokeSource above
+        smokeLauncherGrenadeCount = 0;
+        GVAR(smokeSource) = QGVAR(smokeSource);
+        GVAR(smokeDirection)[] = {"launcher_l", "launcher_l_dir"}; // Memory points on the turret, from the back to the front
+        GVAR(smokeCaps)[] = {"smoke_salvo_1", "smoke_salvo_2"}; // Animation sources in the order of the salvos: 1 hides the caps
 
         // Mine plow, read by the plow addon
         EGVAR(plow,animation) = "plow_raise";
@@ -569,6 +647,20 @@ class CfgVehicles {
                 initPhase = 0;
             };
             class launcher_r_fired: launcher_l_fired {};
+            class smoke_salvo_1: launcher_l_fired {};
+            class smoke_salvo_2: launcher_l_fired {};
+            // 1 holds the turret at the front and leaves the whole turn to the cupola, see data\model.cfg
+            class turret_lock {
+                source = "user";
+                animPeriod = 0.001;
+                initPhase = 0;
+            };
+            // Offset of the turret while it moves to or from the front. 0.5 is none, and a whole unit is half a turn
+            class turret_swing {
+                source = "user";
+                animPeriod = 2;
+                initPhase = 0.5;
+            };
             ERA_SOURCE(front_1);
             ERA_SOURCE(front_2);
             ERA_SOURCE(front_3);
@@ -583,5 +675,29 @@ class CfgVehicles {
             ERA_SOURCE(side_r_1);
             ERA_SOURCE(side_r_2);
         };
+    };
+
+    class kolmiabv_abv_sand: kolmiabv_abv {
+        author = AUTHOR;
+        displayName = CSTRING(ABV_Sand);
+        editorPreview = QPATHTOF(data\preview_abv_sand.jpg);
+        hiddenSelectionsTextures[] = {
+            "#(rgb,1024,1024,1)ui('kolmiabv_vehicle_driverScreen','kolmiabv_vehicle_driverScreen','ca')",
+            "#(rgb,1024,1024,1)ui('kolmiabv_vehicle_commanderScreen','kolmiabv_vehicle_commanderScreen','ca')",
+            QPATHTOF(data\abv_hull_1_sand_co.paa), QPATHTOF(data\abv_hull_2_sand_co.paa),
+            QPATHTOF(data\abv_hull_3_sand_co.paa), QPATHTOF(data\abv_hull_4_sand_co.paa),
+            QPATHTOF(data\abv_super_1_sand_co.paa), QPATHTOF(data\abv_super_2_sand_co.paa),
+            QPATHTOF(data\abv_super_3_sand_co.paa), QPATHTOF(data\abv_super_4_sand_co.paa),
+            QPATHTOF(data\abv_gear_sand_co.paa)
+        };
+        hiddenSelectionsMaterials[] = {
+            "", "", // The screens keep theirs. The sand paint has darker materials, or it glares in the sun
+            QPATHTOF(data\abv_hull_1_sand.rvmat), QPATHTOF(data\abv_hull_2_sand.rvmat),
+            QPATHTOF(data\abv_hull_3_sand.rvmat), QPATHTOF(data\abv_hull_4_sand.rvmat),
+            QPATHTOF(data\abv_super_1_sand.rvmat), QPATHTOF(data\abv_super_2_sand.rvmat),
+            QPATHTOF(data\abv_super_3_sand.rvmat), QPATHTOF(data\abv_super_4_sand.rvmat),
+            QPATHTOF(data\abv_gear_sand.rvmat)
+        };
+        textureList[] = {"Sand", 1};
     };
 };

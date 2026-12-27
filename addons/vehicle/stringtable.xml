@@ -5,6 +5,10 @@
             <English>M1150 ABV</English>
             <Polish>M1150 ABV</Polish>
         </Key>
+        <Key ID="STR_KOLMIABV_Vehicle_ABV_Sand">
+            <English>M1150 ABV (Sand)</English>
+            <Polish>M1150 ABV (piaskowy)</Polish>
+        </Key>
         <Key ID="STR_KOLMIABV_Vehicle_Ammo">
             <English>.50 cal</English>
             <Polish>Naboje .50</Polish>
@@ -113,6 +117,10 @@
             <English>rpm</English>
             <Polish>obr.</Polish>
         </Key>
+        <Key ID="STR_KOLMIABV_Vehicle_Sand">
+            <English>Sand</English>
+            <Polish>Piaskowy</Polish>
+        </Key>
         <Key ID="STR_KOLMIABV_Vehicle_Smoke">
             <English>Smoke</English>
             <Polish>Dymy</Polish>
@@ -128,6 +136,10 @@
         <Key ID="STR_KOLMIABV_Vehicle_Turret">
             <English>Turret</English>
             <Polish>Wieża</Polish>
+        </Key>
+        <Key ID="STR_KOLMIABV_Vehicle_Woodland">
+            <English>Woodland</English>
+            <Polish>Leśny</Polish>
         </Key>
     </Package>
 </Project>
