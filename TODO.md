@@ -182,6 +182,7 @@ Requested after the first drive. Order of work: model changes first, because one
 - [x] New trigger and sights for the M2. The front post stands in the middle of the rear ring in the sight view, and the gun fires (2026-12-27).
 - [x] Aiming mark on the commander's camera screen. It is centred and fully visible, and the picture behind it is live (2026-12-27).
 - [x] Commander's periscopes: lower, further apart, with housings that show from the inside. The terrain and the screens are in view together, without gaps to the sky (2026-12-27).
+- [x] Switches, knobs, gauges, lamps, radios, keyboards and screen frames on the driver's and commander's panels are real 3D parts instead of flat pictures; the layout and the screens are unchanged. Seen from every seat in the game (2026-12-28).
 - [x] Better smoke launchers. The caps of the fired tubes disappear and come back once the tubes are loaded. Half of them go with each salvo. Checked in single player and on a local dedicated server with one client (2026-12-27).
 - [x] The smoke grenades leave in the direction of the turret, not of the hull. Checked at 0, 45, 90 and -90 degrees, with the M2 turned further than the turret, with the turret locked, and at 90 and -90 degrees on a local dedicated server with one client (2026-12-27).
 - [x] Driver's hatch in its real place under the front of the turret, without broken faces and stretched textures on it and behind it. Checked open and closed, from outside and from the seat, in both paints (2026-12-27).
