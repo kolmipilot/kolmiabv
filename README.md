@@ -87,7 +87,7 @@ See the [Contributing Setup & Guidelines](./.github/CONTRIBUTING.md).
 
 ## Credits
 
-The vehicle model is derived from ["M1150 ABV Breacher – US Army (WARNO mod)"](https://sketchfab.com/3d-models/m1150-abv-breacher-us-army-warno-mod-5e24a82f057c428882719ef7379de3e8) by [rran81](https://sketchfab.com/rran81), used with the author's permission. The wheels, tracks, M2, interior and lane flag are kolmipilot's own work.
+The vehicle model is derived from ["M1150 ABV Breacher – US Army (WARNO mod)"](https://sketchfab.com/3d-models/m1150-abv-breacher-us-army-warno-mod-5e24a82f057c428882719ef7379de3e8) by [rran81](https://sketchfab.com/rran81) The wheels, tracks, M2, interior and lane flag are kolmipilot's own work.
 
 Based on A3_Mod_Template by WOJTEK885. Includes header files from [CBA_A3](https://github.com/CBATeam/CBA_A3) and development tools derived from [ACE3](https://github.com/acemod/ACE3).
 
