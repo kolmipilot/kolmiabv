@@ -204,7 +204,8 @@ Requested after the first drive. Order of work: model changes first, because one
 - [x] Version 1.0.1 and its signed release zip, built locally (2026-12-28). Not published.
 - [x] Upload to the Steam Workshop (kolmipilot), item 3865303015, with the link and badge in the README (2026-12-28).
 - [ ] Publish the GitHub repository and its release.
-- [ ] Before anything is public: written permission of rran81 that covers the publication on GitHub and the Workshop (kolmipilot).
+- [x] Permission of rran81 also covers the Joint Assault Bridge and the pack (confirmed by kolmipilot, 2026-12-28).
+- [ ] Keep a copy of rran81's written permission (kolmipilot).
 
 ## Known issues
 
