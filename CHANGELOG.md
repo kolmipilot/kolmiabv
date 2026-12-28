@@ -2,6 +2,11 @@
 
 Versions follow `major.minor.patch`.
 
+## 1.0.1 - 2026-12-28
+
+- The commander's M2 is closed all round, so one can no longer look through it
+- The barrel is dark inside its jacket
+
 ## 1.0.0 - 2026-12-28
 
 First release.

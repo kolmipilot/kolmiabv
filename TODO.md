@@ -201,7 +201,7 @@ Requested after the first drive. Order of work: model changes first, because one
 - [ ] Run every check in section 9 of the specification on a dedicated server.
 - [ ] Balance the guessed values with real players.
 - [x] README, guide, changelog and Workshop description in `docs/` (2026-12-28).
-- [x] Version 1.0.0 and its signed release zip, built locally (2026-12-28). Not published.
+- [x] Version 1.0.1 and its signed release zip, built locally (2026-12-28). Not published.
 - [ ] Upload to the Steam Workshop (kolmipilot), then replace `TMP_MOD_ID` in `docs/README.md` and enable the badge.
 - [ ] Publish the GitHub repository and its release.
 - [ ] Before anything is public: written permission of rran81 that covers the publication on GitHub and the Workshop (kolmipilot).
