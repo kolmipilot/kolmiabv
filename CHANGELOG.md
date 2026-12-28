@@ -2,6 +2,11 @@
 
 Versions follow `major.minor.patch`.
 
+## 1.1.0 - 2026-12-28
+
+- Cabin panels are now 3D: switches, knobs, gauges, lamps, radios, keyboards and screen frames
+- The mine plow no longer looks see-through from one of its inner sides
+
 ## 1.0.1 - 2026-12-28
 
 - The commander's M2 is closed all round, so one can no longer look through it

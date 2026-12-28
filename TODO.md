@@ -203,7 +203,7 @@ Requested after the first drive. Order of work: model changes first, because one
 - [ ] Run every check in section 9 of the specification on a dedicated server.
 - [ ] Balance the guessed values with real players.
 - [x] README, guide, changelog and Workshop description in `docs/` (2026-12-28).
-- [x] Version 1.0.1 and its signed release zip, built locally (2026-12-28). Not published.
+- [x] Version 1.1.0 and its signed release zip, built locally (2026-12-28). Not published.
 - [x] Upload to the Steam Workshop (kolmipilot), item 3865303015, with the link and badge in the README (2026-12-28).
 - [ ] Publish the GitHub repository and its release.
 - [x] Permission of rran81 also covers the Joint Assault Bridge and the pack (confirmed by kolmipilot, 2026-12-28).
