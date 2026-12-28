@@ -189,6 +189,7 @@ Requested after the first drive. Order of work: model changes first, because one
 - [x] Shadows on the roof of the turret and on the deck. No black areas or bright triangles between 07:00 and 17:00 in both paints, and the lifting eyes cast small shadows (2026-12-27).
 - [x] Sand version without the green strip on the roof, and woodland without the orange mark on the left skirt (2026-12-27).
 - [x] The turned-out driver no longer bobs up and down while driving. His seat, the commander's seat and parts of the M2 and the turret were tied to the road wheel suspension by mistake. Measured from 10 km/h to top speed on flat and rough ground: his head now moves at most 4 mm up and down against the hull, up to 311 mm before (2026-12-27).
+- [x] Better M2 on the commander's cupola, the same as on the Hercules: a pierced barrel jacket with the barrel visible in the holes, a rear ring between two ears, a hooped front sight, and an ammunition can in a steel cradle with the belt coming out of it. It has a mount and textures of its own. The commander outside sits 4 cm further forward and 5 cm higher, so that his hands hold the grips. Checked in single player at -8, 0 and 45 degrees and with the cupola at 0, 90 and 130 degrees: the gun touches neither the cupola nor the superstructure, and the shots leave within 0.1 degrees of the barrel (2026-12-28).
 
 ## 10. Release
 
