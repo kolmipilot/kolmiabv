@@ -1,9 +1,13 @@
 <!-- markdownlint-disable MD033 -->
 
+<p align="center">
+    <img src="./logo_kolmiabv_ca.png" width="320" alt="Logo">
+</p>
+
 <h1 align="center">kolmipilot's Assault Breacher Vehicle</h1>
 <p align="center">
     <a href="https://github.com/kolmipilot/kolmiabv/releases/latest">
-        <img src="https://img.shields.io/badge/Version-1.1.0-blue?style=flat-square" alt="kolmipilot's Assault Breacher Vehicle Version">
+        <img src="https://img.shields.io/badge/Version-1.1.1-blue?style=flat-square" alt="kolmipilot's Assault Breacher Vehicle Version">
     </a>
     <a href="https://github.com/kolmipilot/kolmiabv/issues">
         <img src="https://img.shields.io/github/issues-raw/kolmipilot/kolmiabv.svg?style=flat-square&label=Issues" alt="kolmipilot's Assault Breacher Vehicle Issues">
