@@ -1,0 +1,104 @@
+# Guide: M1150 Assault Breacher Vehicle
+
+## Crew
+
+| Seat | Does |
+|---|---|
+| Driver | Drives, moves the plow, switches lane marking |
+| Commander | Fires the M2 and smoke, fires and detonates the line charges, switches lane marking |
+
+All special functions are in the **ACE self interaction menu** while you sit in the vehicle.
+
+While the driver is turned out, the turret is locked facing forward. The cupola with the M2 still turns.
+
+## Breaching a minefield
+
+1. Stop in front of the field. The charge lands 40 to 140 m ahead, in the direction the **turret** points.
+2. Commander: **Prepare launcher**. The hatch takes about 5 seconds to open.
+3. Commander: **Fire line charge**. The vehicle must stand still. The charge lands after about 4.5 seconds.
+4. Commander: **Detonate line charge**, at the earliest 3 seconds after it has landed. Keep people away: the blast kills people on foot 25 m from the line. At 40 m they were unharmed in tests.
+5. Driver: **Raise/lower plow**, then drive through the lane. By default about one mine in ten survives the charge, so do not skip this.
+6. **Switch lane marking on/off** while driving to mark the lane for others.
+
+### Line charges
+
+- Two charges, one in each launcher. Reload them like other ammunition, at an ammunition vehicle or with ACE rearm.
+- **Misfire:** Off by default. If misfires are switched on and one happens, a soldier on foot walks up to the charge and chooses **Light time fuze**. It goes off 30 seconds later.
+- A charge that is laid when the vehicle is destroyed can be set off the same way.
+
+### Mine plow
+
+- Works only fully lowered and moving forward. A player's speed is limited to 12 km/h meanwhile.
+- Mines up to 6 m in front of the plow cannot go off by themselves while it is down.
+- One mine in ten goes off on the blade. After three of these the plow stops clearing mines. Repair it from outside with a toolkit: interact with the vehicle and choose **Repair plow** (30 seconds).
+- Do not rely on it against placed charges and IEDs.
+
+### Lane marking
+
+- Two flags drop every 10 m. **Spacing** in the same menu offers 10, 20, 50, 100 and 200 m.
+- The vehicle carries 40 flags. Pick one up on foot within 15 m of the vehicle to give it back.
+
+## Reactive armour
+
+A shaped charge uses up the group of tiles it hits, and the tiles disappear. The next hit in the same place does damage. Machine gun and autocannon fire do not use up the tiles. Repairing the vehicle brings them back.
+
+## Keys
+
+**Raise/lower plow** can be bound under Options, Controls, Configure Addons, *kolmipilot's Assault Breacher Vehicle*. No key is set by default.
+
+## Settings
+
+Under Options, Addon Options. All of them are global and are set by the server or the mission.
+
+| Setting | Variable | Default |
+|---|---|---|
+| Plow: speed limit (km/h) | `kolmiabv_plow_maxSpeed` | 12 |
+| Plow: detonation chance | `kolmiabv_plow_detonationChance` | 10 % |
+| Plow: detonations to break the plow | `kolmiabv_plow_maxHits` | 3 |
+| Line charges: clearing chance | `kolmiabv_line_charge_clearChance` | 90 % |
+| Line charges: misfire chance | `kolmiabv_line_charge_misfireChance` | 0 % |
+| Line charges: destroy obstacles | `kolmiabv_line_charge_clearObstacles` | on |
+| Line charges: obstacle range (m) | `kolmiabv_line_charge_obstacleRange` | 6 |
+| Line charges: additional obstacles | `kolmiabv_line_charge_obstacleList` | `Wire, ACE_ConcertinaWire, Land_Razorwire_F` |
+| Lane marking: spacing (m) | `kolmiabv_lane_marking_spacing` | 10 |
+| Lane marking: marker supply | `kolmiabv_lane_marking_supply` | 40 |
+| Lane marking: show on map | `kolmiabv_lane_marking_showOnMap` | off |
+
+## For mission makers
+
+| Class | Vehicle |
+|---|---|
+| `kolmiabv_abv` | M1150 ABV, woodland |
+| `kolmiabv_abv_sand` | M1150 ABV, sand |
+
+The paint can also be chosen in the vehicle's appearance in Eden, or by script:
+
+```sqf
+[_vehicle, ["Sand", 1]] call BIS_fnc_initVehicle; // or "Woodland"
+```
+
+State that scripts can read. These variables are public and must not be written:
+
+| Variable of the vehicle | Meaning |
+|---|---|
+| `kolmiabv_plow_lowered` | `true` while the plow is down |
+| `kolmiabv_line_charge_armed` | `true` while a launcher is prepared |
+| `kolmiabv_line_charge_charge` | The laid charge, or `objNull` |
+| `kolmiabv_lane_marking_enabled` | `true` while flags are dropped |
+
+The three systems work on every tank whose config has the matching entries. Look at the end of the class `kolmiabv_abv` in `addons/vehicle/CfgVehicles.hpp`.
+
+## If something does not work
+
+| Problem | Reason |
+|---|---|
+| **Prepare launcher** is missing | You are not the commander, the vehicle is moving, a charge is still laid, or both launchers are empty |
+| **Fire line charge** is missing | The hatch is still opening |
+| The plow does not go down | It is broken. Repair it from outside |
+| The turret does not turn | The driver is turned out |
+
+## Known limits
+
+- Tested in single player and with one client on a dedicated server. Not yet tested with several players at once or with players who join a running mission.
+- AI drives the vehicle but does not use the plow or the line charges.
+- At full speed the vehicle overshoots a 90 degree turn a little more than a Slammer.

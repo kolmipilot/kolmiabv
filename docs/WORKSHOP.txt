@@ -1,0 +1,41 @@
+[h1]kolmipilot's Assault Breacher Vehicle[/h1]
+Adds the M1150 Assault Breacher Vehicle. A crew of two opens a lane through a minefield under fire and marks it for the vehicles behind.
+
+[h2]Features[/h2]
+[list]
+[*]M1150 ABV in woodland and sand, with a modelled interior, periscopes and live screens
+[*]Mine plow that clears a 4.6 m wide strip
+[*]Two line charges, each clearing a lane of 100 x 8 m, with obstacles
+[*]Lane marking flags with lights
+[*].50 cal M2, smoke launchers and reactive armour
+[/list]
+
+[h2]How to use it[/h2]
+[list]
+[*]Find it in Eden or Zeus under BLUFOR, NATO, Tanks
+[*]The functions are in the ACE self interaction menu while you sit in the vehicle
+[*]Commander: Prepare launcher, Fire line charge, Detonate line charge
+[*]Driver: Raise/lower plow, then drive the lane
+[/list]
+
+[h2]Required mods[/h2]
+[list]
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=450814997]CBA_A3[/url]
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=463939057]ACE3[/url]
+[/list]
+
+[h2]Known limits[/h2]
+[list]
+[*]Tested in single player and with one client on a dedicated server. Not yet tested with several players at once or with players who join a running mission.
+[*]AI drives the vehicle but does not use the plow or the line charges.
+[*]At full speed the vehicle overshoots a 90 degree turn a little more than a Slammer.
+[/list]
+
+[h2]Links[/h2]
+[list]
+[*][url=https://github.com/kolmipilot/kolmiabv]Source code, guide and bug reports on GitHub[/url]
+[/list]
+
+[h2]Credits and license[/h2]
+Vehicle model derived from "M1150 ABV Breacher – US Army (WARNO mod)" by [url=https://sketchfab.com/rran81]rran81[/url], used with permission: https://sketchfab.com/3d-models/m1150-abv-breacher-us-army-warno-mod-5e24a82f057c428882719ef7379de3e8
+Licensed under APL-ND. Do not reupload.
