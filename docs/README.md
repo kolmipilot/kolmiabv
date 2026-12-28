@@ -8,11 +8,9 @@
     <a href="https://github.com/kolmipilot/kolmiabv/issues">
         <img src="https://img.shields.io/github/issues-raw/kolmipilot/kolmiabv.svg?style=flat-square&label=Issues" alt="kolmipilot's Assault Breacher Vehicle Issues">
     </a>
-    <!-- Enable after the first Steam Workshop upload and replace TMP_MOD_ID:
-    <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=TMP_MOD_ID">
-        <img src="https://img.shields.io/steam/downloads/TMP_MOD_ID.svg?style=flat-square&label=Downloads" alt="kolmipilot's Assault Breacher Vehicle Downloads">
+    <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3865303015">
+        <img src="https://img.shields.io/steam/downloads/3865303015.svg?style=flat-square&label=Downloads" alt="kolmipilot's Assault Breacher Vehicle Downloads">
     </a>
-    -->
     <a href="https://github.com/kolmipilot/kolmiabv/blob/main/LICENSE.md">
         <img src="https://files.bistudio.com/public/05cc43a8-c3a7-4355-b138-1a6b5a557da8-1" alt="kolmipilot's Assault Breacher Vehicle License">
     </a>
@@ -26,6 +24,8 @@
 </p>
 
 **kolmipilot's Assault Breacher Vehicle** adds the M1150 Assault Breacher Vehicle to Arma 3, an armoured engineering vehicle on an Abrams chassis. A crew of two opens a lane through a minefield under fire and marks it for the vehicles behind.
+
+The vehicle is also part of [kolmipilot's Combat Engineering Vehicles](https://steamcommunity.com/sharedfiles/filedetails/?id=3865304707), a pack of three vehicles. You need either the pack or this mod, not both.
 
 ## Features
 
