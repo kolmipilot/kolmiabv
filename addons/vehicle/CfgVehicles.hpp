@@ -137,9 +137,11 @@ class CfgVehicles {
         }};
 
         // Protection
-        armor = 600;
-        armorStructural = 4;
-        damageResistance = 0.02;
+        // As strong as the Slammer. ACE vehicle damage takes damage to the whole vehicle for a hit on the hull, and a hull hit can
+        // break the engine and both tracks at once. The chance depends on this damage and on minimalHit of HitHull
+        armor = 900;
+        armorStructural = 3;
+        damageResistance = 0.00547;
         crewVulnerable = 0;
         crewExplosionProtection = 0.9999; // As in the tanks of the game. Tank_F has 0.9995, with which a mine kills the crew and leaves the tracks alone
 
@@ -417,16 +419,16 @@ class CfgVehicles {
             class HitHull: HitHull {
                 name = "hit_hull";
                 visual = "-";
-                armor = 1;
-                radius = 0.4;
+                armor = 1.8;
+                radius = 0.3;
                 passThrough = 1;
                 explosionShielding = 0.2;
-                minimalHit = 0.14;
+                minimalHit = 0.3;
             };
             class HitEngine: HitEngine {
                 name = "hit_engine";
                 visual = "-";
-                armor = 0.8;
+                armor = 0.5;
                 radius = 0.35;
                 passThrough = 0.2;
                 explosionShielding = 0.2;
@@ -435,31 +437,33 @@ class CfgVehicles {
             class HitFuel: HitFuel {
                 name = "hit_fuel";
                 visual = "-";
+                minimalHit = 0.3;
+                armor = 0.6;
             };
             class HitLTrack: HitLTrack {
                 name = "hit_ltrack";
                 visual = "-";
-                armor = 0.6;
-                radius = 0.4;
+                armor = -650;
+                radius = 0.3;
                 passThrough = 0;
-                explosionShielding = 2.5;
-                minimalHit = 0.08;
+                explosionShielding = 0.8;
+                minimalHit = 0.0738462;
             };
             class HitRTrack: HitRTrack {
                 name = "hit_rtrack";
                 visual = "-";
-                armor = 0.6;
-                radius = 0.4;
+                armor = -650;
+                radius = 0.3;
                 passThrough = 0;
-                explosionShielding = 2.5;
-                minimalHit = 0.08;
+                explosionShielding = 0.8;
+                minimalHit = 0.0738462;
             };
             // The plow. Mines at the lowered blade wear it down through the plow addon, everything else through the game.
             // It is not part of the structure, so a broken plow does not destroy the vehicle
             class HitPlow {
                 name = "hit_plow";
                 visual = "-";
-                armor = 1.5;
+                armor = 1;
                 radius = 0.4;
                 passThrough = 0;
                 explosionShielding = 0.3;
@@ -551,7 +555,7 @@ class CfgVehicles {
                         name = "hit_turret";
                         material = -1;
                         visual = "-";
-                        armor = 1.5;
+                        armor = 1;
                         radius = 0.4;
                         passThrough = 0;
                         explosionShielding = 0.2;
@@ -562,7 +566,7 @@ class CfgVehicles {
                         name = "hit_gun";
                         material = -1;
                         visual = "-";
-                        armor = 0.3;
+                        armor = 0.2;
                         radius = 0.2;
                         passThrough = 0;
                         explosionShielding = 1;

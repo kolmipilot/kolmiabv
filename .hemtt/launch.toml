@@ -43,3 +43,11 @@ workshop = [
     "463939057",  # ace
 ]
 mission = "plow_test.Stratis"
+
+# Damage of rockets and mines to each part, before every release
+[damage_test]
+workshop = [
+    "450814997",  # CBA_A3
+    "463939057",  # ace
+]
+mission = "damage_test.Stratis"

@@ -9,12 +9,13 @@
 #include "\z\kolmiabv\addons\main\script_macros.hpp"
 
 // Reactive armour. The model has the selections era_<name>, era_<name>_point and era_<name>_pos
+// ACE vehicle damage destroys the whole vehicle at a damage of 15 or more to any hit point. With an armor of 100 a PG-7 did 15.6
 #define ERA_HITPOINT(NAME) \
     class HitERA_##NAME { \
         name = QUOTE(era_##NAME##_point); \
         armorComponent = QUOTE(era_##NAME); \
         simulation = QEGVAR(vehicle,era); \
-        armor = -100; \
+        armor = -250; \
         minimalHit = 1; \
         passThrough = 0; \
         radius = 0.16; \
