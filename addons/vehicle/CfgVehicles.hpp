@@ -137,8 +137,7 @@ class CfgVehicles {
         }};
 
         // Protection
-        // As strong as the Slammer. ACE vehicle damage takes damage to the whole vehicle for a hit on the hull, and a hull hit can
-        // break the engine and both tracks at once. The chance depends on this damage and on minimalHit of HitHull
+        // The hit points lie just under the plates in the model. A rocket goes off at the plate and reaches none that lie deeper
         armor = 900;
         armorStructural = 3;
         damageResistance = 0.00547;
@@ -154,7 +153,12 @@ class CfgVehicles {
             "HitERA_side_r_2"
         };
 
-        ace_vehicle_damage_hitpointAlias[] = {{"wheel", {"HitPlow"}}}; // Damage adds up as on a wheel, and nothing else of the vehicle breaks with it
+        // Damage to the plow adds up as on a wheel, and nothing else of the vehicle breaks with it. Damage to the hull adds up as
+        // on a track, by a tenth for each minimalHit. As a hull, ACE would mostly ignore an RPG-7 and now and then break the engine
+        // and both tracks at once
+        ace_vehicle_damage_hitpointAlias[] = {{"wheel", {"HitPlow"}}, {"track", {"HitHull"}}};
+        ace_vehicle_damage_turretDetonationProb = 0; // There are no shells in the turret. ACE has the same for the CRV-6e
+        ace_vehicle_damage_turretFireProb = 0;
 
         // Driving
         simulation = "tankX";
@@ -419,20 +423,20 @@ class CfgVehicles {
             class HitHull: HitHull {
                 name = "hit_hull";
                 visual = "-";
-                armor = 1.8;
+                armor = 2.4;
                 radius = 0.3;
                 passThrough = 1;
                 explosionShielding = 0.2;
-                minimalHit = 0.3;
+                minimalHit = 0.08;
             };
             class HitEngine: HitEngine {
                 name = "hit_engine";
                 visual = "-";
-                armor = 0.5;
+                armor = 1.5;
                 radius = 0.35;
                 passThrough = 0.2;
                 explosionShielding = 0.2;
-                minimalHit = 0.24;
+                minimalHit = 0.25;
             };
             class HitFuel: HitFuel {
                 name = "hit_fuel";
@@ -555,7 +559,7 @@ class CfgVehicles {
                         name = "hit_turret";
                         material = -1;
                         visual = "-";
-                        armor = 1;
+                        armor = 2.4;
                         radius = 0.4;
                         passThrough = 0;
                         explosionShielding = 0.2;
