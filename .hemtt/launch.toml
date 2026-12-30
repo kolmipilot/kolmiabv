@@ -35,3 +35,11 @@ extends = "cup"
 workshop = [
     "1369691841", # CFP
 ]
+
+# Driving test of the mine plow, before every release
+[plow_test]
+workshop = [
+    "450814997",  # CBA_A3
+    "463939057",  # ace
+]
+mission = "plow_test.Stratis"

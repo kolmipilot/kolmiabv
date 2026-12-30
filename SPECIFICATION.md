@@ -139,12 +139,12 @@ Checked in game on 2026-12-26. Open faults are in [[TODO]].
 - **P1.** The driver and the commander raise and lower the plow, each at any time, from the interaction menu or a CBA keybind.
 - **P2.** Moving the plow takes 4 seconds. [Guess]
 - **P3.** With the plow down, speed is limited to 12 km/h. [Guess] The method of limiting a player-driven tank must be verified.
-- **P4.** The plow clears mines in a strip 4.6 m wide, just ahead of the blade. It works only when fully down, undamaged and moving forward.
+- **P4.** The plow clears mines in a strip 4.6 m wide, just ahead of the blade. It works from the moment it starts to move down, while it is undamaged and the vehicle moves forward. In a turn it also clears 1.2 m on each side, because the hull sweeps over more ground than the blade. It does not protect the rear of a vehicle that reverses.
 - **P5.** A cleared mine is removed. By default there is a 10 % chance that it detonates on the blade instead. [Guess]
 - **P6.** A detonation on the blade damages the plow, and barely the hull. The plow takes 4 anti-tank mines and stops clearing at the 5th until repaired. An anti-personnel mine counts as a quarter. The plow shows its damage.
 - **P7.** The plow handles anti-tank and anti-personnel mines that sit in the ground. Placed charges and IEDs are not reliably cleared and may detonate. [Guess]
 
-- **P8.** Buried mines from 6 m ahead of the blade point cannot go off by themselves while the plow is down. A mine is removed when it is 0.5 m ahead of that point. Mines still held when the plow is raised, or when they are no longer in front of it, work again. [Fact: tested in game, 2026-12-26.]
+- **P8.** Buried mines near the plow cannot go off by themselves from the moment it starts to move down: from 6 m ahead of the blade point, further ahead at speed, to just behind the vehicle, and 2 m beside the plow. A mine is removed when it is 0.5 m ahead of that point or under the vehicle. Mines that the plow does not touch work again when the vehicle is 6 m away. When the plow is raised or breaks, mines up to 3 m ahead of the blade, beside and under the vehicle are removed like at the blade, and the others work again. [Fact: tested in game, 2026-12-30.]
 
 Real plows push mines aside rather than destroy them. Moving live mines to the lane edge would be more realistic but harder to keep in step in multiplayer, so the draft removes them. This is open question Q4.
 
