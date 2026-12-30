@@ -26,3 +26,6 @@ tools/output
 *.tar
 *.tar.gz
 graphify-out/
+
+# The vehicle model is too large for GitHub. It is only in the release packages
+/addons/vehicle/data/kolmiabv_abv.p3d

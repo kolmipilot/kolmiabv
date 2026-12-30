@@ -20,5 +20,9 @@ jobs:
       - name: Setup HEMTT
         uses: arma-actions/hemtt@v1
 
+      # The vehicle model is not in the repository, and the check only needs to find the file
+      - name: Create a placeholder for the vehicle model
+        run: echo "placeholder" > addons/vehicle/data/kolmiabv_abv.p3d
+
       - name: Run HEMTT check
         run: hemtt check --error-on-all --pedantic
