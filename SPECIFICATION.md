@@ -136,12 +136,12 @@ Checked in game on 2026-12-26. Open faults are in [[TODO]].
 
 ## 5. Mine plow
 
-- **P1.** The driver raises and lowers the plow from the interaction menu or a CBA keybind.
+- **P1.** The driver and the commander raise and lower the plow, each at any time, from the interaction menu or a CBA keybind.
 - **P2.** Moving the plow takes 4 seconds. [Guess]
 - **P3.** With the plow down, speed is limited to 12 km/h. [Guess] The method of limiting a player-driven tank must be verified.
 - **P4.** The plow clears mines in a strip 4.6 m wide, just ahead of the blade. It works only when fully down, undamaged and moving forward.
 - **P5.** A cleared mine is removed. By default there is a 10 % chance that it detonates on the blade instead. [Guess]
-- **P6.** A detonation on the blade damages the plow, and only lightly the hull. After 3 such detonations the plow stops working until repaired. [Guess]
+- **P6.** A detonation on the blade damages the plow, and barely the hull. The plow takes 4 anti-tank mines and stops clearing at the 5th until repaired. An anti-personnel mine counts as a quarter. The plow shows its damage.
 - **P7.** The plow handles anti-tank and anti-personnel mines that sit in the ground. Placed charges and IEDs are not reliably cleared and may detonate. [Guess]
 
 - **P8.** Buried mines from 6 m ahead of the blade point cannot go off by themselves while the plow is down. A mine is removed when it is 0.5 m ahead of that point. Mines still held when the plow is raised, or when they are no longer in front of it, work again. [Fact: tested in game, 2026-12-26.]
@@ -165,7 +165,7 @@ Real plows push mines aside rather than destroy them. Moving live mines to the l
 
 - **M1.** The crew switches marking on and off. While it is on, a marker drops on each side of the lane every 10 m of travel. [Guess]
 - **M2.** Markers are visible by day and night.
-- **M3.** The vehicle carries 40 markers, enough for 200 m with pairs every 10 m. [Guess]
+- **M3.** The number of markers has no limit. A server can set one.
 - **M4.** Soldiers can pick markers up.
 - **M5.** The markers are simple objects with no per-frame script.
 - **M6.** Showing the lane on the map is off by default and is a setting.

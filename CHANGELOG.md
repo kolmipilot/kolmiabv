@@ -2,6 +2,32 @@
 
 Versions follow `major.minor.patch`.
 
+## 1.2.0 - 2026-12-30
+
+New
+
+- Much more detailed model: single track links, bolted wheels, handles, hinges, steps, rear grille, welds, plow hoses and sharper textures
+- The plow shows its damage in three stages, and the driver and the commander get a message
+- The commander can move the plow too, also with an AI driver or none
+- A destroyed track shows as torn until it is repaired
+- Four spare tracks in the ACE cargo instead of one
+- Working headlights, tail lights and brake lights
+- The dispensers of the lane marking unfold before the first flags drop
+- The caps of the smoke launchers fly off when a salvo is fired
+
+Changed
+
+- The plow is stronger: it takes four anti-tank mines and breaks at the fifth, and an anti-personnel mine counts as a quarter. Before, any third detonation broke it
+- Mines at the lowered plow no longer damage the tracks
+- A broken plow can still be moved, at half speed
+- Lane marking has no limit by default
+- Defaults: `kolmiabv_plow_maxHits` is 5 instead of 3 and now counts anti-tank mines, `kolmiabv_lane_marking_supply` is 0 (no limit) instead of 40. Servers that set their own values keep them
+
+Fixed
+
+- ACE repair and Zeus now repair the plow
+- The turret ring is closed, and the front of the turret no longer cuts into the hull
+
 ## 1.1.1 - 2026-12-28
 
 - New icon that shows the mod's own vehicle

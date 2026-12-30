@@ -4,9 +4,10 @@ Adds the M1150 Assault Breacher Vehicle. A crew of two opens a lane through a mi
 [h2]Features[/h2]
 [list]
 [*]M1150 ABV in woodland and sand, with a modelled interior, periscopes and live screens
-[*]Mine plow that clears a 4.6 m wide strip
+[*]Mine plow that clears a 4.6 m wide strip and shows its damage
 [*]Two line charges, each clearing a lane of 100 x 8 m, with obstacles
-[*]Lane marking flags with lights
+[*]Lane marking flags with lights, without a limit
+[*]Tracks that tear visibly, with four spare tracks in the ACE cargo
 [*].50 cal M2, smoke launchers and reactive armour
 [/list]
 
@@ -15,7 +16,7 @@ Adds the M1150 Assault Breacher Vehicle. A crew of two opens a lane through a mi
 [*]Find it in Eden or Zeus under BLUFOR, NATO, Tanks
 [*]The functions are in the ACE self interaction menu while you sit in the vehicle
 [*]Commander: Prepare launcher, Fire line charge, Detonate line charge
-[*]Driver: Raise/lower plow, then drive the lane
+[*]Driver or commander: Raise/lower plow, then drive the lane
 [/list]
 
 [h2]Required mods[/h2]
@@ -26,7 +27,7 @@ Adds the M1150 Assault Breacher Vehicle. A crew of two opens a lane through a mi
 
 [h2]Known limits[/h2]
 [list]
-[*]Tested in single player and with one client on a dedicated server. Not yet tested with several players at once or with players who join a running mission.
+[*]Tested in single player and with one client on a dedicated server, also when it joins a running mission. Not yet tested with several players at once.
 [*]AI drives the vehicle but does not use the plow or the line charges.
 [*]At full speed the vehicle overshoots a 90 degree turn a little more than a Slammer.
 [/list]

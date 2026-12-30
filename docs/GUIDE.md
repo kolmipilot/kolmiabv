@@ -4,8 +4,8 @@
 
 | Seat | Does |
 |---|---|
-| Driver | Drives, moves the plow, switches lane marking |
-| Commander | Fires the M2 and smoke, fires and detonates the line charges, switches lane marking |
+| Driver | Drives, moves the plow, switches lane marking and lights |
+| Commander | Fires the M2 and smoke, fires and detonates the line charges, moves the plow, switches lane marking |
 
 All special functions are in the **ACE self interaction menu** while you sit in the vehicle.
 
@@ -17,7 +17,7 @@ While the driver is turned out, the turret is locked facing forward. The cupola 
 2. Commander: **Prepare launcher**. The hatch takes about 5 seconds to open.
 3. Commander: **Fire line charge**. The vehicle must stand still. The charge lands after about 4.5 seconds.
 4. Commander: **Detonate line charge**, at the earliest 3 seconds after it has landed. Keep people away: the blast kills people on foot 25 m from the line. At 40 m they were unharmed in tests.
-5. Driver: **Raise/lower plow**, then drive through the lane. By default about one mine in ten survives the charge, so do not skip this.
+5. Driver or commander: **Raise/lower plow**, then drive through the lane. By default about one mine in ten survives the charge, so do not skip this.
 6. **Switch lane marking on/off** while driving to mark the lane for others.
 
 ### Line charges
@@ -30,17 +30,26 @@ While the driver is turned out, the turret is locked facing forward. The cupola 
 
 - Works only fully lowered and moving forward. A player's speed is limited to 12 km/h meanwhile.
 - Mines up to 6 m in front of the plow cannot go off by themselves while it is down.
-- One mine in ten goes off on the blade. After three of these the plow stops clearing mines. Repair it from outside with a toolkit: interact with the vehicle and choose **Repair plow** (30 seconds).
+- The driver and the commander can both move it, also with an AI driver or none.
+- One mine in ten goes off on the blade. The plow takes four anti-tank mines and breaks at the fifth. An anti-personnel mine counts as a quarter. Mines at the lowered blade do not damage the tracks.
+- The damage shows: first soot, from half on a bent blade with missing teeth, at the end a burnt wreck. The driver and the commander also get a message.
+- A broken plow clears no mines, but can still be moved at half speed.
+- Repair it from outside with a toolkit: interact with the vehicle and choose **Repair plow** (30 seconds). An ACE repair of the part *Mine plow*, a full repair and a repair in Zeus work too. If only the plow is damaged, move the Zeus slider down first and then to 100 %.
 - Do not rely on it against placed charges and IEDs.
 
 ### Lane marking
 
+- The dispensers at the rear unfold in 4 seconds, then the first flags drop.
 - Two flags drop every 10 m. **Spacing** in the same menu offers 10, 20, 50, 100 and 200 m.
-- The vehicle carries 40 flags. Pick one up on foot within 15 m of the vehicle to give it back.
+- There is no limit by default. If the server sets one, pick up a flag on foot within 15 m of the vehicle to give it back.
 
 ## Reactive armour
 
 A shaped charge uses up the group of tiles it hits, and the tiles disappear. The next hit in the same place does damage. Machine gun and autocannon fire do not use up the tiles. Repairing the vehicle brings them back.
+
+## Tracks
+
+A destroyed track shows as torn, left and right on their own, and the vehicle stops. It comes back when the track is repaired. Four spare tracks are in the ACE cargo, with room for as much other cargo as before.
 
 ## Keys
 
@@ -54,14 +63,14 @@ Under Options, Addon Options. All of them are global and are set by the server o
 |---|---|---|
 | Plow: speed limit (km/h) | `kolmiabv_plow_maxSpeed` | 12 |
 | Plow: detonation chance | `kolmiabv_plow_detonationChance` | 10 % |
-| Plow: detonations to break the plow | `kolmiabv_plow_maxHits` | 3 |
+| Plow: anti-tank mines to break the plow | `kolmiabv_plow_maxHits` | 5 |
 | Line charges: clearing chance | `kolmiabv_line_charge_clearChance` | 90 % |
 | Line charges: misfire chance | `kolmiabv_line_charge_misfireChance` | 0 % |
 | Line charges: destroy obstacles | `kolmiabv_line_charge_clearObstacles` | on |
 | Line charges: obstacle range (m) | `kolmiabv_line_charge_obstacleRange` | 6 |
 | Line charges: additional obstacles | `kolmiabv_line_charge_obstacleList` | `Wire, ACE_ConcertinaWire, Land_Razorwire_F` |
 | Lane marking: spacing (m) | `kolmiabv_lane_marking_spacing` | 10 |
-| Lane marking: marker supply | `kolmiabv_lane_marking_supply` | 40 |
+| Lane marking: marker supply, 0 is no limit | `kolmiabv_lane_marking_supply` | 0 |
 | Lane marking: show on map | `kolmiabv_lane_marking_showOnMap` | off |
 
 ## For mission makers
@@ -94,11 +103,11 @@ The three systems work on every tank whose config has the matching entries. Look
 |---|---|
 | **Prepare launcher** is missing | You are not the commander, the vehicle is moving, a charge is still laid, or both launchers are empty |
 | **Fire line charge** is missing | The hatch is still opening |
-| The plow does not go down | It is broken. Repair it from outside |
+| The plow clears no mines | It is raised, the vehicle is not moving forward, or the plow is broken. Repair it from outside |
 | The turret does not turn | The driver is turned out |
 
 ## Known limits
 
-- Tested in single player and with one client on a dedicated server. Not yet tested with several players at once or with players who join a running mission.
+- Tested in single player and with one client on a dedicated server, also when it joins a running mission. Not yet tested with several players at once.
 - AI drives the vehicle but does not use the plow or the line charges.
 - At full speed the vehicle overshoots a 90 degree turn a little more than a Slammer.

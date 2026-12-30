@@ -7,7 +7,7 @@
 <h1 align="center">kolmipilot's Assault Breacher Vehicle</h1>
 <p align="center">
     <a href="https://github.com/kolmipilot/kolmiabv/releases/latest">
-        <img src="https://img.shields.io/badge/Version-1.1.1-blue?style=flat-square" alt="kolmipilot's Assault Breacher Vehicle Version">
+        <img src="https://img.shields.io/badge/Version-1.2.0-blue?style=flat-square" alt="kolmipilot's Assault Breacher Vehicle Version">
     </a>
     <a href="https://github.com/kolmipilot/kolmiabv/issues">
         <img src="https://img.shields.io/github/issues-raw/kolmipilot/kolmiabv.svg?style=flat-square&label=Issues" alt="kolmipilot's Assault Breacher Vehicle Issues">
@@ -33,9 +33,10 @@ The vehicle is also part of [kolmipilot's Combat Engineering Vehicles](https://s
 
 ## Features
 
-* **Mine plow:** Clears buried mines in a 4.6 m wide strip in front of the vehicle.
+* **Mine plow:** Clears buried mines in a 4.6 m wide strip in front of the vehicle. It shows its damage and takes four anti-tank mines before the fifth breaks it.
 * **Line charges:** Two rocket-launched charges. Each clears a lane 100 m long and 8 m wide and also destroys fences, walls and wire.
-* **Lane marking:** Flags with a light on both sides of the lane, every 10 to 200 m.
+* **Lane marking:** Flags with a light on both sides of the lane, every 10 to 200 m, without a limit.
+* **Tracks:** A destroyed track shows as torn until it is repaired. Four spare tracks are in the ACE cargo.
 * **Turret:** Turns 90 degrees to each side with the launchers. The commander's cupola with its .50 cal M2 turns further. Smoke launchers follow the turret.
 * **Reactive armour:** 13 groups of tiles. Each stops one shaped charge and is then gone until it is repaired.
 * **Interior:** Modelled places for both crew members, with periscopes that show the real terrain, camera pictures and live status screens.
@@ -45,13 +46,13 @@ The vehicle is also part of [kolmipilot's Combat Engineering Vehicles](https://s
 
 1. Place **M1150 ABV** in Eden or Zeus under BLUFOR, NATO, Tanks.
 2. Stop short of the minefield. As commander, use the ACE self interaction: **Prepare launcher**, **Fire line charge**, then **Detonate line charge**.
-3. As driver, choose **Raise/lower plow** and **Switch lane marking on/off**, then drive the lane.
+3. As driver or commander, choose **Raise/lower plow** and **Switch lane marking on/off**, then drive the lane.
 
 The [guide](./docs/GUIDE.md) explains every system.
 
 ## Known limits
 
-* Tested in single player and with one client on a dedicated server. Not yet tested with several players at once or with players who join a running mission.
+* Tested in single player and with one client on a dedicated server, also when it joins a running mission. Not yet tested with several players at once.
 * AI drives the vehicle but does not use the plow or the line charges.
 * At full speed the vehicle overshoots a 90 degree turn a little more than a Slammer.
 
@@ -74,7 +75,6 @@ hemtt build
 
 Everyone on a server needs the mod, and so does the server. The release contains the server key in `keys`.
 
-## Documentation
 
 * [Guide](./docs/GUIDE.md) - How to use the vehicle, settings, and notes for mission makers
 * [Changelog](./CHANGELOG.md)
@@ -87,7 +87,7 @@ See the [Contributing Setup & Guidelines](./.github/CONTRIBUTING.md).
 
 ## Credits
 
-The vehicle model is derived from ["M1150 ABV Breacher – US Army (WARNO mod)"](https://sketchfab.com/3d-models/m1150-abv-breacher-us-army-warno-mod-5e24a82f057c428882719ef7379de3e8) by [rran81](https://sketchfab.com/rran81) The wheels, tracks, M2, interior and lane flag are kolmipilot's own work.
+The vehicle model is derived from ["M1150 ABV Breacher – US Army (WARNO mod)"](https://sketchfab.com/3d-models/m1150-abv-breacher-us-army-warno-mod-5e24a82f057c428882719ef7379de3e8) by [rran81](https://sketchfab.com/rran81). The wheels, tracks, M2, interior and lane flag are kolmipilot's own work.
 
 Based on A3_Mod_Template by WOJTEK885. Includes header files from [CBA_A3](https://github.com/CBATeam/CBA_A3) and development tools derived from [ACE3](https://github.com/acemod/ACE3).
 

@@ -33,7 +33,7 @@ private _left = EGVAR(lane_marking,supply) - _dropped; // Without a limit the ro
 private _isMarking = _vehicle getVariable [QEGVAR(lane_marking,enabled), false];
 private _marking = [
     format ["%1  %2", [LLSTRING(Off), LLSTRING(On)] select _isMarking, [_dropped, _left] select _isLimited],
-    [[[COLOR_OK], [COLOR_WARN]] select _isMarking, [COLOR_BAD]] select (_isLimited && {_left <= 0})
+    [[[COLOR_OK], [COLOR_WARN]] select _isMarking, [COLOR_BAD]] select (_isLimited && _left <= 0)
 ];
 
 {

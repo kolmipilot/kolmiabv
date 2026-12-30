@@ -20,7 +20,7 @@ params ["_vehicle"];
 private _dropped = _vehicle getVariable [QGVAR(dropped), 0];
 private _isLimited = GVAR(supply) > 0;
 {
-    if (_isLimited && {_dropped >= GVAR(supply)}) exitWith {};
+    if (_isLimited && _dropped >= GVAR(supply)) exitWith {};
 
     private _position = _vehicle modelToWorld (_vehicle selectionPosition [_x, "Memory"]);
     _position set [2, 0];
@@ -43,6 +43,6 @@ private _isLimited = GVAR(supply) > 0;
 _vehicle setVariable [QGVAR(lastPosition), getPosASL _vehicle];
 _vehicle setVariable [QGVAR(dropped), _dropped, true];
 
-if (_isLimited && {_dropped >= GVAR(supply)}) then {
+if (_isLimited && _dropped >= GVAR(supply)) then {
     _vehicle setVariable [QGVAR(enabled), false, true];
 };

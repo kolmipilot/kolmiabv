@@ -202,7 +202,6 @@ Requested after the first drive. Order of work: model changes first, because one
 - [x] The damage of the plow is the hit point HitPlow instead of a counter of the script. ACE repair, setDamage 0 (Zeus) and the own repair action restore it, also on a server and for a player who joins later.
 - [x] The plow takes 4 anti-tank mines, an anti-personnel mine counts as a quarter. The tracks take no damage from a mine at the lowered blade. A broken plow can still be moved, at half speed.
 - [ ] The slider in the Zeus attributes ignores damage that is only on the plow, the tracks or the reactive armour, because the total damage is 0. Move it down first and then to 100 %.
-- [ ] After release: bring the texts about 3 detonations in SPECIFICATION.md (P6) and docs/GUIDE.md up to date.
 - [ ] Decide Q4: mines at the blade are removed and 10 % of them go off. Pushing them aside would be closer to the real plow.
 
 ### After the test of 2026-12-29
@@ -214,7 +213,7 @@ Requested after the first drive. Order of work: model changes first, because one
 - [x] The plow takes 4 anti-tank mines and breaks at the 5th, an anti-personnel mine counts as a quarter.
 - [x] The plow shows its damage: soot from 5 %, bent with missing teeth from 50 %, burnt wreck when broken. The driver and the commander get a message.
 - [x] Rough ground: three tracks of 90 m on Stratis beside the Slammer.
-- [ ] Bring P1, P6 and M3 in SPECIFICATION.md, the README and docs/GUIDE.md up to date.
+- [x] Brought P1, P6 and M3 in SPECIFICATION.md, the README and docs/GUIDE.md up to date (2026-12-30).
 - [x] Looks: handles, hinges, latches, steps, rear grille with louvres, filler caps, lifting eyes, weld seams and bolts as real geometry, round wheels with bolts, pins between the track links, textures without the dark baked patches. The small parts have their own texture set `abv_parts` and the selection `camo_parts`.
 - [x] Looks: bevelled edges on the large boxes, more detail on the plow and the turret plates (2026-12-30).
 - [x] Commander's compartment: the floor is back at the feet and no longer covers the panels. The driver's place was checked and is unchanged (2026-12-30).
