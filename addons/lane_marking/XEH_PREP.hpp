@@ -6,3 +6,4 @@ PREP(initSettings);
 PREP(pickUp);
 PREP(setEnabled);
 PREP(setSpacing);
+PREP(unfold);

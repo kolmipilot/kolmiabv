@@ -45,7 +45,7 @@ private _repair = [
     {
         params ["_target", "_player"];
         alive _target
-        && {_target getVariable [QGVAR(hits), 0] > 0}
+        && {[_target] call FUNC(getDamage) > 0}
         && {"ToolKit" in items _player}
     }
 ] call ace_interact_menu_fnc_createAction;

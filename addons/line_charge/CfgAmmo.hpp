@@ -6,6 +6,7 @@ class CfgAmmo {
         indirectHit = 0;
         indirectHitRange = 0;
         ace_rearm_caliber = 230;
+        model = "\A3\Weapons_F\Ammo\shell"; // ACE throws it out when the ammunition of a wreck burns
     };
 
     class DemoCharge_Remote_Ammo;

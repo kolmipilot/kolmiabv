@@ -1,10 +1,13 @@
 PREP(addActions);
 PREP(canToggle);
+PREP(changeDamage);
 PREP(clearMines);
+PREP(getDamage);
 PREP(initSettings);
 PREP(limitSpeed);
 PREP(releaseMines);
 PREP(removeMine);
 PREP(repair);
+PREP(reportDamage);
 PREP(setLowered);
 PREP(toggle);

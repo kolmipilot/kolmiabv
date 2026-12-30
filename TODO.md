@@ -194,6 +194,35 @@ Requested after the first drive. Order of work: model changes first, because one
 - [x] Closed the M2 all round: the back plate, the back of the receiver and the ring on the barrel jacket were missing, so one could look through the gun. The barrel fills the jacket and is dark in the holes (2026-12-28)
 - [x] Close the mine plow at the back: the long teeth had no top wall and the middle of the blade no back wall, so one could look through them. Also closed the side plates at the rear of the superstructure. Checked in both paints with the plow up, half way and down (2026-12-28).
 
+### Details and the strength of the plow (2026-12-29)
+
+- [x] Details of the model: track links that move, wheels, tow cables, shackles, spare links and wheel, front plate of the turret, tail lights, lights, masts, rubber flaps, round smoke launchers. Detail level 1 has 65,085 points, the limit is 65,535.
+- [x] The caps of the smoke launchers fly off when a salvo is fired and come back after a reload. Checked with a server and one client.
+- [x] The dispensers of the lane marking unfold in 4 s, and the first markers drop after that. Checked while driving, with the turret turned and for a player who joins later.
+- [x] The damage of the plow is the hit point HitPlow instead of a counter of the script. ACE repair, setDamage 0 (Zeus) and the own repair action restore it, also on a server and for a player who joins later.
+- [x] The plow takes 4 anti-tank mines, an anti-personnel mine counts as a quarter. The tracks take no damage from a mine at the lowered blade. A broken plow can still be moved, at half speed.
+- [ ] The slider in the Zeus attributes ignores damage that is only on the plow, the tracks or the reactive armour, because the total damage is 0. Move it down first and then to 100 %.
+- [ ] After release: bring the texts about 3 detonations in SPECIFICATION.md (P6) and docs/GUIDE.md up to date.
+- [ ] Decide Q4: mines at the blade are removed and 10 % of them go off. Pushing them aside would be closer to the real plow.
+
+### After the test of 2026-12-29
+
+- [x] No line about the mod in the game log any more, with `hemtt launch` and with a normal build. Every detail level of the unbinarized model needs a point for each bone, single points in a shadow volume count as degenerate faces, and the visual levels must not cast shadows.
+- [x] The front of the turret clears the hull and the hatch of the driver, checked at every 5 degrees with the hatch shut and open. The turret ring is a closed round body.
+- [x] The driver and the commander both move the plow, also with an AI driver or none. Checked on a server with the vehicle local to the server and to the client.
+- [x] The lane marking has no limit. The setting Marker supply is 0 by default, which means no limit. Checked with 500 markers.
+- [x] The plow takes 4 anti-tank mines and breaks at the 5th, an anti-personnel mine counts as a quarter.
+- [x] The plow shows its damage: soot from 5 %, bent with missing teeth from 50 %, burnt wreck when broken. The driver and the commander get a message.
+- [x] Rough ground: three tracks of 90 m on Stratis beside the Slammer.
+- [ ] Bring P1, P6 and M3 in SPECIFICATION.md, the README and docs/GUIDE.md up to date.
+- [x] Looks: handles, hinges, latches, steps, rear grille with louvres, filler caps, lifting eyes, weld seams and bolts as real geometry, round wheels with bolts, pins between the track links, textures without the dark baked patches. The small parts have their own texture set `abv_parts` and the selection `camo_parts`.
+- [x] Looks: bevelled edges on the large boxes, more detail on the plow and the turret plates (2026-12-30).
+- [x] Commander's compartment: the floor is back at the feet and no longer covers the panels. The driver's place was checked and is unchanged (2026-12-30).
+- [x] A destroyed track (damage 0.9 and up, where the vehicle stops moving) shows as torn, left and right on their own, and comes back only with a repair. Checked with an ACE track change, the ACE full repair and `setDamage 0`, on a server with a client joining late (2026-12-30).
+- [x] ACE cargo: four spare tracks. Placed in Eden, created by script and as a replacement on a server. All four fitted one after another (2026-12-30).
+- [ ] Try by hand: placing the vehicle and repairing it in Zeus, changing a track through the ACE menu (kolmipilot).
+- [ ] The first ABV in a mission freezes the game for about 40 s with a plain `hemtt launch`, because the model is not binarized. `hemtt launch -F -b` and the normal build take under 0.1 s.
+
 ## 10. Release
 
 - [x] Remove the template's example function from `common`.

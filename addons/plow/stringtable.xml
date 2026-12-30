@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="KOLMIABV">
     <Package name="Plow">
+        <Key ID="STR_ACE_Repair_HitPlow">
+            <English>Mine plow</English>
+            <Polish>Pług przeciwminowy</Polish>
+        </Key>
+        <Key ID="STR_KOLMIABV_Plow_Broken">
+            <English>The mine plow is destroyed. It does not clear mines until it is repaired.</English>
+            <Polish>Pług przeciwminowy zniszczony. Nie usuwa min do czasu naprawy.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIABV_Plow_Damaged">
+            <English>Mine plow damaged: %1%2</English>
+            <Polish>Pług przeciwminowy uszkodzony: %1%2</Polish>
+        </Key>
         <Key ID="STR_KOLMIABV_Plow_DetonationChance">
             <English>Detonation chance</English>
             <Polish>Szansa detonacji</Polish>
@@ -18,8 +30,8 @@
             <Polish>Liczba detonacji niszcząca pług</Polish>
         </Key>
         <Key ID="STR_KOLMIABV_Plow_MaxHits_Tooltip">
-            <English>After this many detonations on the blade the plow stops working until repaired.</English>
-            <Polish>Po tylu detonacjach na lemieszu pług przestaje działać do czasu naprawy.</Polish>
+            <English>After this many anti-tank mines have gone off on the blade, the plow does not clear mines until repaired. An anti-personnel mine counts as a quarter.</English>
+            <Polish>Po wybuchu tylu min przeciwpancernych na lemieszu pług nie usuwa min do czasu naprawy. Mina przeciwpiechotna liczy się jak ćwierć.</Polish>
         </Key>
         <Key ID="STR_KOLMIABV_Plow_MaxSpeed">
             <English>Speed limit (km/h)</English>
@@ -42,8 +54,8 @@
             <Polish>Podnieś/opuść pług</Polish>
         </Key>
         <Key ID="STR_KOLMIABV_Plow_Toggle_Tooltip">
-            <English>Raises or lowers the mine plow. Driver only.</English>
-            <Polish>Podnosi lub opuszcza pług przeciwminowy. Tylko kierowca.</Polish>
+            <English>Raises or lowers the mine plow. For the driver and the commander.</English>
+            <Polish>Podnosi lub opuszcza pług przeciwminowy. Dla kierowcy i dowódcy.</Polish>
         </Key>
     </Package>
 </Project>

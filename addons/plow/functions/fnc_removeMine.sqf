@@ -7,7 +7,7 @@
  * 0: Mine <OBJECT>
  *
  * Return Value:
- * Detonations, 0 or 1 <NUMBER>
+ * Wear of the plow, 1 for an anti-tank mine that went off <NUMBER>
  *
  * Example:
  * [_mine] call kolmiabv_plow_fnc_removeMine
@@ -18,9 +18,10 @@
 params ["_mine"];
 
 private _position = getPosATL _mine;
+private _isStrong = getNumber (configOf _mine >> "indirectHit") >= STRONG_MINE;
 deleteVehicle _mine;
 
 if (random 1 >= GVAR(detonationChance)) exitWith {0};
 
-triggerAmmo createVehicle [QGVAR(blast), _position, [], 0, "CAN_COLLIDE"];
-1
+triggerAmmo createVehicle [[QGVAR(blastSmall), QGVAR(blast)] select _isStrong, _position, [], 0, "CAN_COLLIDE"];
+[WEAK_MINE_SHARE, 1] select _isStrong

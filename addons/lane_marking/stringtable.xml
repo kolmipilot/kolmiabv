@@ -38,8 +38,8 @@
             <Polish>Zapas znaczników</Polish>
         </Key>
         <Key ID="STR_KOLMIABV_Lane_Marking_Supply_Tooltip">
-            <English>Number of markers a vehicle carries.</English>
-            <Polish>Liczba znaczników, które wiezie pojazd.</Polish>
+            <English>Number of markers a vehicle carries. 0 is no limit.</English>
+            <Polish>Liczba znaczników, które wiezie pojazd. 0 oznacza brak limitu.</Polish>
         </Key>
         <Key ID="STR_KOLMIABV_Lane_Marking_Toggle">
             <English>Switch lane marking on/off</English>

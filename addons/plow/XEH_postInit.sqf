@@ -6,7 +6,7 @@ if (isServer) then {
     [QGVAR(repaired), {
         params ["_vehicle", "_unit"];
         if (alive _vehicle && {alive _unit} && {_unit distance _vehicle < 15}) then {
-            _vehicle setVariable [QGVAR(hits), 0, true];
+            [QGVAR(changeDamage), [_vehicle, -1], _vehicle] call CBA_fnc_targetEvent;
         };
     }] call CBA_fnc_addEventHandler;
 };
@@ -20,6 +20,7 @@ if (isServer) then {
 }] call CBA_fnc_addEventHandler;
 
 // Raised where the vehicle is local
+[QGVAR(changeDamage), LINKFUNC(changeDamage)] call CBA_fnc_addEventHandler;
 [QGVAR(limitSpeed), LINKFUNC(limitSpeed)] call CBA_fnc_addEventHandler;
 
 // A new driver on another machine takes over the vehicle and has to limit its speed too
@@ -31,6 +32,16 @@ if (isServer) then {
 }] call CBA_fnc_addClassEventHandler;
 
 if (hasInterface) then {
+    [QGVAR(damaged), {
+        params ["_damage"];
+        private _text = if (_damage >= BROKEN_DAMAGE) then {
+            LLSTRING(Broken)
+        } else {
+            format [LLSTRING(Damaged), round (_damage * 100), "%"]
+        };
+        [_text] call CBA_fnc_notify;
+    }] call CBA_fnc_addEventHandler;
+
     ["Tank", "init", {
         params ["_vehicle"];
         [_vehicle] call FUNC(addActions);

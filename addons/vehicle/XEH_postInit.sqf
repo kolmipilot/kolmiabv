@@ -21,10 +21,17 @@ if (hasInterface) then {
     private _points = getArray (configOf _vehicle >> QGVAR(smokeDirection));
     if (_points isEqualTo []) exitWith {};
     (_points apply {_vehicle modelToWorldWorld (_vehicle selectionPosition [_x, "Memory"])}) params ["_from", "_to"];
-    [QGVAR(fireSmoke), [_vehicle, _from getDir _to]] call CBA_fnc_globalEvent;
+    // Rounds left after this one tell which tubes have fired. After the last round they are 0, or already those of the next magazine
+    private _salvos = count getArray (configOf _vehicle >> QGVAR(smokeCaps));
+    private _salvo = (2 * _salvos - 1 - (weaponState [_vehicle, [0], _weapon] select 4)) mod _salvos;
+    [QGVAR(fireSmoke), [_vehicle, _from getDir _to, _salvo]] call CBA_fnc_globalEvent;
 }] call CBA_fnc_addClassEventHandler;
 
 [QGVAR(fireSmoke), LINKFUNC(fireSmoke)] call CBA_fnc_addEventHandler;
+
+if (hasInterface) then {
+    [QGVAR(fireSmoke), LINKFUNC(ejectSmokeCaps)] call CBA_fnc_addEventHandler;
+};
 
 // The turret can go to another machine while tubes are empty
 {

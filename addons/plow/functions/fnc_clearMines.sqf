@@ -20,9 +20,8 @@
 
 params ["_vehicle", "_held"];
 
-private _hits = _vehicle getVariable [QGVAR(hits), 0];
 private _config = configOf _vehicle;
-if (_vehicle animationSourcePhase getText (_config >> QGVAR(animation)) > PLOW_LOWERED + 0.05 || _hits >= GVAR(maxHits)) exitWith {
+if (_vehicle animationSourcePhase getText (_config >> QGVAR(animation)) > PLOW_LOWERED + 0.05 || {[_vehicle] call FUNC(getDamage) >= BROKEN_DAMAGE}) exitWith {
     [_held] call FUNC(releaseMines);
     []
 };
@@ -38,27 +37,26 @@ private _mines = [_center, _halfWidth, (HOLD_DISTANCE + _reach) / 2, _dir] call 
 [_held - _mines] call FUNC(releaseMines);
 _held = _held arrayIntersect _mines;
 
-private _oldHits = _hits;
+private _wear = 0; // In anti-tank mines
 private _triggered = (_vehicle getVariable [QGVAR(triggered), []]) select {!isNull _x};
 {
     // The blast that replaces a mine is a mine itself until it goes off. Do not count it again
-    if (typeOf _x isEqualTo QGVAR(blast)) then {continue};
+    if (typeOf _x in [QGVAR(blast), QGVAR(blastSmall)]) then {continue};
 
     private _ahead = (getPosWorld _x vectorDiff AGLToASL _blade) vectorDotProduct [sin _dir, cos _dir, 0];
 
     // Placed charges and IEDs always go off, buried mines only sometimes
     if ((typeOf _x) isKindOf ["PipeBombBase", configFile >> "CfgAmmo"]) then {
-        // It can take a moment until a charge on another machine is gone. Count it once
+        // It can take a moment until a charge on another machine is gone. Its own blast damages the plow
         if (_isMoving && _ahead < _reach && {!(_x in _triggered)}) then {
             _triggered pushBack _x;
             [QGVAR(detonate), _x] call CBA_fnc_globalEvent;
-            _hits = _hits + 1;
         };
         continue
     };
 
     if (_isMoving && _ahead < BLADE_DISTANCE) then {
-        _hits = _hits + ([_x] call FUNC(removeMine));
+        _wear = _wear + ([_x] call FUNC(removeMine));
         continue
     };
     if !(_x in _held) then {
@@ -69,9 +67,9 @@ private _triggered = (_vehicle getVariable [QGVAR(triggered), []]) select {!isNu
 
 _vehicle setVariable [QGVAR(triggered), _triggered];
 
-if (_hits isNotEqualTo _oldHits) then {
-    TRACE_2("plow hit",_vehicle,_hits);
-    _vehicle setVariable [QGVAR(hits), _hits, true];
+if (_wear > 0) then {
+    TRACE_2("plow hit",_vehicle,_wear);
+    [QGVAR(changeDamage), [_vehicle, _wear / GVAR(maxHits)], _vehicle] call CBA_fnc_targetEvent;
 };
 
 _held select {!isNull _x}

@@ -39,11 +39,13 @@ class CfgVehicles {
         vehicleClass = "Armored";
         editorSubcategory = "EdSubcat_Tanks";
         model = QPATHTOF(data\kolmiabv_abv.p3d);
+        ace_repair_spareTracks = 4;
+        ace_cargo_space = 10; // The usual 4 of a tank and room for three more tracks of size 2
         editorPreview = QPATHTOF(data\preview_abv.jpg);
         // Screens, drawn from RscScreens.hpp
         hiddenSelections[] = {
             "screen_dash", "screen_status",
-            "camo_hull_1", "camo_hull_2", "camo_hull_3", "camo_hull_4", "camo_super_1", "camo_super_2", "camo_super_3", "camo_super_4", "camo_gear"
+            "camo_hull_1", "camo_hull_2", "camo_hull_3", "camo_hull_4", "camo_super_1", "camo_super_2", "camo_super_3", "camo_super_4", "camo_gear", "camo_parts"
         };
         hiddenSelectionsTextures[] = {
             "#(rgb,1024,1024,1)ui('kolmiabv_vehicle_driverScreen','kolmiabv_vehicle_driverScreen','ca')",
@@ -52,7 +54,7 @@ class CfgVehicles {
             QPATHTOF(data\abv_hull_3_co.paa), QPATHTOF(data\abv_hull_4_co.paa),
             QPATHTOF(data\abv_super_1_co.paa), QPATHTOF(data\abv_super_2_co.paa),
             QPATHTOF(data\abv_super_3_co.paa), QPATHTOF(data\abv_super_4_co.paa),
-            QPATHTOF(data\abv_gear_co.paa)
+            QPATHTOF(data\abv_gear_co.paa), QPATHTOF(data\abv_parts_co.paa)
         };
         class TextureSources {
             class Woodland {
@@ -65,7 +67,7 @@ class CfgVehicles {
                     QPATHTOF(data\abv_hull_3_co.paa), QPATHTOF(data\abv_hull_4_co.paa),
                     QPATHTOF(data\abv_super_1_co.paa), QPATHTOF(data\abv_super_2_co.paa),
                     QPATHTOF(data\abv_super_3_co.paa), QPATHTOF(data\abv_super_4_co.paa),
-                    QPATHTOF(data\abv_gear_co.paa)
+                    QPATHTOF(data\abv_gear_co.paa), QPATHTOF(data\abv_parts_co.paa)
                 };
                 materials[] = {
                     "", "", // The screens keep theirs
@@ -73,7 +75,7 @@ class CfgVehicles {
                     QPATHTOF(data\abv_hull_3.rvmat), QPATHTOF(data\abv_hull_4.rvmat),
                     QPATHTOF(data\abv_super_1.rvmat), QPATHTOF(data\abv_super_2.rvmat),
                     QPATHTOF(data\abv_super_3.rvmat), QPATHTOF(data\abv_super_4.rvmat),
-                    QPATHTOF(data\abv_gear.rvmat)
+                    QPATHTOF(data\abv_gear.rvmat), QPATHTOF(data\abv_parts.rvmat)
                 };
                 factions[] = {};
             };
@@ -86,7 +88,7 @@ class CfgVehicles {
                     QPATHTOF(data\abv_hull_3_sand_co.paa), QPATHTOF(data\abv_hull_4_sand_co.paa),
                     QPATHTOF(data\abv_super_1_sand_co.paa), QPATHTOF(data\abv_super_2_sand_co.paa),
                     QPATHTOF(data\abv_super_3_sand_co.paa), QPATHTOF(data\abv_super_4_sand_co.paa),
-                    QPATHTOF(data\abv_gear_sand_co.paa)
+                    QPATHTOF(data\abv_gear_sand_co.paa), QPATHTOF(data\abv_parts_sand_co.paa)
                 };
                 materials[] = {
                     "", "", // The screens keep theirs
@@ -94,7 +96,7 @@ class CfgVehicles {
                     QPATHTOF(data\abv_hull_3_sand.rvmat), QPATHTOF(data\abv_hull_4_sand.rvmat),
                     QPATHTOF(data\abv_super_1_sand.rvmat), QPATHTOF(data\abv_super_2_sand.rvmat),
                     QPATHTOF(data\abv_super_3_sand.rvmat), QPATHTOF(data\abv_super_4_sand.rvmat),
-                    QPATHTOF(data\abv_gear_sand.rvmat)
+                    QPATHTOF(data\abv_gear_sand.rvmat), QPATHTOF(data\abv_parts_sand.rvmat)
                 };
             };
         };
@@ -148,6 +150,8 @@ class CfgVehicles {
             "HitERA_side_l_1", "HitERA_side_l_2", "HitERA_side_r_1",
             "HitERA_side_r_2"
         };
+
+        ace_vehicle_damage_hitpointAlias[] = {{"wheel", {"HitPlow"}}}; // Damage adds up as on a wheel, and nothing else of the vehicle breaks with it
 
         // Driving
         simulation = "tankX";
@@ -449,6 +453,17 @@ class CfgVehicles {
                 explosionShielding = 1.4;
                 minimalHit = 0.08;
             };
+            // The plow. Mines at the lowered blade wear it down through the plow addon, everything else through the game.
+            // It is not part of the structure, so a broken plow does not destroy the vehicle
+            class HitPlow {
+                name = "hit_plow";
+                visual = "-";
+                armor = 1.5;
+                radius = 0.4;
+                passThrough = 0;
+                explosionShielding = 0.3;
+                minimalHit = 0.14;
+            };
             // Reactive armour in groups of three or four tiles. Each is a body of its own in the Fire Geometry LOD.
             // A shot goes through it and loses speed depending on the warhead, see CfgArmorSimulations. The names have to
             // start with HitERA, or ACE offers to repair every group by itself
@@ -608,15 +623,58 @@ class CfgVehicles {
             };
         };
 
+        // Lights. The lenses glow through these selections of the model
+        selectionBackLights = "zadni svetlo";
+        selectionBrakeLights = "brzdove svetlo";
+        class Reflectors {
+            class Left {
+                color[] = {1900, 1800, 1700};
+                ambient[] = {5, 5, 5};
+                position = "light_l";
+                direction = "light_l_dir";
+                hitpoint = "light_l";
+                selection = "light_l";
+                size = 1;
+                innerAngle = 90;
+                outerAngle = 165;
+                coneFadeCoef = 10;
+                intensity = 1;
+                useFlare = 1;
+                dayLight = 0;
+                flareSize = 1;
+                class Attenuation {
+                    start = 1;
+                    constant = 0;
+                    linear = 0;
+                    quadratic = 0.25;
+                    hardLimitStart = 60;
+                    hardLimitEnd = 90;
+                };
+            };
+            class Right: Left {
+                position = "light_r";
+                direction = "light_r_dir";
+                hitpoint = "light_r";
+                selection = "light_r";
+            };
+        };
+        aggregateReflectors[] = {{"Left", "Right"}};
+
         // Smoke grenade dischargers on the turret. The game would launch the grenades to the front of the hull, so it gets
         // none here and fnc_fireSmoke launches them with the values of the class smokeSource above
         smokeLauncherGrenadeCount = 0;
         GVAR(smokeSource) = QGVAR(smokeSource);
         GVAR(smokeDirection)[] = {"launcher_l", "launcher_l_dir"}; // Memory points on the turret, from the back to the front
         GVAR(smokeCaps)[] = {"smoke_salvo_1", "smoke_salvo_2"}; // Animation sources in the order of the salvos: 1 hides the caps
+        GVAR(smokeTubes)[] = { // Tubes of each salvo. The memory points <name>_a and <name>_b are the mouth and a point in front of it
+            {"smoke_tube_l1", "smoke_tube_l3", "smoke_tube_l5", "smoke_tube_l7", "smoke_tube_r1", "smoke_tube_r3", "smoke_tube_r5", "smoke_tube_r7"},
+            {"smoke_tube_l2", "smoke_tube_l4", "smoke_tube_l6", "smoke_tube_l8", "smoke_tube_r2", "smoke_tube_r4", "smoke_tube_r6", "smoke_tube_r8"}
+        };
+        GVAR(smokeCapModel) = QPATHTOF(data\abv_smoke_cap.p3d); // Flies away when a tube fires
 
         // Mine plow, read by the plow addon
         EGVAR(plow,animation) = "plow_raise";
+        EGVAR(plow,hitPoint) = "HitPlow"; // Its damage is the condition of the plow
         EGVAR(plow,point) = "plow_blade"; // Memory point on the ground under the blade
         EGVAR(plow,size)[] = {2.3, 3.5}; // Half width of the plow and reach of the blade from the point, metres
 
@@ -628,6 +686,7 @@ class CfgVehicles {
 
         // Lane markers, read by the lane_marking addon. Memory points where the markers land
         EGVAR(lane_marking,points)[] = {"marker_l", "marker_r"};
+        EGVAR(lane_marking,animation) = "lane_marking"; // Animation source of the dispensers: 1 is unfolded
 
         class AnimationSources {
             class plow_raise {
@@ -649,6 +708,11 @@ class CfgVehicles {
             class launcher_r_fired: launcher_l_fired {};
             class smoke_salvo_1: launcher_l_fired {};
             class smoke_salvo_2: launcher_l_fired {};
+            class lane_marking {
+                source = "user";
+                animPeriod = 4;
+                initPhase = 0;
+            };
             // 1 holds the turret at the front and leaves the whole turn to the cupola, see data\model.cfg
             class turret_lock {
                 source = "user";
@@ -660,6 +724,19 @@ class CfgVehicles {
                 source = "user";
                 animPeriod = 2;
                 initPhase = 0.5;
+            };
+            class HitLTrack_src { // Takes a destroyed track off its wheels in data\model.cfg
+                source = "Hit";
+                hitpoint = "HitLTrack";
+                raw = 1;
+            };
+            class HitRTrack_src: HitLTrack_src {
+                hitpoint = "HitRTrack";
+            };
+            class HitPlow_src { // Hides and shows the conditions of the plow in data\model.cfg
+                source = "Hit";
+                hitpoint = "HitPlow";
+                raw = 1;
             };
             ERA_SOURCE(front_1);
             ERA_SOURCE(front_2);
@@ -688,7 +765,7 @@ class CfgVehicles {
             QPATHTOF(data\abv_hull_3_sand_co.paa), QPATHTOF(data\abv_hull_4_sand_co.paa),
             QPATHTOF(data\abv_super_1_sand_co.paa), QPATHTOF(data\abv_super_2_sand_co.paa),
             QPATHTOF(data\abv_super_3_sand_co.paa), QPATHTOF(data\abv_super_4_sand_co.paa),
-            QPATHTOF(data\abv_gear_sand_co.paa)
+            QPATHTOF(data\abv_gear_sand_co.paa), QPATHTOF(data\abv_parts_sand_co.paa)
         };
         hiddenSelectionsMaterials[] = {
             "", "", // The screens keep theirs. The sand paint has darker materials, or it glares in the sun
@@ -696,7 +773,7 @@ class CfgVehicles {
             QPATHTOF(data\abv_hull_3_sand.rvmat), QPATHTOF(data\abv_hull_4_sand.rvmat),
             QPATHTOF(data\abv_super_1_sand.rvmat), QPATHTOF(data\abv_super_2_sand.rvmat),
             QPATHTOF(data\abv_super_3_sand.rvmat), QPATHTOF(data\abv_super_4_sand.rvmat),
-            QPATHTOF(data\abv_gear_sand.rvmat)
+            QPATHTOF(data\abv_gear_sand.rvmat), QPATHTOF(data\abv_parts_sand.rvmat)
         };
         textureList[] = {"Sand", 1};
     };

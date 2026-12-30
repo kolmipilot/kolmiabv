@@ -23,5 +23,6 @@ alive _vehicle
 && {_unit in [driver _vehicle, _vehicle turretUnit [0]]}
 && {
     _vehicle getVariable [QGVAR(enabled), false]
+    || {GVAR(supply) <= 0} // No limit
     || {(_vehicle getVariable [QGVAR(dropped), 0]) < GVAR(supply)}
 }

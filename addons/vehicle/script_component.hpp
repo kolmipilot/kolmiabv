@@ -53,6 +53,9 @@
 
 #define SCREEN_INTERVAL 0.2 // Seconds between two updates of the screens
 #define CAPS_INTERVAL 2 // Seconds between two looks at the smoke launchers while tubes are empty
+#define CAPS_DISTANCE 300 // Metres from the camera within which the caps of the smoke launchers are seen flying
+#define CAPS_LIFETIME 8 // Seconds until the caps on the ground disappear
+#define CAP_RADIUS 0.032 // Metres
 #define HATCH_TIMEOUT 3 // Seconds to wait for the driver to get out of or into the hatch
 #define CUPOLA_TURN 85 // Degrees the cupola with the M2 can turn each way before the barrel meets the superstructure
 

@@ -1,4 +1,6 @@
+PREP(ejectSmokeCaps);
 PREP(fireSmoke);
+PREP(moveSmokeCaps);
 PREP(startScreens);
 PREP(updateBreachRows);
 PREP(updateCommanderScreen);

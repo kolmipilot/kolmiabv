@@ -1,7 +1,8 @@
 #include "..\script_component.hpp"
 /*
  * Author: kolmipilot
- * Switches the lane marking of a vehicle on or off. Runs on the server.
+ * Switches the lane marking of a vehicle on or off. Runs on the server. If the vehicle has dispensers they unfold first,
+ * and the first markers drop when they are out.
  *
  * Arguments:
  * 0: Vehicle <OBJECT>
@@ -24,7 +25,9 @@ if (!([_vehicle, _unit] call FUNC(canToggle)) || {(_vehicle getVariable [QGVAR(e
 _vehicle setVariable [QGVAR(enabled), _enable, true];
 if (!_enable) exitWith {};
 
-[_vehicle] call FUNC(dropMarkers);
+// The next check drops the first markers once the dispensers are out
+_vehicle setVariable [QGVAR(lastPosition), nil];
+[_vehicle, true] call FUNC(unfold);
 
 // The handler removes itself. Do not start a second one if the marking is switched quickly
 if (_vehicle getVariable [QGVAR(isRunning), false]) exitWith {};
@@ -36,6 +39,7 @@ _vehicle setVariable [QGVAR(isRunning), true];
     if (!alive _vehicle || {!(_vehicle getVariable [QGVAR(enabled), false])}) exitWith {
         [_handle] call CBA_fnc_removePerFrameHandler;
         _vehicle setVariable [QGVAR(isRunning), false];
+        [_vehicle, false] call FUNC(unfold);
     };
 
     [_vehicle] call FUNC(checkDistance);
