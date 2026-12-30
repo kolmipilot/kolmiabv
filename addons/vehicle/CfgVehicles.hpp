@@ -153,10 +153,11 @@ class CfgVehicles {
             "HitERA_side_r_2"
         };
 
-        // Damage to the plow adds up as on a wheel, and nothing else of the vehicle breaks with it. Damage to the hull adds up as
-        // on a track, by a tenth for each minimalHit. As a hull, ACE would mostly ignore an RPG-7 and now and then break the engine
-        // and both tracks at once
-        ace_vehicle_damage_hitpointAlias[] = {{"wheel", {"HitPlow"}}, {"track", {"HitHull"}}};
+        // Damage to the plow and the engine adds up as on a wheel, and nothing else of the vehicle breaks with it. Damage to the
+        // hull adds up as on a track, by a tenth for each minimalHit. As a hull, ACE would mostly ignore an RPG-7 and now and then
+        // break the engine and both tracks at once
+        ace_vehicle_damage_hitpointAlias[] = {{"wheel", {"HitPlow", "HitEngine"}}, {"track", {"HitHull"}}};
+        GVAR(gradualHitpoints)[] = {"HitTurret", "HitGun"}; // Added up in the same way. ACE takes no alias for these two
         ace_vehicle_damage_turretDetonationProb = 0; // There are no shells in the turret. ACE has the same for the CRV-6e
         ace_vehicle_damage_turretFireProb = 0;
 
@@ -432,7 +433,7 @@ class CfgVehicles {
             class HitEngine: HitEngine {
                 name = "hit_engine";
                 visual = "-";
-                armor = 1.5;
+                armor = 1.15;
                 radius = 0.35;
                 passThrough = 0.2;
                 explosionShielding = 0.2;
@@ -559,9 +560,9 @@ class CfgVehicles {
                         name = "hit_turret";
                         material = -1;
                         visual = "-";
-                        armor = 2.4;
+                        armor = 1.7;
                         radius = 0.4;
-                        passThrough = 0;
+                        passThrough = 1;
                         explosionShielding = 0.2;
                         minimalHit = 0.14;
                         isTurret = 1;
@@ -573,7 +574,7 @@ class CfgVehicles {
                         armor = 0.2;
                         radius = 0.2;
                         passThrough = 0;
-                        explosionShielding = 1;
+                        explosionShielding = 0.4;
                         minimalHit = 0.1;
                         isGun = 1;
                     };

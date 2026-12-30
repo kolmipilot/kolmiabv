@@ -58,6 +58,7 @@
 #define CAPS_LIFETIME 8 // Seconds until the caps on the ground disappear
 #define CAP_RADIUS 0.032 // Metres
 #define HATCH_TIMEOUT 3 // Seconds to wait for the driver to get out of or into the hatch
+#define TURRET_LOSS 0.8 // Damage to the whole vehicle from hits in the turret: about ten RPG-7 with ACE vehicle damage
 #define CUPOLA_TURN 85 // Degrees the cupola with the M2 can turn each way before the barrel meets the superstructure
 
 #define IDC_SPEED 101

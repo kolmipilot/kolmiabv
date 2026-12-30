@@ -1,6 +1,8 @@
 PREP(ejectSmokeCaps);
 PREP(fireSmoke);
 PREP(moveSmokeCaps);
+PREP(keepTurretDamage);
+PREP(setGradualHitpoints);
 PREP(startScreens);
 PREP(updateBreachRows);
 PREP(updateCommanderScreen);

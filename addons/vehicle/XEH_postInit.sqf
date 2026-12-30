@@ -83,3 +83,22 @@ if (hasInterface) then {
         isTurnedOut _unit isEqualTo _isTurningOut
     }, _finish, _this, HATCH_TIMEOUT, _finish] call CBA_fnc_waitUntilAndExecute;
 }] call CBA_fnc_addEventHandler;
+
+// ACE vehicle damage breaks a turret or a gun at once or not at all. Its list of parts is the only place to change that. ACE
+// fills it when the first vehicle of a type appears, also after this event
+["CBA_settingsInitialized", {
+    if !(missionNamespace getVariable ["ace_vehicle_damage_enabled", false]) exitWith {};
+    ["Tank", "init", {
+        params ["_vehicle"];
+        if (getArray (configOf _vehicle >> QGVAR(gradualHitpoints)) isEqualTo []) exitWith {};
+        [LINKFUNC(setGradualHitpoints), [_vehicle]] call CBA_fnc_execNextFrame;
+        // ACE adds its own event one frame later, so this one comes first
+        _vehicle addEventHandler ["HandleDamage", {
+            params ["_vehicle", "_selection"];
+            if (_selection isEqualTo "" && {local _vehicle}) then {
+                [LINKFUNC(keepTurretDamage), [_vehicle, diag_frameNo]] call CBA_fnc_execNextFrame;
+            };
+            nil
+        }];
+    }, true, [], true] call CBA_fnc_addClassEventHandler;
+}] call CBA_fnc_addEventHandler;
