@@ -676,7 +676,7 @@ class CfgVehicles {
         EGVAR(plow,animation) = "plow_raise";
         EGVAR(plow,hitPoint) = "HitPlow"; // Its damage is the condition of the plow
         EGVAR(plow,point) = "plow_blade"; // Memory point on the ground under the blade
-        EGVAR(plow,size)[] = {2.3, 3.5}; // Half width of the plow and reach of the blade from the point, metres
+        EGVAR(plow,size)[] = {2.3, 3.5, 10.5}; // Half width of the plow, reach of the blade from the point and distance from the point to just behind the vehicle, metres
 
         // Line charges, read by the line_charge addon. Memory points, fired in this order
         EGVAR(line_charge,launchers)[] = {"launcher_l", "launcher_r"};

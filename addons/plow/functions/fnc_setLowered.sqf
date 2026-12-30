@@ -39,7 +39,7 @@ if (_lower && {!(_vehicle getVariable [QGVAR(isClearing), false])}) then {
         if (!alive _vehicle || {!(_vehicle getVariable [QGVAR(lowered), false])}) exitWith {
             [_handle] call CBA_fnc_removePerFrameHandler;
             _vehicle setVariable [QGVAR(isClearing), false];
-            [_held] call FUNC(releaseMines);
+            [_vehicle, _held] call FUNC(dropMines);
         };
 
         [_vehicle] call FUNC(reportDamage);

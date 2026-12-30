@@ -2,6 +2,7 @@ PREP(addActions);
 PREP(canToggle);
 PREP(changeDamage);
 PREP(clearMines);
+PREP(dropMines);
 PREP(getDamage);
 PREP(initSettings);
 PREP(limitSpeed);
