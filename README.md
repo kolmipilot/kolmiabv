@@ -7,7 +7,7 @@
 <h1 align="center">kolmipilot's Assault Breacher Vehicle</h1>
 <p align="center">
     <a href="https://github.com/kolmipilot/kolmiabv/releases/latest">
-        <img src="https://img.shields.io/badge/Version-1.2.0-blue?style=flat-square" alt="kolmipilot's Assault Breacher Vehicle Version">
+        <img src="https://img.shields.io/badge/Version-1.3.0-blue?style=flat-square" alt="kolmipilot's Assault Breacher Vehicle Version">
     </a>
     <a href="https://github.com/kolmipilot/kolmiabv/issues">
         <img src="https://img.shields.io/github/issues-raw/kolmipilot/kolmiabv.svg?style=flat-square&label=Issues" alt="kolmipilot's Assault Breacher Vehicle Issues">

@@ -2,6 +2,25 @@
 
 Versions follow `major.minor.patch`.
 
+## 1.3.0 - 2026-12-30
+
+New
+
+- Engine deck behind the turret, with louvred grilles, access plates, hinges, handles and filler caps, in both paints
+
+Changed
+
+- Rockets damage the part they hit, step by step: the turret, the hull, the engine, a track or the plow. With ACE vehicle damage the turret and the gun no longer break by chance
+- An anti-tank mine without a lowered plow breaks the track on its side and no longer knocks out the crew
+
+Fixed
+
+- Each mine at the plow counts once. One mine could go off several times and break the whole plow, most often with a detonation chance of 100 %
+- Mines no longer go off with their full force while the plow moves down or beside the hull in a turn
+- Mines close to the plow no longer go off with their full force when it is raised or breaks
+- One mine at the front no longer breaks the engine and both tracks with ACE vehicle damage
+- One RPG-7 on whole reactive armour no longer destroys the vehicle with ACE vehicle damage
+
 ## 1.2.0 - 2026-12-30
 
 New
