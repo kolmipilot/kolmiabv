@@ -69,7 +69,7 @@ Written with the draft's answers: ACE3 is required (Q3) and cleared mines are re
 - [x] CBA settings: speed limit, detonation chance, detonations to break the plow (A6).
 - [x] Test in game: mines in and beside the lane, blade detonations, repair.
 - [x] Protect the vehicle while the plow moves down and in turns (P4, P8). Mines went off with their full force there in 1.2.0.
-- [x] Driving test for every release: `hemtt launch plow_test`. All 13 cases have to pass.
+- [x] Driving test for every release: `hemtt launch plow_test`. All 16 cases have to pass.
 - [x] Damage test for every release: `hemtt launch damage_test`. Soldiers fire real launchers, one rocket after another into one place. All 19 cases have to pass, with ACE vehicle damage on and off.
 - [ ] Test on a dedicated server: driver change, driver disconnect and late join (A3, A4).
 

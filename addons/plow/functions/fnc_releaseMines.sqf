@@ -18,7 +18,7 @@
 params ["_mines"];
 
 {
-    if (!isNull _x) then {
+    if (!isNull _x && {!(_x in GVAR(taken))}) then {
         _x enableSimulationGlobal true;
     };
 } forEach _mines;

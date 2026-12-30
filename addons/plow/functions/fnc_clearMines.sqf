@@ -24,6 +24,8 @@
 
 params ["_vehicle", "_held"];
 
+GVAR(taken) = GVAR(taken) select {!isNull _x};
+
 private _config = configOf _vehicle;
 if ([_vehicle] call FUNC(getDamage) >= BROKEN_DAMAGE) exitWith {
     [_vehicle, _held] call FUNC(dropMines);
@@ -49,7 +51,6 @@ private _mines = [_center, _halfWidth + RELEASE_DISTANCE, (_front + _behind) / 2
 _held = _held arrayIntersect _mines;
 
 private _wear = 0; // In anti-tank mines
-private _triggered = (_vehicle getVariable [QGVAR(triggered), []]) select {!isNull _x};
 {
     // The blast that replaces a mine is a mine itself until it goes off. Do not count it again
     if (typeOf _x in [QGVAR(blast), QGVAR(blastSmall)]) then {continue};
@@ -62,10 +63,16 @@ private _triggered = (_vehicle getVariable [QGVAR(triggered), []]) select {!isNu
     // Placed charges and IEDs always go off, buried mines only sometimes
     if ((typeOf _x) isKindOf ["PipeBombBase", configFile >> "CfgAmmo"]) then {
         // It can take a moment until a charge on another machine is gone. Its own blast damages the plow
-        if (_isMoving && _isInLane && _ahead < _reach && {!(_x in _triggered)}) then {
-            _triggered pushBack _x;
+        if (_isMoving && _isInLane && _ahead < _reach && {!(_x in GVAR(taken))}) then {
+            GVAR(taken) pushBack _x;
             [QGVAR(detonate), _x] call CBA_fnc_globalEvent;
         };
+        continue
+    };
+
+    // Still there after it was removed. Never let it work again
+    if (_x in GVAR(taken)) then {
+        deleteVehicle _x;
         continue
     };
 
@@ -81,11 +88,9 @@ private _triggered = (_vehicle getVariable [QGVAR(triggered), []]) select {!isNu
     };
 } forEach _mines;
 
-_vehicle setVariable [QGVAR(triggered), _triggered];
-
 if (_wear > 0) then {
     TRACE_2("plow hit",_vehicle,_wear);
     [QGVAR(changeDamage), [_vehicle, _wear / GVAR(maxHits)], _vehicle] call CBA_fnc_targetEvent;
 };
 
-_held select {!isNull _x}
+(_held - GVAR(taken)) select {!isNull _x}

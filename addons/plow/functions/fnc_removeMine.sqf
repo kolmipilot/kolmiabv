@@ -2,6 +2,7 @@
 /*
  * Author: kolmipilot
  * Removes a mine at the blade. Some go off instead. Runs on the server.
+ * The game sometimes leaves a deleted mine in place. Each mine is therefore remembered and only counts once.
  *
  * Arguments:
  * 0: Mine <OBJECT>
@@ -16,6 +17,12 @@
  */
 
 params ["_mine"];
+
+if (_mine in GVAR(taken)) exitWith {
+    deleteVehicle _mine;
+    0
+};
+GVAR(taken) pushBack _mine;
 
 private _position = getPosATL _mine;
 private _isStrong = getNumber (configOf _mine >> "indirectHit") >= STRONG_MINE;

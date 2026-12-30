@@ -140,7 +140,7 @@ Checked in game on 2026-12-26. Open faults are in [[TODO]].
 - **P2.** Moving the plow takes 4 seconds. [Guess]
 - **P3.** With the plow down, speed is limited to 12 km/h. [Guess] The method of limiting a player-driven tank must be verified.
 - **P4.** The plow clears mines in a strip 4.6 m wide, just ahead of the blade. It works from the moment it starts to move down, while it is undamaged and the vehicle moves forward. In a turn it also clears 1.2 m on each side, because the hull sweeps over more ground than the blade. It does not protect the rear of a vehicle that reverses.
-- **P5.** A cleared mine is removed. By default there is a 10 % chance that it detonates on the blade instead. [Guess]
+- **P5.** A cleared mine is removed. By default there is a 10 % chance that it detonates on the blade instead. [Guess] Each mine has one chance and counts once, even when the game leaves it in place after it was removed.
 - **P6.** A detonation on the blade damages the plow, and barely the hull. The plow takes 4 anti-tank mines and stops clearing at the 5th until repaired. An anti-personnel mine counts as a quarter. The plow shows its damage.
 - **P7.** The plow handles anti-tank and anti-personnel mines that sit in the ground. Placed charges and IEDs are not reliably cleared and may detonate. [Guess]
 

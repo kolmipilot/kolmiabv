@@ -1,9 +1,47 @@
 // Driving test of the mine plow. Run it before every release: hemtt launch plow_test, then Play. It takes about 3 minutes
 // Real mines, a crew that can be hurt, and a mine that always goes off. Every line of the result has to say PASS
-// A case fails if a mine goes off with its full force within 9 m, or the crew or a track is damaged
+// A case fails if a mine goes off with its full force within 9 m, the crew or a track is damaged, or the wear of the
+// plow is not that of one hit for each mine
 
 T_results = [];
 T_events = [];
+
+// Hits that a mine counts for
+T_weight = {
+    params ["_mine"];
+    [0.25, 1] select (getNumber (configOf _mine >> "indirectHit") >= 500)
+};
+
+T_report = {
+    params ["_passed", "_text"];
+    _text = (["FAIL ", "PASS "] select _passed) + _text;
+    T_results pushBack _text;
+    diag_log text ("PLOWTEST " + _text);
+    systemChat _text;
+};
+
+// The game sometimes leaves a deleted mine in place, and then the plow meets it again. Here it does so for certain,
+// because an object only disappears in the next frame. Each mine may only count and go off once, and has one chance
+T_once = {
+    params ["_name", "_mine", "_count", "_chance", "_lowest", "_highest"];
+    kolmiabv_plow_detonationChance = _chance;
+    private _hits = 0;
+    private _blasts = 0;
+    for "_i" from 0 to _count - 1 do {
+        isNil {
+            private _place = T_start getPos [15 + 4 * (_i mod 10), 36 * floor (_i / 10)];
+            private _object = createMine [_mine, [_place # 0, _place # 1, 0], [], 0];
+            private _weight = [_object] call T_weight;
+            for "_pass" from 1 to 6 do {_hits = _hits + ([_object] call kolmiabv_plow_fnc_removeMine) / _weight};
+            private _new = nearestMines [_place, ["kolmiabv_plow_blast", "kolmiabv_plow_blastSmall"], 1];
+            _blasts = _blasts + count _new;
+            {deleteVehicle _x} forEach _new;
+        };
+        sleep 0.02;
+    };
+    private _passed = _hits == _blasts && {_hits >= _lowest} && {_hits <= _highest};
+    [_passed, format ["%1: %2 mines, 6 passes each, %3 hits, %4 blasts", _name, _count, _hits, _blasts]] call T_report;
+};
 
 // The drives steer along a path that is worked out beforehand, with a constant speed
 T_drive = {
@@ -39,6 +77,7 @@ T_drive = {
     private _position = getPosATL _vehicle;
     private _dir = getDir _vehicle;
     private _mines = [];
+    private _weights = [];
     T_path = [];
     private _length = 22 + _count * _spacing + 16;
     for "_i" from 1 to _length do {
@@ -53,6 +92,7 @@ T_drive = {
                 T_events pushBack ["blast", typeOf _projectile, T_vehicle distance ASLToAGL _place];
             }];
             _mines pushBack _object;
+            _weights pushBack ([_object] call T_weight);
         };
         if (_radius != 0 && _i > 8) then {
             private _turn = [1, -1] select ("S" in _name && {floor ((_i - 8) / 15) mod 2 == 1});
@@ -98,13 +138,16 @@ T_drive = {
     private _hurt = {_x # 0 == "crew"} count T_events;
     private _tracks = (_vehicle getHitPointDamage "HitLTrack") max (_vehicle getHitPointDamage "HitRTrack");
     private _cleared = {isNull _x} count _mines;
+    // One hit for each mine that is gone, no more and no less
+    private _hits = 0;
+    {
+        if (isNull _x) then {_hits = _hits + _weights # _forEachIndex};
+    } forEach _mines;
+    private _isOnce = abs (_plow - (_hits / _maxHits min 1)) < 0.1 / _maxHits;
     // Mines that nothing cleared would make an empty test look good
-    private _passed = _full == 0 && {_hurt == 0} && {_tracks < 0.05} && {alive _vehicle} && {_cleared >= _count / 2 || _plow > 0.98};
-    private _text = format ["%1 %2: %3 km/h, %4 of %5 mines cleared, full blasts %6, crew hits %7, tracks %8, plow %9",
-        ["FAIL", "PASS"] select _passed, _name, _speed, _cleared, _count, _full, _hurt, _tracks toFixed 2, _plow toFixed 2];
-    T_results pushBack _text;
-    diag_log text ("PLOWTEST " + _text);
-    systemChat _text;
+    private _passed = _full == 0 && {_hurt == 0} && {_tracks < 0.05} && {alive _vehicle} && {_isOnce} && {_cleared >= _count / 2 || _plow > 0.98};
+    [_passed, format ["%1: %2 km/h, %3 of %4 mines cleared, full blasts %5, crew hits %6, tracks %7, plow %8, hits %9 of %10",
+        _name, _speed, _cleared, _count, _full, _hurt, _tracks toFixed 2, _plow toFixed 2, _plow * _maxHits, _hits]] call T_report;
 
     {deleteVehicle _x} forEach (_mines + _crew);
     deleteVehicle _vehicle;
@@ -116,6 +159,10 @@ T_drive = {
     player allowDamage false;
     private _airfield = [[1770, 5560, 0], 20];
     private _track = [[3556.78, 5599.19, 0], 80]; // Uneven dirt road
+    T_start = _airfield # 0;
+    ["each mine counts once", "ATMine", 60, 1, 60, 60] call T_once;
+    ["each antipersonnel mine counts once", "APERSMine", 60, 1, 60, 60] call T_once;
+    ["one chance for each mine, 10 %", "ATMine", 400, 0.1, 16, 64] call T_once;
     {
         _x params ["_place", "_arguments"];
         _place params ["_start", "_dir"];
