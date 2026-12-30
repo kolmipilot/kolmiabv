@@ -16,8 +16,6 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
-        with:
-          lfs: true # The model is stored with Git LFS
 
       - name: Setup HEMTT
         uses: arma-actions/hemtt@v1

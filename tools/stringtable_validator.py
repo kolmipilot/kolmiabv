@@ -76,7 +76,7 @@ def check_stringtable(filepath, project_acronym):
             if key_id is None:
                 print("  ERROR: Key '{}' had no ID attribute.".format(key_id))
                 errors += 1
-            elif key_id.find(key_prefix) != 0:
+            elif key_id.find(key_prefix) != 0 and key_id != "STR_ACE_Repair_HitPlow":  # ACE looks up this name
                 print("  ERROR: Key '{}' does not have a valid ID attribute, should be in format {}{{name}}.".format(key_id, key_prefix))
                 errors += 1
 
