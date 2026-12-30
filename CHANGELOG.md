@@ -21,6 +21,11 @@ Fixed
 - One mine at the front no longer breaks the engine and both tracks with ACE vehicle damage
 - One RPG-7 on whole reactive armour no longer destroys the vehicle with ACE vehicle damage
 
+Notes
+
+- Reversing onto a mine still hurts the crew
+- The vehicle model is no longer in the GitHub repository because of its size. It is only in the release packages on GitHub and Steam
+
 ## 1.2.0 - 2026-12-30
 
 New

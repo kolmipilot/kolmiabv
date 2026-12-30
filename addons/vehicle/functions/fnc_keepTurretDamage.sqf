@@ -59,6 +59,6 @@ private _shooters = [objNull, objNull];
 } forEachReversed _hits;
 _vehicle setVariable [QGVAR(turretDamage), _sum, true];
 
-if (_turretDamage >= 1 && {_sum >= TURRET_LOSS}) then {
+if (_turretDamage >= 1 && _sum >= TURRET_LOSS) then {
     ["ace_vehicle_damage_setDamage", [_vehicle, [1, true] + _shooters]] call CBA_fnc_serverEvent;
 };

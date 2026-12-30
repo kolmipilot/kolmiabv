@@ -28,10 +28,10 @@ While the driver is turned out, the turret is locked facing forward. The cupola 
 
 ### Mine plow
 
-- Works only fully lowered and moving forward. A player's speed is limited to 12 km/h meanwhile.
-- Mines up to 6 m in front of the plow cannot go off by themselves while it is down.
+- Works from the moment it starts to move down, and only while the vehicle moves forward. It does not protect the rear when you reverse. A player's speed is limited to 12 km/h meanwhile.
+- Mines up to 6 m in front of the plow and beside the vehicle cannot go off by themselves while it is down, also in turns.
 - The driver and the commander can both move it, also with an AI driver or none.
-- One mine in ten goes off on the blade. The plow takes four anti-tank mines and breaks at the fifth. An anti-personnel mine counts as a quarter. Mines at the lowered blade do not damage the tracks.
+- One mine in ten goes off on the blade, and each mine counts once. The plow takes four anti-tank mines and breaks at the fifth. An anti-personnel mine counts as a quarter. Mines at the lowered blade do not damage the tracks.
 - The damage shows: first soot, from half on a bent blade with missing teeth, at the end a burnt wreck. The driver and the commander also get a message.
 - A broken plow clears no mines, but can still be moved at half speed.
 - Repair it from outside with a toolkit: interact with the vehicle and choose **Repair plow** (30 seconds). An ACE repair of the part *Mine plow*, a full repair and a repair in Zeus work too. If only the plow is damaged, move the Zeus slider down first and then to 100 %.
@@ -48,6 +48,8 @@ While the driver is turned out, the turret is locked facing forward. The cupola 
 A shaped charge uses up the group of tiles it hits, and the tiles disappear. The next hit in the same place does damage. Machine gun and autocannon fire do not use up the tiles. Repairing the vehicle brings them back.
 
 ## Tracks
+
+An anti-tank mine that the plow does not clear breaks the track on its side.
 
 A destroyed track shows as torn, left and right on their own, and the vehicle stops. It comes back when the track is repaired. Four spare tracks are in the ACE cargo, with room for as much other cargo as before.
 

@@ -58,7 +58,7 @@ private _wear = 0; // In anti-tank mines
     private _offset = getPosWorld _x vectorDiff AGLToASL _blade;
     private _ahead = _offset vectorDotProduct [sin _dir, cos _dir, 0];
     private _side = abs (_offset vectorDotProduct [cos _dir, -sin _dir, 0]);
-    private _isInLane = _side <= _laneHalfWidth && {_ahead >= -_length};
+    private _isInLane = _side <= _laneHalfWidth && _ahead >= -_length;
 
     // Placed charges and IEDs always go off, buried mines only sometimes
     if ((typeOf _x) isKindOf ["PipeBombBase", configFile >> "CfgAmmo"]) then {
@@ -82,7 +82,7 @@ private _wear = 0; // In anti-tank mines
     };
     // The plow does not protect the rear of a vehicle that reverses
     private _reachBehind = [_length, _reach] select _isReversing;
-    if (!(_x in _held) && {_side <= _halfWidth + HOLD_MARGIN} && {_ahead >= -_reachBehind}) then {
+    if (!(_x in _held) && _side <= _halfWidth + HOLD_MARGIN && _ahead >= -_reachBehind) then {
         _held pushBack _x;
         _x enableSimulationGlobal false;
     };
