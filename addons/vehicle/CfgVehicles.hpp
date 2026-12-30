@@ -141,6 +141,7 @@ class CfgVehicles {
         armorStructural = 4;
         damageResistance = 0.02;
         crewVulnerable = 0;
+        crewExplosionProtection = 0.9999; // As in the tanks of the game. Tank_F has 0.9995, with which a mine kills the crew and leaves the tracks alone
 
         // With ACE vehicle damage switched on, ACE decides what each hit does. It leaves hit points alone that are not listed here
         ace_vehicle_damage_eraHitpoints[] = {
@@ -441,7 +442,7 @@ class CfgVehicles {
                 armor = 0.6;
                 radius = 0.4;
                 passThrough = 0;
-                explosionShielding = 1.4;
+                explosionShielding = 2.5;
                 minimalHit = 0.08;
             };
             class HitRTrack: HitRTrack {
@@ -450,7 +451,7 @@ class CfgVehicles {
                 armor = 0.6;
                 radius = 0.4;
                 passThrough = 0;
-                explosionShielding = 1.4;
+                explosionShielding = 2.5;
                 minimalHit = 0.08;
             };
             // The plow. Mines at the lowered blade wear it down through the plow addon, everything else through the game.
