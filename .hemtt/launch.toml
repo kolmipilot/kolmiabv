@@ -51,3 +51,35 @@ workshop = [
     "463939057",  # ace
 ]
 mission = "damage_test.VR"
+
+# Every function of the vehicle from its menu, before every release: once with ACE, once without
+[menu_test]
+workshop = [
+    "450814997",  # CBA_A3
+    "463939057",  # ace
+]
+mission = "menu_test.VR"
+
+[menu_test_no_ace]
+workshop = [
+    "450814997",  # CBA_A3
+]
+mission = "menu_test.VR"
+
+[plow_test_no_ace]
+workshop = [
+    "450814997",  # CBA_A3
+]
+mission = "plow_test.Stratis"
+
+[damage_test_no_ace]
+workshop = [
+    "450814997",  # CBA_A3
+]
+mission = "damage_test.VR"
+
+# To play without ACE
+[no_ace]
+workshop = [
+    "450814997",  # CBA_A3
+]

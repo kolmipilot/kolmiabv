@@ -9,7 +9,7 @@ tags: [kolmiabv, todo]
 
 Work follows [[SPECIFICATION]]. Codes such as P4 or Q1 point to items there. Work is in sections 7 and 8. A task is ticked only after it has been checked, as `AGENTS.md` requires.
 
-Milestones 2 to 6 assume the draft's recommendations. If Q3 is answered differently or the model may not be released, revise them first.
+Milestones 2 to 6 assume the draft's recommendations. If the model may not be released, revise them first.
 
 ## 0. Decide
 
@@ -18,7 +18,7 @@ Milestones 2 to 6 assume the draft's recommendations. If Q3 is answered differen
 - [x] Say where the supplied models came from. Sketchfab; the author agreed to use with credit, as reported by kolmipilot (2026-12-26).
 - [x] Give the author's name and the link for the model in use. rran81; the link is in the specification (2026-12-26).
 - [x] Answer Q2: which systems are in the first release. Plow, line charges and lane marking (2026-12-26).
-- [ ] Answer Q3: whether ACE3 is required. Blocks milestone 3.
+- [x] Answer Q3: whether ACE3 is required. It is optional (2026-12-30).
 - [ ] Answer Q4: whether the plow removes mines or pushes them aside. Blocks milestone 3.
 - [ ] Answer Q6 to Q8. These can wait until the milestone they affect.
 - [x] Move `SPECIFICATION.md` and `TODO.md` to the repository root.
@@ -30,7 +30,7 @@ Milestones 2 to 6 assume the draft's recommendations. If Q3 is answered differen
 - [ ] Review and add `docs/skills/hemtt/skill.md`. `AGENTS.md` requires it, and it does not exist in the repository. A draft has been written separately.
 - [ ] Add `extras/blank`, or correct the ACE skill, which tells agents to create addons from it. It is not in the shared copy; the working repository has not been checked for it.
 - [ ] Fix `AGENTS.md`: a second section numbered 2 follows section 10.
-- [ ] Make the dependencies agree in `script_mod.hpp`, `CfgSettings.hpp`, `config.cpp` and `docs/README.md` (needs Q3).
+- [x] Make the dependencies agree in the configs and the README: CBA required, ACE3 optional (2026-12-30).
 - [ ] Check the minimum Arma 3 version against the chosen ACE3 release. The project says 2.20 and ACE3's current source says 2.22.
 - [x] Write the description and feature list in `docs/README.md` (2026-12-26).
 - [x] Run `hemtt check` on the unchanged project as a baseline. Result on 2026-12-26: no errors or warnings.
@@ -58,7 +58,7 @@ Milestones 2 to 6 assume the draft's recommendations. If Q3 is answered differen
 
 ## 3. Mine plow
 
-Written with the draft's answers: ACE3 is required (Q3) and cleared mines are removed (Q4). Tested in game on 2026-12-26, also on a local dedicated server with one client.
+Written with the draft's answer that cleared mines are removed (Q4). Tested in game on 2026-12-26, also on a local dedicated server with one client.
 
 - [x] Create the `plow` addon with raise and lower, keybind and interaction (P1, P2). The keybind itself has not been pressed in a test.
 - [x] Limit a player's speed with `setCruiseControl` (P3).
@@ -70,6 +70,7 @@ Written with the draft's answers: ACE3 is required (Q3) and cleared mines are re
 - [x] Test in game: mines in and beside the lane, blade detonations, repair.
 - [x] Protect the vehicle while the plow moves down and in turns (P4, P8). Mines went off with their full force there in 1.2.0.
 - [x] Driving test for every release: `hemtt launch plow_test`. All 16 cases have to pass.
+- [x] Menu test for every release: `hemtt launch menu_test` and `hemtt launch menu_test_no_ace`. The player uses every function from both seats and on foot. All 29 cases with ACE and all 32 without have to pass.
 - [x] Damage test for every release: `hemtt launch damage_test`. Soldiers fire real launchers, one rocket after another into one place. All 19 cases have to pass, with ACE vehicle damage on and off.
 - [ ] Test on a dedicated server: driver change, driver disconnect and late join (A3, A4).
 
@@ -222,6 +223,9 @@ Requested after the first drive. Order of work: model changes first, because one
 - [x] Commander's compartment: the floor is back at the feet and no longer covers the panels. The driver's place was checked and is unchanged (2026-12-30).
 - [x] A destroyed track (damage 0.9 and up, where the vehicle stops moving) shows as torn, left and right on their own, and comes back only with a repair. Checked with an ACE track change, the ACE full repair and `setDamage 0`, on a server with a client joining late (2026-12-30).
 - [x] ACE cargo: four spare tracks. Placed in Eden, created by script and as a replacement on a server. All four fitted one after another (2026-12-30).
+- [x] The vehicle no longer hovers 0.53 m above the ground in Eden and drops at the start of the mission. The Land Contact detail level of the model had 214 points on turning bones besides the 14 under the tracks. Measured in Eden, at the start, after driving, created by script and on slopes up to 19 degrees (2026-12-30).
+- [x] ACE3 is optional. Without it every function is in the action menu of the game, and the damage is that of the engine. Tested with CBA only, on a server too, and with missions saved with ACE and opened without it, and the other way round (2026-12-30).
+- [ ] Try the action menu by hand with the mouse wheel (kolmipilot).
 - [ ] Try by hand: placing the vehicle and repairing it in Zeus, changing a track through the ACE menu (kolmipilot).
 - [ ] The first ABV in a mission freezes the game for about 40 s with a plain `hemtt launch`, because the model is not binarized. `hemtt launch -F -b` and the normal build take under 0.1 s.
 

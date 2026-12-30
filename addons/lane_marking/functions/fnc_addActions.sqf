@@ -18,6 +18,7 @@
 params ["_vehicle"];
 
 if (getArray (configOf _vehicle >> QGVAR(points)) isEqualTo []) exitWith {};
+if (!EGVAR(common,hasACE)) exitWith {[_vehicle] call FUNC(addMenuActions)};
 
 private _toggle = [
     QGVAR(toggle),

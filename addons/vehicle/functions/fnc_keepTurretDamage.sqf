@@ -24,7 +24,11 @@ params ["_vehicle", "_frame"];
 if (!alive _vehicle) exitWith {};
 
 // ACE works through this list right after this function
-private _hits = (_vehicle getVariable ["ace_vehicle_damage_hitHash", createHashMap]) getOrDefault [_frame, []];
+private _hash = _vehicle getVariable "ace_vehicle_damage_hitHash";
+if (isNil "_hash" || {!(_hash isEqualType createHashMap)}) exitWith {};
+private _hits = _hash getOrDefault [_frame, []];
+// Another version of ACE may keep something else there. Then its own rules apply
+if (!(_hits isEqualType []) || {_hits findIf {!(_x isEqualTypeParams [objNull, "", 0, objNull, nil, 0, objNull, ""])} != -1}) exitWith {};
 private _turret = 0;
 private _others = 0;
 {

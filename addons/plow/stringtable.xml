@@ -25,6 +25,10 @@
             <English>Mine plow</English>
             <Polish>Pług przeciwminowy</Polish>
         </Key>
+        <Key ID="STR_KOLMIABV_Plow_Lower">
+            <English>Lower plow</English>
+            <Polish>Opuść pług</Polish>
+        </Key>
         <Key ID="STR_KOLMIABV_Plow_MaxHits">
             <English>Detonations to break the plow</English>
             <Polish>Liczba detonacji niszcząca pług</Polish>
@@ -40,6 +44,10 @@
         <Key ID="STR_KOLMIABV_Plow_MaxSpeed_Tooltip">
             <English>Top speed of a player-driven vehicle while its plow is lowered.</English>
             <Polish>Prędkość maksymalna pojazdu prowadzonego przez gracza z opuszczonym pługiem.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIABV_Plow_Raise">
+            <English>Raise plow</English>
+            <Polish>Podnieś pług</Polish>
         </Key>
         <Key ID="STR_KOLMIABV_Plow_Repair">
             <English>Repair plow</English>

@@ -19,18 +19,17 @@
 params ["_charge", "_unit"];
 
 [
-    5,
+    LLSTRING(LightingFuze),
+    LIGHTING_TIME,
     [_charge, _unit],
     {
         params ["_args"];
         [QGVAR(fuzeLit), _args] call CBA_fnc_serverEvent;
         [format [LLSTRING(FuzeLit), FUZE_TIME]] call CBA_fnc_notify;
     },
-    {},
-    LLSTRING(LightingFuze),
     {
         params ["_args"];
         _args params ["_charge", "_unit"];
-        !isNull _charge && {_unit distance _charge < 6}
+        !isNull _charge && {alive _unit} && {_unit distance _charge < 6}
     }
-] call ace_common_fnc_progressBar;
+] call EFUNC(common,progressBar);

@@ -30,4 +30,29 @@ if (hasInterface) then {
         params ["_vehicle"];
         [_vehicle] call FUNC(addActions);
     }, true, [], true] call CBA_fnc_addClassEventHandler;
+
+    if (!EGVAR(common,hasACE)) then {
+        private _addAction = {
+            params ["_charge"];
+            _charge addAction [
+                LLSTRING(LightFuze),
+                {
+                    params ["_target", "_caller"];
+                    [_target, _caller] call FUNC(lightFuze);
+                },
+                nil,
+                1.5,
+                false,
+                true,
+                "",
+                QUOTE(isNull objectParent _this && {!(_originalTarget getVariable [ARR_2(QQGVAR(fuzeLit),false)])}),
+                4
+            ];
+        };
+        [QGVAR(charge), "init", _addAction] call CBA_fnc_addClassEventHandler;
+        // Those that were there before a late joiner. CBA does not go through objects of this kind again
+        {
+            [_x] call _addAction;
+        } forEach allMissionObjects QGVAR(charge);
+    };
 };

@@ -7,7 +7,12 @@
 | Driver | Drives, moves the plow, switches lane marking and lights |
 | Commander | Fires the M2 and smoke, fires and detonates the line charges, moves the plow, switches lane marking |
 
-All special functions are in the **ACE self interaction menu** while you sit in the vehicle.
+All special functions are in one menu while you sit in the vehicle:
+
+- With ACE: the **ACE self interaction menu**.
+- Without ACE: the **action menu** of the game (mouse wheel). It shows only what can be done now. **Fire line charge** and **Detonate line charge** are at the very end, so that nobody sets them off by accident.
+
+The names below are those of the ACE menu. The action menu has two entries, such as **Raise plow** and **Lower plow**, where ACE has one to switch.
 
 While the driver is turned out, the turret is locked facing forward. The cupola with the M2 still turns.
 
@@ -34,13 +39,13 @@ While the driver is turned out, the turret is locked facing forward. The cupola 
 - One mine in ten goes off on the blade, and each mine counts once. The plow takes four anti-tank mines and breaks at the fifth. An anti-personnel mine counts as a quarter. Mines at the lowered blade do not damage the tracks.
 - The damage shows: first soot, from half on a bent blade with missing teeth, at the end a burnt wreck. The driver and the commander also get a message.
 - A broken plow clears no mines, but can still be moved at half speed.
-- Repair it from outside with a toolkit: interact with the vehicle and choose **Repair plow** (30 seconds). An ACE repair of the part *Mine plow*, a full repair and a repair in Zeus work too. If only the plow is damaged, move the Zeus slider down first and then to 100 %.
+- Repair it from outside with a toolkit: interact with the vehicle, or look at it if you play without ACE, and choose **Repair plow** (30 seconds). An ACE repair of the part *Mine plow*, a full repair and a repair in Zeus work too. If only the plow is damaged, move the Zeus slider down first and then to 100 %.
 - Do not rely on it against placed charges and IEDs.
 
 ### Lane marking
 
 - The dispensers at the rear unfold in 4 seconds, then the first flags drop.
-- Two flags drop every 10 m. **Spacing** in the same menu offers 10, 20, 50, 100 and 200 m.
+- Two flags drop every 10 m. The same menu offers 10, 20, 50, 100 and 200 m. In the action menu, each click goes on to the next.
 - There is no limit by default. If the server sets one, pick up a flag on foot within 15 m of the vehicle to give it back.
 
 ## Reactive armour
@@ -51,7 +56,11 @@ A shaped charge uses up the group of tiles it hits, and the tiles disappear. The
 
 An anti-tank mine that the plow does not clear breaks the track on its side.
 
-A destroyed track shows as torn, left and right on their own, and the vehicle stops. It comes back when the track is repaired. Four spare tracks are in the ACE cargo, with room for as much other cargo as before.
+A destroyed track shows as torn, left and right on their own, and the vehicle stops. It comes back when the track is repaired. With ACE, four spare tracks are in the cargo, with room for as much other cargo as before. Without ACE, a repair vehicle or an engineer with a toolkit repairs the track.
+
+## Damage
+
+With ACE vehicle damage switched on, ACE decides what a hit does. Without ACE, or with that setting off, the game does. In both cases the part that is hit takes the damage step by step.
 
 ## Keys
 

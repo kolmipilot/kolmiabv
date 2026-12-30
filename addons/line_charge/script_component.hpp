@@ -25,3 +25,5 @@
 #define PROTECT_TAIL 1 // Seconds the mines stay protected after the last explosion
 #define FUZE_TIME 30 // Seconds, when set off by hand
 #define HIDE_DELAY 0.5 // Seconds until terrain objects that did not fall over are hidden
+#define LIGHTING_TIME 5 // Seconds to light the fuze by hand
+#define DANGEROUS_PRIORITY -10 // Below every other entry of the action menu

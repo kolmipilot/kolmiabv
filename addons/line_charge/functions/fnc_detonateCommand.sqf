@@ -33,4 +33,6 @@ if (random 1 < GVAR(misfireChance)) exitWith {
     [QGVAR(misfired), [], _unit] call CBA_fnc_targetEvent;
 };
 
+// The game can take a while to delete the charge. Without this it could be set off again meanwhile
+_vehicle setVariable [QGVAR(charge), objNull, true];
 [_charge] call FUNC(detonate);

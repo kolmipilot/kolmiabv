@@ -1,4 +1,6 @@
 PREP(addActions);
+PREP(addMenuActions);
+PREP(canDetonate);
 PREP(canFire);
 PREP(clearLane);
 PREP(clearObjects);

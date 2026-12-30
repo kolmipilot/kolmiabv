@@ -9,7 +9,6 @@ class CfgPatches {
         requiredVersion = REQUIRED_VERSION;
         requiredAddons[] = {
             "kolmiabv_common",
-            "ace_interact_menu",
             "A3_Weapons_F"
         };
         units[] = {QGVAR(charge)};

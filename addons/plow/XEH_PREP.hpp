@@ -1,4 +1,6 @@
 PREP(addActions);
+PREP(addMenuActions);
+PREP(canRepair);
 PREP(canToggle);
 PREP(changeDamage);
 PREP(clearMines);

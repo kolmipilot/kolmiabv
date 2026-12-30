@@ -1,7 +1,9 @@
 PREP(addActions);
+PREP(addMenuActions);
 PREP(canToggle);
 PREP(checkDistance);
 PREP(dropMarkers);
+PREP(getNextSpacing);
 PREP(initSettings);
 PREP(pickUp);
 PREP(setEnabled);

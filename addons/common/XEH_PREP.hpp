@@ -1,1 +1,2 @@
 PREP(getMinesInBox);
+PREP(progressBar);

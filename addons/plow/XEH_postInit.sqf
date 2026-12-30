@@ -52,9 +52,10 @@ if (hasInterface) then {
         QGVAR(toggle),
         [LLSTRING(Toggle), LLSTRING(Toggle_Tooltip)],
         {
-            private _vehicle = vehicle ACE_player;
-            if !([_vehicle, ACE_player] call FUNC(canToggle)) exitWith {false};
-            [_vehicle, ACE_player] call FUNC(toggle);
+            private _unit = call CBA_fnc_currentUnit;
+            private _vehicle = vehicle _unit;
+            if !([_vehicle, _unit] call FUNC(canToggle)) exitWith {false};
+            [_vehicle, _unit] call FUNC(toggle);
             true
         },
         "",

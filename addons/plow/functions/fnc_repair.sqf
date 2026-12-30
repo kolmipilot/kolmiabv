@@ -19,17 +19,16 @@
 params ["_vehicle", "_unit"];
 
 [
+    LLSTRING(Repairing),
     REPAIR_TIME,
     [_vehicle, _unit],
     {
         params ["_args"];
         [QGVAR(repaired), _args] call CBA_fnc_serverEvent;
     },
-    {},
-    LLSTRING(Repairing),
     {
         params ["_args"];
         _args params ["_vehicle", "_unit"];
-        alive _vehicle && {_unit distance _vehicle < 15}
+        alive _vehicle && {alive _unit} && {_unit distance _vehicle < 15}
     }
-] call ace_common_fnc_progressBar;
+] call EFUNC(common,progressBar);

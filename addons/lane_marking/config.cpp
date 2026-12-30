@@ -8,8 +8,7 @@ class CfgPatches {
         name = COMPONENT_NAME;
         requiredVersion = REQUIRED_VERSION;
         requiredAddons[] = {
-            "kolmiabv_common",
-            "ace_interact_menu"
+            "kolmiabv_common"
         };
         units[] = {QGVAR(marker)};
         weapons[] = {};

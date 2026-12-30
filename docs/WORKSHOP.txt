@@ -7,14 +7,14 @@ Adds the M1150 Assault Breacher Vehicle. A crew of two opens a lane through a mi
 [*]Mine plow that clears a 4.6 m wide strip and shows its damage
 [*]Two line charges, each clearing a lane of 100 x 8 m, with obstacles
 [*]Lane marking flags with lights, without a limit
-[*]Tracks that tear visibly, with four spare tracks in the ACE cargo
+[*]Tracks that tear visibly, with four spare tracks in the cargo if you use ACE
 [*].50 cal M2, smoke launchers and reactive armour
 [/list]
 
 [h2]How to use it[/h2]
 [list]
 [*]Find it in Eden or Zeus under BLUFOR, NATO, Tanks
-[*]The functions are in the ACE self interaction menu while you sit in the vehicle
+[*]While you sit in the vehicle, the functions are in the ACE self interaction menu, or in the action menu (mouse wheel) without ACE
 [*]Commander: Prepare launcher, Fire line charge, Detonate line charge
 [*]Driver or commander: Raise/lower plow, then drive the lane
 [/list]
@@ -22,7 +22,7 @@ Adds the M1150 Assault Breacher Vehicle. A crew of two opens a lane through a mi
 [h2]Required mods[/h2]
 [list]
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=450814997]CBA_A3[/url]
-[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=463939057]ACE3[/url]
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=463939057]ACE3[/url] (optional)
 [/list]
 
 [h2]Known limits[/h2]

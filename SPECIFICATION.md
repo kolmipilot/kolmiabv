@@ -99,15 +99,14 @@ The other archive is [M1150 ABV by Kalibrovshik](https://sketchfab.com/3d-models
 | Lane marking | Yes, third, kept simple | Little work in its simple form, and it is what makes the lane usable by others. |
 | Dozer blade | No, later | Overlaps with the plow and needs its own model and rules. |
 
-### 3.3 ACE3: open
+### 3.3 ACE3: optional
 
-The project's own files disagree [Fact]:
+**[Decided] 2026-12-30:** ACE3 is optional, CBA is required.
 
-- `docs/skills/ace/skill.md` calls ACE3 a mandatory dependency.
-- `addons/main/script_mod.hpp` defines `REQUIRED_ACE_VERSION`, but nothing uses it.
-- `addons/main/config.cpp` requires only `cba_main`, and `docs/README.md` tells players that only CBA is needed.
-
-**Recommendation: make ACE3 required.** One interaction system is less to build and test than two, and the skill file already says so. The cost is that players without ACE3 cannot use the mod.
+- With ACE all functions are in its interaction menu, without it in the action menu of the game. Never in both. Conditions and rights of each seat are the same.
+- In the action menu only what can be done now is shown. Firing and detonating stand at its end.
+- The damage follows what is loaded: ACE vehicle damage if it is there and switched on, otherwise the damage of the engine.
+- What only ACE reads in the config stays in the classes themselves. The game ignores it without ACE. In an addon of its own it would make every mission saved with ACE refuse to open without it. [Fact: tested on 2026-12-30.]
 
 ## 4. Vehicle
 
@@ -178,7 +177,7 @@ The marker is a flag of the mod's own with a green light at the tip. Vehicles dr
 
 - HEMTT and CBA project, prefix `z\kolmiabv`, with the six addons below.
 - Minimum versions in `script_mod.hpp`: Arma 3 2.20, CBA 3.19.0, ACE 3.21.2.
-- ACE3's current source asks for Arma 3 2.22 (S8). If ACE3 becomes required, check which game version the chosen ACE release needs.
+- ACE3's current source asks for Arma 3 2.22 (S8). Players who use ACE need the game version that their ACE release asks for.
 
 ### Addons
 
@@ -230,7 +229,7 @@ The first release is ready when all of these hold on a dedicated server with at 
 |---|---|---|
 | Q1 | What is the model built on? (3.1) | **Decided 2026-12-26:** own model from the start |
 | Q2 | Which systems are in the first release? (3.2) | **Decided 2026-12-26:** plow, line charges and lane marking |
-| Q3 | Is ACE3 required, optional or unused? (3.3) | Required |
+| Q3 | Is ACE3 required, optional or unused? (3.3) | **Decided 2026-12-30:** optional |
 | Q4 | Does the plow remove mines or push them aside still live? | Removes them |
 | Q5 | Where does the hull come from? (3.1) | **Decided 2026-12-26:** the GLB model kolmipilot supplied. By rran81. |
 | Q6 | How close to reality: does the plow slow the crew, can charges misfire, does reloading need an ammunition truck? | Realistic limits, misfires off |

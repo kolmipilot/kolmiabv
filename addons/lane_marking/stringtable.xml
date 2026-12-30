@@ -13,6 +13,10 @@
             <English>Pick up marker</English>
             <Polish>Podnieś znacznik</Polish>
         </Key>
+        <Key ID="STR_KOLMIABV_Lane_Marking_SetSpacing">
+            <English>Set marker spacing to %1 m</English>
+            <Polish>Ustaw odstęp chorągiewek na %1 m</Polish>
+        </Key>
         <Key ID="STR_KOLMIABV_Lane_Marking_ShowOnMap">
             <English>Show on map</English>
             <Polish>Pokaż na mapie</Polish>
@@ -32,6 +36,14 @@
         <Key ID="STR_KOLMIABV_Lane_Marking_Spacing_Tooltip">
             <English>Distance between two pairs of markers.</English>
             <Polish>Odległość między kolejnymi parami znaczników.</Polish>
+        </Key>
+        <Key ID="STR_KOLMIABV_Lane_Marking_Start">
+            <English>Start lane marking</English>
+            <Polish>Włącz oznaczanie przejścia</Polish>
+        </Key>
+        <Key ID="STR_KOLMIABV_Lane_Marking_Stop">
+            <English>Stop lane marking</English>
+            <Polish>Wyłącz oznaczanie przejścia</Polish>
         </Key>
         <Key ID="STR_KOLMIABV_Lane_Marking_Supply">
             <English>Marker supply</English>

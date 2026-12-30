@@ -24,7 +24,7 @@
 </p>
 
 <p align="center">
-    <b>Requires <a href="https://github.com/CBATeam/CBA_A3/releases/latest">CBA A3</a> and <a href="https://github.com/acemod/ACE3/releases/latest">ACE3</a></b>
+    <b>Requires <a href="https://github.com/CBATeam/CBA_A3/releases/latest">CBA A3</a></b>. Works with and without <a href="https://github.com/acemod/ACE3/releases/latest">ACE3</a>
 </p>
 
 **kolmipilot's Assault Breacher Vehicle** adds the M1150 Assault Breacher Vehicle to Arma 3, an armoured engineering vehicle on an Abrams chassis. A crew of two opens a lane through a minefield under fire and marks it for the vehicles behind.
@@ -36,7 +36,7 @@ The vehicle is also part of [kolmipilot's Combat Engineering Vehicles](https://s
 * **Mine plow:** Clears buried mines in a 4.6 m wide strip in front of the vehicle. It shows its damage and takes four anti-tank mines before the fifth breaks it.
 * **Line charges:** Two rocket-launched charges. Each clears a lane 100 m long and 8 m wide and also destroys fences, walls and wire.
 * **Lane marking:** Flags with a light on both sides of the lane, every 10 to 200 m, without a limit.
-* **Tracks:** A destroyed track shows as torn until it is repaired. Four spare tracks are in the ACE cargo.
+* **Tracks:** A destroyed track shows as torn until it is repaired. With ACE, four spare tracks are in the cargo.
 * **Turret:** Turns 90 degrees to each side with the launchers. The commander's cupola with its .50 cal M2 turns further. Smoke launchers follow the turret.
 * **Reactive armour:** 13 groups of tiles. Each stops one shaped charge and is then gone until it is repaired.
 * **Interior:** Modelled places for both crew members, with periscopes that show the real terrain, camera pictures and live status screens.
@@ -45,8 +45,8 @@ The vehicle is also part of [kolmipilot's Combat Engineering Vehicles](https://s
 ## Quick start
 
 1. Place **M1150 ABV** in Eden or Zeus under BLUFOR, NATO, Tanks.
-2. Stop short of the minefield. As commander, use the ACE self interaction: **Prepare launcher**, **Fire line charge**, then **Detonate line charge**.
-3. As driver or commander, choose **Raise/lower plow** and **Switch lane marking on/off**, then drive the lane.
+2. Stop short of the minefield. As commander, open the ACE self interaction, or the action menu (mouse wheel) if you play without ACE: **Prepare launcher**, **Fire line charge**, then **Detonate line charge**.
+3. As driver or commander, lower the plow and switch the lane marking on in the same menu, then drive the lane.
 
 The [guide](./docs/GUIDE.md) explains every system.
 
@@ -71,9 +71,9 @@ The vehicle model is not in this repository because of its size. It is only in t
 
 ## Requirements
 
-* **Arma 3:** 2.20 or later, or newer if your ACE3 version asks for it
+* **Arma 3:** 2.20 or later, or newer if you use an ACE3 version that asks for it
 * **CBA A3:** 3.19.0 or later
-* **ACE3**
+* **ACE3:** optional. With it, the functions are in its interaction menu, and its damage, repair and cargo systems work with the vehicle
 
 Everyone on a server needs the mod, and so does the server. The release contains the server key in `keys`.
 

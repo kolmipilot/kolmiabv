@@ -18,6 +18,7 @@
 params ["_vehicle"];
 
 if (!isText (configOf _vehicle >> QGVAR(animation))) exitWith {};
+if (!EGVAR(common,hasACE)) exitWith {[_vehicle] call FUNC(addMenuActions)};
 
 private _toggle = [
     QGVAR(toggle),
@@ -44,9 +45,7 @@ private _repair = [
     },
     {
         params ["_target", "_player"];
-        alive _target
-        && {[_target] call FUNC(getDamage) > 0}
-        && {"ToolKit" in items _player}
+        [_target, _player] call FUNC(canRepair)
     }
 ] call ace_interact_menu_fnc_createAction;
 [_vehicle, 0, ["ACE_MainActions"], _repair] call ace_interact_menu_fnc_addActionToObject;

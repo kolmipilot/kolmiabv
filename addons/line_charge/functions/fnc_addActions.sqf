@@ -18,6 +18,7 @@
 params ["_vehicle"];
 
 if (getArray (configOf _vehicle >> QGVAR(launchers)) isEqualTo []) exitWith {};
+if (!EGVAR(common,hasACE)) exitWith {[_vehicle] call FUNC(addMenuActions)};
 
 private _arm = [
     QGVAR(arm),
@@ -68,10 +69,7 @@ private _detonate = [
     },
     {
         params ["_target", "_player"];
-        private _charge = _target getVariable [QGVAR(charge), objNull];
-        !isNull _charge
-        && {_target turretUnit [0] isEqualTo _player}
-        && {CBA_missionTime >= (_charge getVariable [QGVAR(landed), 0]) + DETONATION_DELAY}
+        [_target, _player] call FUNC(canDetonate)
     }
 ] call ace_interact_menu_fnc_createAction;
 {

@@ -18,12 +18,14 @@
 
 params ["_vehicle"];
 
-private _types = missionNamespace getVariable ["ace_vehicle_damage_vehicleClassesHitPointHash", createHashMap];
+private _types = missionNamespace getVariable "ace_vehicle_damage_vehicleClassesHitPointHash";
+if (isNil "_types" || {!(_types isEqualType createHashMap)}) exitWith {};
 private _hitpoints = _types getOrDefault [typeOf _vehicle, createHashMap];
+if !(_hitpoints isEqualType createHashMap) exitWith {};
 {
     private _hitpoint = toLowerANSI _x;
     // The first entry is the kind of part, the second the least damage that counts
-    if (_hitpoint in _hitpoints) then {
+    if (_hitpoint in _hitpoints && {(_hitpoints get _hitpoint) isEqualTypeParams ["", 0]}) then {
         _hitpoints set [_hitpoint, ["wheel", (_hitpoints get _hitpoint) select 1]];
     };
 } forEach getArray (configOf _vehicle >> QGVAR(gradualHitpoints));
