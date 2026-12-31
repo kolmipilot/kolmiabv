@@ -84,21 +84,21 @@ if (hasInterface) then {
     }, _finish, _this, HATCH_TIMEOUT, _finish] call CBA_fnc_waitUntilAndExecute;
 }] call CBA_fnc_addEventHandler;
 
-// ACE vehicle damage breaks a turret or a gun at once or not at all. Its list of parts is the only place to change that. ACE
-// fills it when the first vehicle of a type appears, also after this event
-["CBA_settingsInitialized", {
-    if !(missionNamespace getVariable ["ace_vehicle_damage_enabled", false]) exitWith {};
-    ["Tank", "init", {
-        params ["_vehicle"];
-        if (getArray (configOf _vehicle >> QGVAR(gradualHitpoints)) isEqualTo []) exitWith {};
-        [LINKFUNC(setGradualHitpoints), [_vehicle]] call CBA_fnc_execNextFrame;
-        // ACE adds its own event one frame later, so this one comes first
-        _vehicle addEventHandler ["HandleDamage", {
-            params ["_vehicle", "_selection"];
-            if (_selection isEqualTo "" && {local _vehicle}) then {
-                [LINKFUNC(keepTurretDamage), [_vehicle, diag_frameNo]] call CBA_fnc_execNextFrame;
-            };
-            nil
-        }];
-    }, true, [], true] call CBA_fnc_addClassEventHandler;
-}] call CBA_fnc_addEventHandler;
+if (isServer) then {
+    [QGVAR(destroy), {
+        params ["_vehicle", "_shooter", "_instigator"];
+        _vehicle setDamage [1, true, _shooter, _instigator];
+    }] call CBA_fnc_addEventHandler;
+};
+
+[QGVAR(hit), LINKFUNC(applyHit)] call CBA_fnc_addEventHandler;
+[QGVAR(woundUnit), LINKFUNC(woundUnit)] call CBA_fnc_addEventHandler;
+
+// The same damage with ACE vehicle damage, without it and without ACE
+["kolmiabv_abv", "init", {
+    params ["_vehicle"];
+    // ACE does not add its own event when it finds this. It leaves to chance what a hit breaks
+    _vehicle setVariable ["ace_vehicle_damage_handleDamage", -1];
+    _vehicle addEventHandler ["HandleDamage", {call FUNC(handleDamage)}];
+    _vehicle addEventHandler ["HitPart", {call FUNC(handleHitPart)}];
+}, true, [], true] call CBA_fnc_addClassEventHandler;

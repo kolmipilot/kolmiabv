@@ -71,7 +71,7 @@ Written with the draft's answer that cleared mines are removed (Q4). Tested in g
 - [x] Protect the vehicle while the plow moves down and in turns (P4, P8). Mines went off with their full force there in 1.2.0.
 - [x] Driving test for every release: `hemtt launch plow_test`. All 16 cases have to pass.
 - [x] Menu test for every release: `hemtt launch menu_test` and `hemtt launch menu_test_no_ace`. The player uses every function from both seats and on foot. All 29 cases with ACE and all 32 without have to pass.
-- [x] Damage test for every release: `hemtt launch damage_test`. Soldiers fire real launchers, one rocket after another into one place. All 19 cases have to pass, with ACE vehicle damage on and off.
+- [x] Damage test for every release: `hemtt launch damage_test`. Soldiers fire real launchers, one rocket after another into one place, and mines go off. All 25 cases have to pass, also with `damage_test_no_ace` (new limits 2026-12-31).
 - [ ] Test on a dedicated server: driver change, driver disconnect and late join (A3, A4).
 
 ## 4. Line charges

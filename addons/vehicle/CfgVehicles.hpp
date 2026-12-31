@@ -144,22 +144,15 @@ class CfgVehicles {
         crewVulnerable = 0;
         crewExplosionProtection = 0.9999; // As in the tanks of the game. Tank_F has 0.9995, with which a mine kills the crew and leaves the tracks alone
 
-        // With ACE vehicle damage switched on, ACE decides what each hit does. It leaves hit points alone that are not listed here
-        ace_vehicle_damage_eraHitpoints[] = {
-            "HitERA_front_1", "HitERA_front_2", "HitERA_front_3",
-            "HitERA_cheek_l_1", "HitERA_cheek_l_2", "HitERA_cheek_l_3",
-            "HitERA_cheek_r_1", "HitERA_cheek_r_2", "HitERA_cheek_r_3",
-            "HitERA_side_l_1", "HitERA_side_l_2", "HitERA_side_r_1",
-            "HitERA_side_r_2"
+        // Steel in millimetres: front, side, rear, top. What is left of a hit behind the plate does the damage, see fnc_applyHit
+        GVAR(plates)[] = {420, 100, 90, 40};
+        GVAR(zones)[] = { // Component of the fire geometry, hit point, plates, height in the model above which everything belongs to it
+            {"plow", "HitPlow", {400, 100, 90, 40}},
+            {"era_", "HitTurret", {350, 100, 90, 40}},
+            {"turret", "HitTurret", {350, 100, 90, 40}, -0.76}
         };
-
-        // Damage to the plow and the engine adds up as on a wheel, and nothing else of the vehicle breaks with it. Damage to the
-        // hull adds up as on a track, by a tenth for each minimalHit. As a hull, ACE would mostly ignore an RPG-7 and now and then
-        // break the engine and both tracks at once
-        ace_vehicle_damage_hitpointAlias[] = {{"wheel", {"HitPlow", "HitEngine"}}, {"track", {"HitHull"}}};
-        GVAR(gradualHitpoints)[] = {"HitTurret", "HitGun"}; // Added up in the same way. ACE takes no alias for these two
-        ace_vehicle_damage_turretDetonationProb = 0; // There are no shells in the turret. ACE has the same for the CRV-6e
-        ace_vehicle_damage_turretFireProb = 0;
+        GVAR(engineEnd) = -2.7; // The engine compartment reaches from the rear to here
+        GVAR(trackTop) = -1.31;
 
         // Driving
         simulation = "tankX";

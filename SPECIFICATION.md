@@ -105,7 +105,7 @@ The other archive is [M1150 ABV by Kalibrovshik](https://sketchfab.com/3d-models
 
 - With ACE all functions are in its interaction menu, without it in the action menu of the game. Never in both. Conditions and rights of each seat are the same.
 - In the action menu only what can be done now is shown. Firing and detonating stand at its end.
-- The damage follows what is loaded: ACE vehicle damage if it is there and switched on, otherwise the damage of the engine.
+- The damage is the same with ACE vehicle damage, without it and without ACE. The mod works it out itself.
 - What only ACE reads in the config stays in the classes themselves. The game ignores it without ACE. In an addon of its own it would make every mission saved with ACE refuse to open without it. [Fact: tested on 2026-12-30.]
 
 ## 4. Vehicle
@@ -130,8 +130,19 @@ Checked in game on 2026-12-26. Open faults are in [[TODO]].
 - **Sight.** Turned in, the commander looks through an observation device that turns with the gun, and its view follows the gun's elevation. Turned out, he aims over the gun's own sights. In both cases shots land within 0.06 degrees of the crosshair.
 - **Getting in.** ACE shows the get-in actions at the two hatches, in reach from the ground on both sides.
 - **Smoke.** Two magazines of two salvos on the turret. The second magazine loads for 60 s, as in vanilla tanks.
-- **Reactive armour.** 13 groups of tiles on the turret: three in front, three on each cheek and two on each side. Each is a hit point with an armour simulation from `CfgArmorSimulations`, the engine's own mechanism. The first shaped charge uses a group up and goes on with 5 % of its speed; the next one at the same place does damage. .50 cal fire does not use a group up. Repairing the vehicle restores the groups.
-- **Protection.** 200 rounds of .50 cal on the turret or the gun do no damage. The part that is hit takes the damage, step by step, and the other parts take none: the turret from hits in the turret, the hull from hits in the hull, the engine from the rear plate and the deck above it, and a track from its side. An RPG-7 takes about a quarter of the turret, a third of the engine or a third of the hull. An anti-tank mine without a working plow breaks the track on its side. With ACE vehicle damage switched on this needs its alias for the hull, the engine and the plow, and a change of its list of parts for the turret and the gun, because it would break those at once or not at all. ACE also takes the damage to the whole vehicle for damage to the hull. For hits in the turret the mod adds that up on its own, and the vehicle is destroyed once the turret is broken and the sum is high enough. With ACE vehicle damage switched on, the vehicle without its reactive armour is destroyed by 11 PG-7 or 6 PG-32 in the turret, and by 6 to 10 of either in the side. Hits in the rear stop the engine after 3, and 12 of them mostly do not destroy the vehicle. In the same test a vanilla Slammer was not destroyed by 12 PG-7 or 10 PG-32, but lost its engine and tracks on the way. With ACE vehicle damage switched off, the vehicle takes 9 to 12 PG-7 or 7 to 9 PG-32, and more PG-7 in the rear. The blast of a PG-32 at the side of the turret then also reaches the hull below. The Slammer takes 4 to 12 or more, and 2 to 8. The NLAW of ACE does nearly nothing to any tank in its direct attack mode, because ACE gives it a shaped charge only in the top attack mode. Rifle and .50 cal fire did not reach crew who were turned in. Crew who are turned out can be hit.
+- **Reactive armour.** 13 groups of tiles on the turret: three in front, three on each cheek and two on each side. Each is a hit point with an armour simulation from `CfgArmorSimulations`, the engine's own mechanism. The first shaped charge uses a group up and goes on with 5 % of its speed; the next one at the same place does damage. A tandem charge goes through anyway. .50 cal fire does not use a group up. Repairing the vehicle restores the groups.
+- **Protection.** (Decided by kolmipilot, 2026-12-30.) The mod works out the hits of its own vehicle, the same with ACE vehicle damage, without it and without ACE. The depth that a round goes through, taken from its config, is compared with the thickness of the plate that was hit. What is left over is the damage, so weapons of other mods work too. The turret takes hits in the turret, the hull hits in front. A hit in the side takes the hull and the track there, in the rear third also the engine. The rear plate and the engine deck take the engine first. A mine at the working plow takes the plow instead of the hull. Besides the parts, every hit adds to one sum for the whole vehicle, which is destroyed when it is full. Repairing the parts takes the sum down. The first anti-tank mine breaks the track on its side and costs the hull 20 to 30 %; crew and engine are unhurt, and the fourth destroys the vehicle. .50 cal fire and 30 mm high explosive do nothing. Bombs, artillery, satchels, fire and falls stay with the game. Each hit is counted once, where the vehicle is local.
+
+  Measured by `damage_test`, after that many hits in one place:
+
+  | Weapon | Part broken after | Vehicle destroyed after |
+  |---|---|---|
+  | RPG-7 | 3 hits | 5 to 7 |
+  | RPG-32 | 1 to 2 | 1 to 3 |
+  | NLAW | 2 | 2 to 3 |
+  | Titan AT | 1 to 2 | 1 to 2 |
+
+  ACE vehicle damage does not see this vehicle. What gets lost with it: chance fires, ammunition that cooks off after a single hit, and a gun that jams. The crew can still be wounded by a hit that goes through.
 
 ## 5. Mine plow
 

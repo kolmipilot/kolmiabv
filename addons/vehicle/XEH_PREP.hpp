@@ -1,8 +1,13 @@
+PREP(applyHit);
 PREP(ejectSmokeCaps);
 PREP(fireSmoke);
+PREP(getAmmoData);
+PREP(getWholeDamage);
+PREP(handleDamage);
+PREP(handleHitPart);
 PREP(moveSmokeCaps);
-PREP(keepTurretDamage);
-PREP(setGradualHitpoints);
+PREP(setWholeDamage);
+PREP(woundUnit);
 PREP(startScreens);
 PREP(updateBreachRows);
 PREP(updateCommanderScreen);

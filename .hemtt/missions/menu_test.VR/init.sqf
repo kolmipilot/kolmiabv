@@ -215,5 +215,4 @@ T_looksAt = {
     private _text = format ["menu_test: %1 of %2 passed, %3", count T_results - count _failed, count T_results, ["without ACE", "with ACE"] select T_ace];
     diag_log text _text;
     hint ([_text] + (_failed apply {"FAILED: " + _x # 0}) joinString "\n");
-    diag_log text "ABVT DONE";
 };

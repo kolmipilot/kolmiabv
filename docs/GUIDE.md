@@ -60,7 +60,7 @@ A destroyed track shows as torn, left and right on their own, and the vehicle st
 
 ## Damage
 
-With ACE vehicle damage switched on, ACE decides what a hit does. Without ACE, or with that setting off, the game does. In both cases the part that is hit takes the damage step by step.
+The part that is hit takes the damage step by step, the same with ACE vehicle damage, without it and without ACE. How much depends on how deep the weapon goes through armour and on the plate that was hit. A hit in the rear part of the side also hurts the engine.
 
 ## Keys
 
