@@ -2,6 +2,33 @@
 
 Versions follow `major.minor.patch`.
 
+## 1.4.0 - 2026-12-31
+
+New
+
+- ACE3 is optional, only CBA is required. Without ACE every function is in the action menu of the game
+- New textures: sharp 4096 px sets for the hull, the turret and the plow, with more paint grain, bolts and dirt
+- New preview pictures in Eden and in the garage
+
+Changed
+
+- New damage model, the same with ACE vehicle damage, without it and without ACE. The part that is hit takes the damage, by the penetration of the weapon and the plate at that place, and every hit also counts for the whole vehicle
+- A hit in the rear part of the side also damages the engine
+- The first anti-tank mine without a working plow breaks the track and damages the hull, but does not hurt the crew
+- Reactive armour stops single warheads only, such as an RPG-7. Tandem warheads, such as a Vorona, go through and often destroy the vehicle with one hit
+- Closed track links, plow hoses that end on the lift cylinders and sharper marking dispensers
+
+Fixed
+
+- The vehicle no longer hovers above the ground in Eden and drops at the start of the mission
+- Broken textures on the sloped reactive armour tiles
+- No gap to the ground around the ring of the driver's hatch
+
+Notes
+
+- Custom retextures have to be redone, because the texture selections (`hiddenSelections`) have changed. Missions that store texture paths may look wrong. The built-in paints are fine
+- ACE vehicle damage no longer handles this vehicle. The mod works out the damage itself, so there are no chance fires, no ammunition that cooks off after one hit and no jammed gun
+
 ## 1.3.0 - 2026-12-30
 
 New
