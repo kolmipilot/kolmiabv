@@ -30,11 +30,9 @@ _place params ["_x0", "_y0", "_z0"];
 if (!local _vehicle || {!alive _vehicle}) exitWith {};
 
 // A shaped charge uses up the group of tiles it hits, whether they stop it or not
-if (_depth >= SHAPED_MIN_DEPTH) then {
-    private _tiles = _components findIf {_x select [0, 4] == "era_"};
-    if (_tiles != -1) then {
-        _vehicle setHitPointDamage ["Hit" + (_components select _tiles), 1, true, _shooter, _instigator];
-    };
+private _tiles = _components findIf {_x select [0, 4] == "era_"};
+if (_tiles != -1 && _depth >= SHAPED_MIN_DEPTH) then {
+    _vehicle setHitPointDamage ["Hit" + (_components select _tiles), 1, true, _shooter, _instigator];
 };
 
 private _config = configOf _vehicle;
@@ -76,8 +74,7 @@ private _damages = [];
 if (_isHull) then {
     private _isRear = _y0 < getNumber (_config >> QGVAR(engineEnd));
     switch (true) do {
-        case (_face == 2): {_damages = [["HitEngine", _part]]};
-        case (_face == 3 && _isRear): {_damages = [["HitEngine", _part]]};
+        case (_face == 2 || (_face == 3 && _isRear)): {_damages = [["HitEngine", _part]]};
         case (_face == 1): {
             private _isLow = _z0 < getNumber (_config >> QGVAR(trackTop));
             _damages = [["HitHull", _part], [["HitRTrack", "HitLTrack"] select (_x0 < 0), _part * ([0.5, 1] select _isLow)]];
