@@ -77,8 +77,8 @@ if (_isHull) then {
         case (_face == 2 || (_face == 3 && _isRear)): {_damages = [["HitEngine", _part]]};
         case (_face == 1): {
             private _isLow = _z0 < getNumber (_config >> QGVAR(trackTop));
-            _damages = [["HitHull", _part], [["HitRTrack", "HitLTrack"] select (_x0 < 0), _part * ([0.5, 1] select _isLow)]];
-            if (_isRear) then {_damages pushBack ["HitEngine", _part]};
+            _damages = [["HitHull", _part], [["HitRTrack", "HitLTrack"] select (_x0 < 0), _part * ([0.5, 1] select _isLow)], ["HitEngine", _part]];
+            _damages = _damages select [0, [2, 3] select _isRear]; // The engine only behind the rear part
         };
         default {_damages = [["HitHull", _part]]};
     };
