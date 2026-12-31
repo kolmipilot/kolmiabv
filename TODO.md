@@ -140,7 +140,7 @@ Requested after the first drive. Order of work: model changes first, because one
 
 ### Reactive armour
 
-- [ ] Fix the broken textures on the sloped reactive armour tiles.
+- [x] Fix the broken textures on the sloped reactive armour tiles.
 - [x] Make the tiles work as reactive armour: a tile weakens a shaped charge once, is then used up and can be repaired. All 13 groups were hit with PG-7 with the turret at 0 degrees, and 5 of them at 90 degrees: the first shot uses the group up, the second does damage, and `setDamage 0` restores it (2026-12-26).
 
 ### Line charges
@@ -219,6 +219,7 @@ Requested after the first drive. Order of work: model changes first, because one
 - [x] Rough ground: three tracks of 90 m on Stratis beside the Slammer.
 - [x] Brought P1, P6 and M3 in SPECIFICATION.md, the README and docs/GUIDE.md up to date (2026-12-30).
 - [x] Looks: handles, hinges, latches, steps, rear grille with louvres, filler caps, lifting eyes, weld seams and bolts as real geometry, round wheels with bolts, pins between the track links, textures without the dark baked patches. The small parts have their own texture set `abv_parts` and the selection `camo_parts`.
+- [x] New UV layout and new textures: one 4096 px set for the hull, one for the turret and one for the plow, instead of nine sets. No visible face of the nearest detail level is stretched more than 1.35 to 1, apart from slivers too small to see (0.03 % of the area). Selections `camo_hull`, `camo_turret`, `camo_plow` and `camo_gear`. Some small parts were inside out and are turned round (2026-12-31).
 - [x] Looks: bevelled edges on the large boxes, more detail on the plow and the turret plates (2026-12-30).
 - [x] Commander's compartment: the floor is back at the feet and no longer covers the panels. The driver's place was checked and is unchanged (2026-12-30).
 - [x] A destroyed track (damage 0.9 and up, where the vehicle stops moving) shows as torn, left and right on their own, and comes back only with a repair. Checked with an ACE track change, the ACE full repair and `setDamage 0`, on a server with a client joining late (2026-12-30).

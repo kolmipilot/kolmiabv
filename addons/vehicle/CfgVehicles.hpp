@@ -45,16 +45,13 @@ class CfgVehicles {
         // Screens, drawn from RscScreens.hpp
         hiddenSelections[] = {
             "screen_dash", "screen_status",
-            "camo_hull_1", "camo_hull_2", "camo_hull_3", "camo_hull_4", "camo_super_1", "camo_super_2", "camo_super_3", "camo_super_4", "camo_gear", "camo_parts"
+            "camo_hull", "camo_turret", "camo_plow", "camo_gear"
         };
         hiddenSelectionsTextures[] = {
             "#(rgb,1024,1024,1)ui('kolmiabv_vehicle_driverScreen','kolmiabv_vehicle_driverScreen','ca')",
             "#(rgb,1024,1024,1)ui('kolmiabv_vehicle_commanderScreen','kolmiabv_vehicle_commanderScreen','ca')",
-            QPATHTOF(data\abv_hull_1_co.paa), QPATHTOF(data\abv_hull_2_co.paa),
-            QPATHTOF(data\abv_hull_3_co.paa), QPATHTOF(data\abv_hull_4_co.paa),
-            QPATHTOF(data\abv_super_1_co.paa), QPATHTOF(data\abv_super_2_co.paa),
-            QPATHTOF(data\abv_super_3_co.paa), QPATHTOF(data\abv_super_4_co.paa),
-            QPATHTOF(data\abv_gear_co.paa), QPATHTOF(data\abv_parts_co.paa)
+            QPATHTOF(data\abv_hull_co.paa), QPATHTOF(data\abv_turret_co.paa),
+            QPATHTOF(data\abv_plow_co.paa), QPATHTOF(data\abv_gear_co.paa)
         };
         class TextureSources {
             class Woodland {
@@ -63,19 +60,13 @@ class CfgVehicles {
                 textures[] = {
                     "#(rgb,1024,1024,1)ui('kolmiabv_vehicle_driverScreen','kolmiabv_vehicle_driverScreen','ca')",
                     "#(rgb,1024,1024,1)ui('kolmiabv_vehicle_commanderScreen','kolmiabv_vehicle_commanderScreen','ca')",
-                    QPATHTOF(data\abv_hull_1_co.paa), QPATHTOF(data\abv_hull_2_co.paa),
-                    QPATHTOF(data\abv_hull_3_co.paa), QPATHTOF(data\abv_hull_4_co.paa),
-                    QPATHTOF(data\abv_super_1_co.paa), QPATHTOF(data\abv_super_2_co.paa),
-                    QPATHTOF(data\abv_super_3_co.paa), QPATHTOF(data\abv_super_4_co.paa),
-                    QPATHTOF(data\abv_gear_co.paa), QPATHTOF(data\abv_parts_co.paa)
+                    QPATHTOF(data\abv_hull_co.paa), QPATHTOF(data\abv_turret_co.paa),
+                    QPATHTOF(data\abv_plow_co.paa), QPATHTOF(data\abv_gear_co.paa)
                 };
                 materials[] = {
                     "", "", // The screens keep theirs
-                    QPATHTOF(data\abv_hull_1.rvmat), QPATHTOF(data\abv_hull_2.rvmat),
-                    QPATHTOF(data\abv_hull_3.rvmat), QPATHTOF(data\abv_hull_4.rvmat),
-                    QPATHTOF(data\abv_super_1.rvmat), QPATHTOF(data\abv_super_2.rvmat),
-                    QPATHTOF(data\abv_super_3.rvmat), QPATHTOF(data\abv_super_4.rvmat),
-                    QPATHTOF(data\abv_gear.rvmat), QPATHTOF(data\abv_parts.rvmat)
+                    QPATHTOF(data\abv_hull.rvmat), QPATHTOF(data\abv_turret.rvmat),
+                    QPATHTOF(data\abv_plow.rvmat), QPATHTOF(data\abv_gear.rvmat)
                 };
                 factions[] = {};
             };
@@ -84,19 +75,13 @@ class CfgVehicles {
                 textures[] = {
                     "#(rgb,1024,1024,1)ui('kolmiabv_vehicle_driverScreen','kolmiabv_vehicle_driverScreen','ca')",
                     "#(rgb,1024,1024,1)ui('kolmiabv_vehicle_commanderScreen','kolmiabv_vehicle_commanderScreen','ca')",
-                    QPATHTOF(data\abv_hull_1_sand_co.paa), QPATHTOF(data\abv_hull_2_sand_co.paa),
-                    QPATHTOF(data\abv_hull_3_sand_co.paa), QPATHTOF(data\abv_hull_4_sand_co.paa),
-                    QPATHTOF(data\abv_super_1_sand_co.paa), QPATHTOF(data\abv_super_2_sand_co.paa),
-                    QPATHTOF(data\abv_super_3_sand_co.paa), QPATHTOF(data\abv_super_4_sand_co.paa),
-                    QPATHTOF(data\abv_gear_sand_co.paa), QPATHTOF(data\abv_parts_sand_co.paa)
+                    QPATHTOF(data\abv_hull_sand_co.paa), QPATHTOF(data\abv_turret_sand_co.paa),
+                    QPATHTOF(data\abv_plow_sand_co.paa), QPATHTOF(data\abv_gear_sand_co.paa)
                 };
                 materials[] = {
                     "", "", // The screens keep theirs
-                    QPATHTOF(data\abv_hull_1_sand.rvmat), QPATHTOF(data\abv_hull_2_sand.rvmat),
-                    QPATHTOF(data\abv_hull_3_sand.rvmat), QPATHTOF(data\abv_hull_4_sand.rvmat),
-                    QPATHTOF(data\abv_super_1_sand.rvmat), QPATHTOF(data\abv_super_2_sand.rvmat),
-                    QPATHTOF(data\abv_super_3_sand.rvmat), QPATHTOF(data\abv_super_4_sand.rvmat),
-                    QPATHTOF(data\abv_gear_sand.rvmat), QPATHTOF(data\abv_parts_sand.rvmat)
+                    QPATHTOF(data\abv_hull_sand.rvmat), QPATHTOF(data\abv_turret_sand.rvmat),
+                    QPATHTOF(data\abv_plow_sand.rvmat), QPATHTOF(data\abv_gear_sand.rvmat)
                 };
             };
         };
@@ -764,19 +749,13 @@ class CfgVehicles {
         hiddenSelectionsTextures[] = {
             "#(rgb,1024,1024,1)ui('kolmiabv_vehicle_driverScreen','kolmiabv_vehicle_driverScreen','ca')",
             "#(rgb,1024,1024,1)ui('kolmiabv_vehicle_commanderScreen','kolmiabv_vehicle_commanderScreen','ca')",
-            QPATHTOF(data\abv_hull_1_sand_co.paa), QPATHTOF(data\abv_hull_2_sand_co.paa),
-            QPATHTOF(data\abv_hull_3_sand_co.paa), QPATHTOF(data\abv_hull_4_sand_co.paa),
-            QPATHTOF(data\abv_super_1_sand_co.paa), QPATHTOF(data\abv_super_2_sand_co.paa),
-            QPATHTOF(data\abv_super_3_sand_co.paa), QPATHTOF(data\abv_super_4_sand_co.paa),
-            QPATHTOF(data\abv_gear_sand_co.paa), QPATHTOF(data\abv_parts_sand_co.paa)
+            QPATHTOF(data\abv_hull_sand_co.paa), QPATHTOF(data\abv_turret_sand_co.paa),
+            QPATHTOF(data\abv_plow_sand_co.paa), QPATHTOF(data\abv_gear_sand_co.paa)
         };
         hiddenSelectionsMaterials[] = {
             "", "", // The screens keep theirs. The sand paint has darker materials, or it glares in the sun
-            QPATHTOF(data\abv_hull_1_sand.rvmat), QPATHTOF(data\abv_hull_2_sand.rvmat),
-            QPATHTOF(data\abv_hull_3_sand.rvmat), QPATHTOF(data\abv_hull_4_sand.rvmat),
-            QPATHTOF(data\abv_super_1_sand.rvmat), QPATHTOF(data\abv_super_2_sand.rvmat),
-            QPATHTOF(data\abv_super_3_sand.rvmat), QPATHTOF(data\abv_super_4_sand.rvmat),
-            QPATHTOF(data\abv_gear_sand.rvmat), QPATHTOF(data\abv_parts_sand.rvmat)
+            QPATHTOF(data\abv_hull_sand.rvmat), QPATHTOF(data\abv_turret_sand.rvmat),
+            QPATHTOF(data\abv_plow_sand.rvmat), QPATHTOF(data\abv_gear_sand.rvmat)
         };
         textureList[] = {"Sand", 1};
     };
