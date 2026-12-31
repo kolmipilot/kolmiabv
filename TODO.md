@@ -71,7 +71,7 @@ Written with the draft's answer that cleared mines are removed (Q4). Tested in g
 - [x] Protect the vehicle while the plow moves down and in turns (P4, P8). Mines went off with their full force there in 1.2.0.
 - [x] Driving test for every release: `hemtt launch plow_test`. All 16 cases have to pass.
 - [x] Menu test for every release: `hemtt launch menu_test` and `hemtt launch menu_test_no_ace`. The player uses every function from both seats and on foot. All 29 cases with ACE and all 32 without have to pass.
-- [x] Damage test for every release: `hemtt launch damage_test`. Soldiers fire real launchers, one rocket after another into one place, and mines go off. All 25 cases have to pass, also with `damage_test_no_ace` (new limits 2026-12-31).
+- [x] Damage test for every release: `hemtt launch damage_test`. Soldiers fire real launchers, one rocket after another into one place, and mines go off. All 40 cases have to pass, also with `damage_test_no_ace` (new limits 2026-12-31).
 - [ ] Test on a dedicated server: driver change, driver disconnect and late join (A3, A4).
 
 ## 4. Line charges
@@ -223,6 +223,9 @@ Requested after the first drive. Order of work: model changes first, because one
 - [x] Marking dispensers have a sharp texture set of their own (`abv_lms`, 2048 px, selection `camo_lms`), plow hoses end on the lift cylinders, the loose blocks beside the blade are braced to it, and the plow's shadow follows its plates. Looked at in game in both paints with the plow raised, half way and lowered (2026-12-31).
 - [x] Looks: bevelled edges on the large boxes, more detail on the plow and the turret plates (2026-12-30).
 - [x] Commander's compartment: the floor is back at the feet and no longer covers the panels. The driver's place was checked and is unchanged (2026-12-30).
+- [x] Reactive armour weakens single warheads only, a tandem warhead does the same damage with and without tiles. `damage_test` checks both with RPG-7, RPG-32, NLAW, Titan and Vorona (2026-12-31).
+- [x] Every track link is a closed body and the return roller stubs sit on the axes of their rollers, both sides, all detail levels (2026-12-31).
+- [x] No gap to the ground around the ring of the driver's hatch (2026-12-31).
 - [x] A destroyed track (damage 0.9 and up, where the vehicle stops moving) shows as torn, left and right on their own, and comes back only with a repair. Checked with an ACE track change, the ACE full repair and `setDamage 0`, on a server with a client joining late (2026-12-30).
 - [x] ACE cargo: four spare tracks. Placed in Eden, created by script and as a replacement on a server. All four fitted one after another (2026-12-30).
 - [x] The vehicle no longer hovers 0.53 m above the ground in Eden and drops at the start of the mission. The Land Contact detail level of the model had 214 points on turning bones besides the 14 under the tracks. Measured in Eden, at the start, after driving, created by script and on slopes up to 19 degrees (2026-12-30).

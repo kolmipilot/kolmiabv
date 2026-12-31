@@ -38,7 +38,7 @@ The vehicle is also part of [kolmipilot's Combat Engineering Vehicles](https://s
 * **Lane marking:** Flags with a light on both sides of the lane, every 10 to 200 m, without a limit.
 * **Tracks:** A destroyed track shows as torn until it is repaired. With ACE, four spare tracks are in the cargo.
 * **Turret:** Turns 90 degrees to each side with the launchers. The commander's cupola with its .50 cal M2 turns further. Smoke launchers follow the turret.
-* **Reactive armour:** 13 groups of tiles. Each stops one shaped charge and is then gone until it is repaired.
+* **Reactive armour:** 13 groups of tiles. Each stops one shaped charge with a single warhead and is then gone until it is repaired. Tandem warheads go through.
 * **Interior:** Modelled places for both crew members, with periscopes that show the real terrain, camera pictures and live status screens.
 * **Paint:** Woodland and sand.
 

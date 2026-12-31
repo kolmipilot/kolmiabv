@@ -50,7 +50,7 @@ While the driver is turned out, the turret is locked facing forward. The cupola 
 
 ## Reactive armour
 
-A shaped charge uses up the group of tiles it hits, and the tiles disappear. The next hit in the same place does damage. Machine gun and autocannon fire do not use up the tiles. Repairing the vehicle brings them back.
+A shaped charge uses up the group of tiles it hits, and the tiles disappear. They stop a single warhead, such as an RPG-7 or an NLAW, and the next hit in the same place does damage. A tandem warhead, such as a Vorona, goes through them as if they were not there. Machine gun and autocannon fire do not use up the tiles. Repairing the vehicle brings them back.
 
 ## Tracks
 

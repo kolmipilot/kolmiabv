@@ -4,21 +4,24 @@
 // The numbers below say after how many hits a part may break and the vehicle may be destroyed
 
 T_class = "kolmiabv_abv";
-// Name, weapon, most hits until the part breaks, least and most hits until the vehicle is destroyed
+// Name, weapon, most hits until the part breaks, least and most hits until the vehicle is destroyed, tandem warhead,
+// height that the rocket loses on its way
 T_weapons = [
-    ["RPG-7", "launch_RPG7_F", 3, 4, 7],
-    ["RPG-32", "launch_RPG32_F", 2, 1, 4],
-    ["NLAW", "launch_NLAW_F", 2, 2, 3],
-    ["Titan", "launch_B_Titan_short_F", 1, 1, 2]
+    ["RPG-7", "launch_RPG7_F", 3, 4, 7, false, 0],
+    ["RPG-32", "launch_RPG32_F", 2, 1, 4, true, 0],
+    ["NLAW", "launch_NLAW_F", 2, 2, 3, false, 0.35],
+    ["Titan", "launch_B_Titan_short_F", 1, 1, 2, false, 0.15],
+    ["Vorona", "launch_O_Vorona_green_F", 1, 1, 2, true, 0]
 ];
 // Name, from and to (right, front, height above the ground), parts that must take damage (one of them is enough where several
-// stand together), reactive armour in the way
+// stand together), reactive armour in the way: 0 none, 1 used up, 2 whole
 T_places = [
-    ["front", [0.3, 35, 1.1], [0.3, 0, 1.1], [["HitHull", "HitPlow"]], false],
-    ["right side", [35, 1, 1.25], [0, 1, 1.25], ["HitHull", "HitRTrack"], false],
-    ["left side at the engine", [-35, -3, 1.25], [0, -3, 1.25], ["HitEngine", "HitHull", "HitLTrack"], false],
-    ["rear", [0.2, -35, 1.1], [0.2, 0, 1.1], ["HitEngine"], false],
-    ["turret, tiles whole", [35, 0.3, 2], [1, 0.3, 2], ["HitTurret"], true]
+    ["front", [0.3, 35, 1.1], [0.3, 0, 1.1], [["HitHull", "HitPlow"]], 0],
+    ["right side", [35, 1, 1.25], [0, 1, 1.25], ["HitHull", "HitRTrack"], 0],
+    ["left side at the engine", [-35, -3, 1.25], [0, -3, 1.25], ["HitEngine", "HitHull", "HitLTrack"], 0],
+    ["rear", [0.2, -35, 1.1], [0.2, 0, 1.1], ["HitEngine"], 0],
+    ["turret, tiles whole", [35, 0.3, 2], [1, 0.3, 2], ["HitTurret"], 2],
+    ["turret, tiles used up", [35, 0.3, 2], [1, 0.3, 2], ["HitTurret"], 1]
 ];
 // Name, place, part that must take damage, least damage to it and to the hull
 T_mines = [
@@ -79,6 +82,7 @@ T_load = {
     _soldier addWeapon _launcher;
     _soldier addWeaponItem [_launcher, compatibleMagazines _launcher # 0, true];
     if ("Titan" in _launcher) then {_soldier addWeaponItem [_launcher, "Titan_AT", true]};
+    if ("Vorona" in _launcher) then {_soldier addWeaponItem [_launcher, "Vorona_HEAT", true]};
     _soldier selectWeapon _launcher;
 };
 
@@ -135,7 +139,11 @@ T_out = {
         private _weapon = _x;
         {
             private _vehicle = call T_spawn;
-            private _soldier = [_vehicle, _x # 1, _x # 2, _weapon # 1] call T_shooter;
+            private _drop = [0, 0, [0, _weapon # 6] select (_x # 4 > 0)];
+            private _soldier = [_vehicle, _x # 1 vectorAdd _drop, _x # 2 vectorAdd _drop, _weapon # 1] call T_shooter;
+            if (_x # 4 == 1) then {
+                {_vehicle setHitPointDamage [_x, 1]} forEach ((getAllHitPointsDamage _vehicle # 0) select {"hitera_" in toLower _x});
+            };
             _runs pushBack [_vehicle, _soldier, _weapon, _x];
         } forEach T_places;
     } forEach T_weapons;
@@ -173,6 +181,9 @@ T_out = {
             if (alive _vehicle || {!(_vehicle getVariable ["T_gone", false])}) then {
                 _states pushBack ([_vehicle] call T_percent);
                 private _worst = selectMax ((_place # 3) apply {[_vehicle, _x] call T_damage});
+                if (_shot == 1) then {
+                    _vehicle setVariable ["T_first", [[_vehicle] call kolmiabv_vehicle_fnc_getWholeDamage, 99] select (!alive _vehicle)];
+                };
                 if (_worst >= T_broken && {(_vehicle getVariable ["T_part", 0]) == 0}) then {_vehicle setVariable ["T_part", _shot]};
                 if (_shot == 2) then {
                     _vehicle setVariable ["T_missed", (_place # 3) select {[_vehicle, _x] call T_damage < 0.1}];
@@ -207,13 +218,25 @@ T_out = {
         _place params ["_where", "", "", "", "_tiles"];
         private _end = _vehicle getVariable ["T_end", 99];
         private _part = (_vehicle getVariable ["T_part", _end]) min _end;
-        private _extra = [0, 2] select _tiles; // Each group of tiles stops one rocket, and two groups can cover the place
+        private _extra = [0, 2] select (_tiles == 2); // Each group of tiles stops one rocket, and two groups can cover the place
         private _missed = if (_end <= 2) then {[]} else {_vehicle getVariable ["T_missed", []]};
-        private _passed = _part <= _mostPart + _extra + ([0, 1] select (_name == "Titan")) && {_end >= _least} && {_end <= _most + _extra}
-            && {_missed isEqualTo [] || {_tiles}};
+        private _passed = _part <= _mostPart + _extra + ([0, 1] select (_name in ["Titan", "Vorona"])) && {_end >= _least} && {_end <= _most + _extra}
+            && {_missed isEqualTo [] || {_tiles == 2}};
         [_passed, format ["%1, %2", _name, _where], format ["part broken after %1, vehicle destroyed after %2, no damage to %3, in percent: %4",
             _part, _end, _missed, (_vehicle getVariable ["T_states", []]) joinString " / "]] call T_report;
     } forEach _runs;
+    // A tandem warhead does the same with whole tiles and without, a single one does less
+    {
+        _x params ["_name", "", "", "", "", "_isTandem"];
+        private _firsts = [2, 1] apply {
+            private _tiles = _x;
+            (_runs # (_runs findIf {_x # 2 # 0 == _name && {_x # 3 # 4 == _tiles}}) # 0) getVariable ["T_first", -1]
+        };
+        _firsts params ["_whole", "_used"];
+        private _passed = _whole >= 0 && {[_whole < _used, abs (_whole - _used) < 0.02] select _isTandem};
+        [_passed, format ["%1 at the tiles", _name], format ["first hit does %1 with whole tiles, %2 with used ones, 99 is destroyed",
+            _whole, _used]] call T_report;
+    } forEach T_weapons;
 
     private _failed = {_x select [0, 4] == "FAIL"} count T_results;
     diag_log text format ["DAMAGETEST DONE, %1 failed of %2", _failed, count T_results];

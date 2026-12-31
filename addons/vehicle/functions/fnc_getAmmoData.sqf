@@ -31,7 +31,7 @@ private _simulation = toLowerANSI getText (_config >> "simulation");
 private _hit = getNumber (_config >> "hit");
 private _speed = getNumber (_config >> "typicalSpeed");
 private _range = getNumber (_config >> "indirectHitRange");
-private _passesTiles = toLowerANSI getText (_config >> "warheadName") in ["tandemheat", "ap"];
+private _warhead = toLowerANSI getText (_config >> "warheadName");
 
 private _jet = (_config >> "submunitionAmmo") call BIS_fnc_getCfgData;
 if (isNil "_jet") then {_jet = ""};
@@ -43,6 +43,8 @@ if (_jet isEqualTo "" && {isClass (configFile >> "CfgAmmo" >> (_ammo + "_Penetra
 private _jetConfig = configFile >> "CfgAmmo" >> _jet;
 private _jetSpeed = getNumber (_config >> "submunitionInitSpeed");
 if (_jetSpeed <= 0) then {_jetSpeed = getNumber (_jetConfig >> "typicalSpeed")};
+// Only the second charge of a tandem warhead gets through. The NLAW has a single one, though the game calls its jet AP
+private _isTandem = "tandem" in _warhead || {"tandem" in toLowerANSI getText (_jetConfig >> "warheadName")};
 private _depth = [0, STEEL_PER_CALIBER * getNumber (_jetConfig >> "caliber") * _jetSpeed] select (_jet isNotEqualTo "");
 
 _data = switch (true) do {
@@ -50,11 +52,11 @@ _data = switch (true) do {
         [[AMMO_OTHER, AMMO_MINE] select (_hit >= MINE_MIN_HIT && _hit <= MINE_MAX_HIT && _range <= MINE_MAX_RANGE), 0, false, ""]
     };
     case (_depth >= SHAPED_MIN_DEPTH && _jetSpeed >= JET_MIN_SPEED): {
-        [AMMO_SHAPED, _depth, toLowerANSI getText (_jetConfig >> "warheadName") in ["tandemheat", "ap"], _jet]
+        [AMMO_SHAPED, _depth, _isTandem, _jet]
     };
     // The jet alone, from a missile that flies over the target. It slows down within metres, but its depth is meant for the start
     case (_speed >= JET_MIN_SPEED && {_ammo isKindOf ["ammo_Penetrator_Base", configFile >> "CfgAmmo"]}): {
-        [AMMO_SHAPED, STEEL_PER_CALIBER * getNumber (_config >> "caliber") * _speed, _passesTiles, ""]
+        [AMMO_SHAPED, STEEL_PER_CALIBER * getNumber (_config >> "caliber") * _speed, _isTandem, ""]
     };
     case (getNumber (_config >> "explosive") >= 0.5 || {!(_simulation in ["shotbullet", "shotshell"])}): {
         [AMMO_OTHER, 0, false, ""]
@@ -64,7 +66,7 @@ _data = switch (true) do {
         [AMMO_IGNORED, 0, false, ""]
     };
     default {
-        [AMMO_KINETIC, STEEL_PER_CALIBER * getNumber (_config >> "caliber"), _passesTiles, ""]
+        [AMMO_KINETIC, STEEL_PER_CALIBER * getNumber (_config >> "caliber"), _warhead == "ap", ""]
     };
 };
 GVAR(ammoData) set [_ammo, _data];

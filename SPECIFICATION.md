@@ -130,7 +130,7 @@ Checked in game on 2026-12-26. Open faults are in [[TODO]].
 - **Sight.** Turned in, the commander looks through an observation device that turns with the gun, and its view follows the gun's elevation. Turned out, he aims over the gun's own sights. In both cases shots land within 0.06 degrees of the crosshair.
 - **Getting in.** ACE shows the get-in actions at the two hatches, in reach from the ground on both sides.
 - **Smoke.** Two magazines of two salvos on the turret. The second magazine loads for 60 s, as in vanilla tanks.
-- **Reactive armour.** 13 groups of tiles on the turret: three in front, three on each cheek and two on each side. Each is a hit point with an armour simulation from `CfgArmorSimulations`, the engine's own mechanism. The first shaped charge uses a group up and goes on with 5 % of its speed; the next one at the same place does damage. A tandem charge goes through anyway. .50 cal fire does not use a group up. Repairing the vehicle restores the groups.
+- **Reactive armour.** 13 groups of tiles on the turret: three in front, three on each cheek and two on each side. Each is a hit point with an armour simulation from `CfgArmorSimulations`, the engine's own mechanism. The first shaped charge uses a group up; the next one at the same place does full damage. A single warhead is weakened by the tiles, a tandem warhead is not: it does the same damage with and without them, and uses the group up all the same. (Decided by kolmipilot, 2026-12-31.) What counts as tandem is read from the ammunition (`warheadName` of the round or of its jet), not from a list of weapons. In the base game, tandem: RPG-42 with its anti-tank rocket (the RPG-32 of the table), MAAWS with HEAT 75, Vorona HEAT, Titan AT of vehicles and drones that carry the long version. Single: RPG-7, MAAWS with HEAT 55, NLAW, Titan AT from the shoulder and from the tripod, SPG-9 HEAT, DAGR. .50 cal fire does not use a group up. Repairing the vehicle restores the groups.
 - **Protection.** (Decided by kolmipilot, 2026-12-30.) The mod works out the hits of its own vehicle, the same with ACE vehicle damage, without it and without ACE. The depth that a round goes through, taken from its config, is compared with the thickness of the plate that was hit. What is left over is the damage, so weapons of other mods work too. The turret takes hits in the turret, the hull hits in front. A hit in the side takes the hull and the track there, in the rear third also the engine. The rear plate and the engine deck take the engine first. A mine at the working plow takes the plow instead of the hull. Besides the parts, every hit adds to one sum for the whole vehicle, which is destroyed when it is full. Repairing the parts takes the sum down. The first anti-tank mine breaks the track on its side and costs the hull 20 to 30 %; crew and engine are unhurt, and the fourth destroys the vehicle. .50 cal fire and 30 mm high explosive do nothing. Bombs, artillery, satchels, fire and falls stay with the game. Each hit is counted once, where the vehicle is local.
 
   Measured by `damage_test`, after that many hits in one place:
@@ -141,6 +141,9 @@ Checked in game on 2026-12-26. Open faults are in [[TODO]].
   | RPG-32 | 1 to 2 | 1 to 3 |
   | NLAW | 2 | 2 to 3 |
   | Titan AT | 1 to 2 | 1 to 2 |
+  | Vorona HEAT | 1 to 2 | 1 to 2 |
+
+  Whole tiles in the way cost the RPG-7, the NLAW and the Titan one or two hits more; the first RPG-7 or NLAW then does nothing. RPG-32 and Vorona do the same with and without tiles.
 
   ACE vehicle damage does not see this vehicle. What gets lost with it: chance fires, ammunition that cooks off after a single hit, and a gun that jams. The crew can still be wounded by a hit that goes through.
 
